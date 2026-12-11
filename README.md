@@ -55,6 +55,19 @@ Difficulty ramps up gradually (more colors, more rows, tighter ball counts). Boa
 
 After that, levels mix several twists. Every 25th level is a 🎉 party level (lots of gifts), every 50th is a 👑 boss level, and level 500 is the finale.
 
+## The map
+Each world's map has its own scenery: a winding road with rivers, bridges, landmarks and decorations. Buttons along the bottom open:
+- 🧰 **Star chests**: every 30 stars opens a chest with 3 power-ups.
+- 🐱 **Kitten Café**: every kitten you rescue moves in, each with its own name and coat (60 to collect).
+- 🎀 **Closet**: dress up your cats with outfits unlocked by stars (bow, party hat, flower crown, glasses, wizard hat, crown, top hat, tiara, halo, rainbow crown).
+
+## Extras
+- **Combo meter**: the golden ring around the shooter fills as you keep popping. When it's full your next shot is a free 💣.
+- **Big shots** get a "Great!", "Amazing!" or "Incredible!", and your cat buddy chats in a speech bubble.
+- **Bonus rounds**: after each world's boss level, 30 seconds of popping with unlimited balls for extra power-ups.
+- **Music**: a soft tune for each world (toggle in the menu or pause screen).
+- **Stats**: orbs popped, kittens rescued, best combo and more, from the menu.
+
 ## Buddies
 Pick a cat buddy to play as. Each has a power that's best on certain levels, and the game tells you who's best for each level.
 
@@ -73,6 +86,8 @@ Win them by clearing a level for the first time (more on every 5th level and bos
 - 🌈 **Rainbow**: matches any color
 - 🔥 **Fireball**: burns straight through everything in its path
 - 🫧 **+5 Balls**: five more balls for the current level (also offered when you run out)
+- 🐾 **Paw**: swipes away two whole rows where it lands
+- 🎨 **Paint**: paints the orbs around it your color, then pops the big group
 
 ## Files
 - `index.html`: the whole game (HTML, CSS, JS)

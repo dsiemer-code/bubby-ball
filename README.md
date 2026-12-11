@@ -30,13 +30,13 @@ Difficulty ramps up gradually (more colors, more rows, faster drops). New twists
 After that, levels mix several twists. Every 25th level is a 🎉 party level (lots of gifts), every 50th is a 👑 boss level, and level 500 is the finale.
 
 ## Buddies
-Pick a buddy to play as. Each has a power that's best on certain levels, and the game tells you who's best for each level.
+Pick a cat buddy to play as. Each has a power that's best on certain levels, and the game tells you who's best for each level.
 
 | Buddy | Power | Best for | Unlocks |
 |---|---|---|---|
-| Sunny | Shots melt ice and reveal mystery orbs they land next to | 🧊 ❓ | start |
-| Rocky | Shots smash stones they touch | 🪨 | start |
-| Lucky | Gift orbs give 2 power-ups | 🎁 🎉 | start |
+| April | Shots melt ice and reveal mystery orbs they land next to | 🧊 ❓ | start |
+| Sky | Gift orbs give 2 power-ups | 🎁 🎉 | start |
+| Serie | Shots smash stones they touch | 🪨 | start |
 | Zippy | Rows take 2 extra shots to drop | ⏩ | level 15 |
 | Sparky | Lightning zaps 3 rows | ⚡ | level 20 |
 | Breezy | Ignores wind, chameleons hold still | 🍃 🦎 | level 45 |

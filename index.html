@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Bubby Ball">
 <meta name="theme-color" content="#1b1240">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -90,7 +90,7 @@
   .hint { font-size: 13px !important; opacity: .6 !important; }
   #powerbar {
     flex: 0 0 auto; display: flex; justify-content: center; gap: 10px;
-    padding: 8px 10px calc(var(--sab) + 10px);
+    padding: 8px 10px var(--padb, calc(var(--sab) + 10px));
     background: linear-gradient(0deg, rgba(20,12,51,.95), rgba(20,12,51,.6));
     z-index: 2;
   }
@@ -171,7 +171,7 @@ const TOP = 6;
 const SPEED = 1500;           // projectile speed, logical px / s
 const STONE = -1;
 const MAX_LEVEL = 500;
-const BUILD = '7';   // keep in sync with version.txt
+const BUILD = '8';   // keep in sync with version.txt
 
 const PALETTE = [
   { core: '#ffe14d', glow: '#ffd21f', dark: '#d99a00' }, // golden
@@ -1716,13 +1716,15 @@ function frame(now) {
 for (let i = 0; i < 40; i++) sparkles.push({ x: Math.random() * W, y: Math.random(), r: 0.6 + Math.random() * 1.4, sp: 1 + Math.random() * 2, ph: Math.random() * 6 });
 // iOS home-screen apps sometimes report a viewport shorter than the screen, leaving a gap
 // at the bottom. In that mode the app owns the whole screen, so size it to the screen.
+// When iOS gives the app a window that stops short of the bottom of the screen (an iOS
+// home-screen bug with the translucent status bar), the home-indicator area is already
+// outside the window, so don't add extra bottom padding for it.
 function fitBody() {
-  if (navigator.standalone) {
-    const portrait = window.matchMedia('(orientation: portrait)').matches;
-    const h = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
-    document.body.style.bottom = 'auto';
-    document.body.style.height = h + 'px';
-  }
+  const sat = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0;
+  const portrait = window.matchMedia('(orientation: portrait)').matches;
+  const screenH = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+  const shortWindow = navigator.standalone && sat > 0 && window.innerHeight < screenH - 10;
+  document.documentElement.style.setProperty('--padb', shortWindow ? '8px' : 'calc(var(--sab) + 10px)');
 }
 // Re-measure whenever the play area changes size (power-up bar appearing, rotation, etc.),
 // so the shooter is never pushed below the visible area.

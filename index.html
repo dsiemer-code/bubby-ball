@@ -1663,9 +1663,33 @@ function frame(now) {
 
 // ---------- boot ----------
 for (let i = 0; i < 40; i++) sparkles.push({ x: Math.random() * W, y: Math.random(), r: 0.6 + Math.random() * 1.4, sp: 1 + Math.random() * 2, ph: Math.random() * 6 });
-window.addEventListener('resize', resize);
-window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-resize();
+// iOS home-screen apps sometimes report a viewport shorter than the screen, leaving a gap
+// at the bottom. In that mode the app owns the whole screen, so size it to the screen.
+function fitBody() {
+  if (navigator.standalone) {
+    const portrait = window.matchMedia('(orientation: portrait)').matches;
+    const h = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+    document.body.style.bottom = 'auto';
+    document.body.style.height = h + 'px';
+  }
+}
+// Re-measure whenever the play area changes size (power-up bar appearing, rotation, etc.),
+// so the shooter is never pushed below the visible area.
+let lastStage = '';
+function relayout() {
+  fitBody();
+  const key = stage.clientWidth + 'x' + stage.clientHeight;
+  if (key !== lastStage) { lastStage = key; resize(); }
+}
+window.addEventListener('resize', relayout);
+window.addEventListener('orientationchange', () => setTimeout(relayout, 250));
+if (window.visualViewport) window.visualViewport.addEventListener('resize', relayout);
+if (window.ResizeObserver) new ResizeObserver(relayout).observe(stage);
+window.addEventListener('pageshow', relayout);
+renderPowerbar();   // render the bar first so the stage is measured at its final size
+relayout();
+setTimeout(relayout, 300);
+setTimeout(relayout, 1000);
 $best.textContent = best.toLocaleString();
 level = save ? save.level : 1;
 buildLevel(level);   // board shown behind the menu

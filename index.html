@@ -171,7 +171,7 @@ const TOP = 6;
 const SPEED = 1500;           // projectile speed, logical px / s
 const STONE = -1;
 const MAX_LEVEL = 500;
-const BUILD = '6';   // keep in sync with version.txt
+const BUILD = '7';   // keep in sync with version.txt
 
 const PALETTE = [
   { core: '#ffe14d', glow: '#ffd21f', dark: '#d99a00' }, // golden
@@ -1131,6 +1131,11 @@ function orbRow() {
 function showOverlay(html) { card.innerHTML = html; overlay.classList.remove('hidden'); }
 function hideOverlay() { overlay.classList.add('hidden'); }
 
+function screenInfo() {
+  const sab = getComputedStyle(document.documentElement).getPropertyValue('--sab').trim() || '0';
+  const sat = getComputedStyle(document.documentElement).getPropertyValue('--sat').trim() || '0';
+  return `${navigator.standalone ? 'app' : 'browser'} · ${innerWidth}×${innerHeight} · screen ${screen.width}×${screen.height} · body ${Math.round(document.body.getBoundingClientRect().height)} · safe ${sat}/${sab}`;
+}
 function showMenu() {
   state = 'menu';
   save = store.get('save', null);
@@ -1148,7 +1153,7 @@ function showMenu() {
     : `<p>Match 3 or more glowing orbs to pop them.<br>Knock loose ones down for bonus points!</p>
        <button class="btn" data-act="${save ? 'resume' : 'begin'}">Play</button>`}
     <p class="hint">Drag to aim, let go to shoot. Tap SWAP to switch orbs.<br>Clear each level before you run out of balls!<br>${MAX_LEVEL} levels · win power-ups 💣🌈🔥🫧</p>
-    <p class="hint" style="font-size:11px !important;opacity:.35 !important">version ${BUILD}</p>
+    <p class="hint" style="font-size:11px !important;opacity:.4 !important">version ${BUILD} · ${screenInfo()}</p>
   `);
 }
 

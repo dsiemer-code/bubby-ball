@@ -9,7 +9,8 @@ After that it opens full-screen like a normal app and works offline.
 ## How to play
 - Drag to aim, let go to shoot. Tap the **SWAP** orb (left of the shooter) to switch orbs.
 - Match 3 or more of the same color to pop them. Orbs left hanging fall off for bonus points.
-- Every few shots without a match, a new row drops in (dots under the shooter count down). Don't let the orbs reach the dashed line.
+- Each level gives you a limited number of balls (shown under the shooter). Clear every orb before you run out. Leftover balls are worth 100 points each.
+- Don't let the orbs reach the dashed line.
 - Losing a level just lets you retry it. Progress is saved.
 
 ## 500 levels
@@ -23,7 +24,7 @@ Difficulty ramps up gradually (more colors, more rows, faster drops). New twists
 | 12 | 🧊 Ice orbs: pop a neighbor to crack the ice |
 | 17 | ⚡ Lightning orbs: zap a whole row |
 | 23 | 🦎 Chameleon orbs: change color every shot |
-| 30 | ⏩ Rush levels: rows drop faster |
+| 30 | ⏩ Rush levels: new rows drop in every few shots |
 | 38 | ❓ Mystery orbs: color hidden until a neighbor pops |
 | 55 | 🍃 Windy levels: shots drift sideways |
 
@@ -37,7 +38,7 @@ Pick a cat buddy to play as. Each has a power that's best on certain levels, and
 | April | Shots melt ice and reveal mystery orbs they land next to | 🧊 ❓ | start |
 | Sky | Gift orbs give 2 power-ups | 🎁 🎉 | start |
 | Serie | Shots smash stones they touch | 🪨 | start |
-| Zippy | Rows take 2 extra shots to drop | ⏩ | level 15 |
+| Zippy | 5 extra balls every level, rows drop slower | ⏩ | level 15 |
 | Sparky | Lightning zaps 3 rows | ⚡ | level 20 |
 | Breezy | Ignores wind, chameleons hold still | 🍃 🦎 | level 45 |
 
@@ -46,7 +47,7 @@ Win them by clearing levels (more on every 5th level and boss levels) and from �
 - 💣 **Bomb**: blows up every orb near where it lands
 - 🌈 **Rainbow**: matches any color
 - 🔥 **Fireball**: burns straight through everything in its path
-- ❄️ **Freeze**: no new rows for 10 shots
+- 🫧 **+5 Balls**: five more balls for the current level (also offered when you run out)
 
 ## Files
 - `index.html`: the whole game (HTML, CSS, JS)

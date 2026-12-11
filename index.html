@@ -190,7 +190,7 @@ const TWISTS = [
   { key: 'ice',     at: 12, icon: '🧊', name: 'Ice Orbs',       desc: "Frozen orbs won't match. Pop something right next to one to crack the ice." },
   { key: 'bolt',    at: 17, icon: '⚡', name: 'Lightning Orbs', desc: 'Pop a lightning orb to zap its whole row!' },
   { key: 'cham',    at: 23, icon: '🦎', name: 'Chameleon Orbs', desc: 'These change color after every shot. Time it right!' },
-  { key: 'rush',    at: 30, icon: '⏩', name: 'Rush Levels',    desc: 'New rows drop in faster. Keep popping!' },
+  { key: 'rush',    at: 30, icon: '⏩', name: 'Rush Levels',    desc: 'New rows drop in every few shots. Keep popping!' },
   { key: 'mystery', at: 38, icon: '❓', name: 'Mystery Orbs',   desc: 'Their color is hidden until something next to them pops.' },
   { key: 'wind',    at: 55, icon: '🍃', name: 'Windy Levels',   desc: 'A breeze pushes your shots sideways. The aim line shows where they will go.' },
 ];
@@ -201,7 +201,7 @@ const POWERS = {
   bomb:    { icon: '💣', name: 'Bomb',     desc: 'Blows up nearby orbs' },
   rainbow: { icon: '🌈', name: 'Rainbow',  desc: 'Matches any color' },
   fire:    { icon: '🔥', name: 'Fireball', desc: 'Burns straight through' },
-  freeze:  { icon: '❄️', name: 'Freeze',   desc: 'No new rows for 10 shots' },
+  extra:   { icon: '🫧', name: '+5 Balls', desc: 'Adds 5 more balls' },
 };
 const POWER_KEYS = Object.keys(POWERS);
 
@@ -214,7 +214,7 @@ const BUDDIES = [
   { key: 'rocky',  name: 'Serie',  fur: '#faf3ec', dark: '#d2c3b6', eye: '#9cc6f2', collar: '#ff6fae', unlock: 1,  best: ['stone'],
     power: 'Rock Smash', desc: 'Your shots smash any stones they touch.' },
   { key: 'zippy',  name: 'Zippy',  fur: '#ffffff', dark: '#b9c7e0', eye: '#4fb4ff', unlock: 15, best: ['rush'],
-    power: 'Slowpoke', desc: 'New rows take 2 extra shots to drop in.' },
+    power: 'Extra Pocket', desc: '5 extra balls every level, and new rows drop in slower.' },
   { key: 'sparky', name: 'Sparky', fur: '#4a4060', dark: '#1d1630', eye: '#ffe14d', unlock: 20, best: ['bolt'],
     power: 'Super Zap', desc: 'Lightning orbs zap 3 rows instead of 1.' },
   { key: 'breezy', name: 'Breezy', fur: '#b3b9c6', dark: '#5f6676', eye: '#7ed957', unlock: 45, best: ['wind', 'cham'],
@@ -312,7 +312,8 @@ const store = {
 };
 let best = store.get('best', 0);
 let soundOn = store.get('sound', true);
-let inventory = store.get('powers', { bomb: 1, rainbow: 1, fire: 1, freeze: 1 });
+let inventory = store.get('powers', { bomb: 1, rainbow: 1, fire: 1, extra: 1 });
+if (typeof inventory.freeze === 'number') { inventory.extra = (inventory.extra || 0) + inventory.freeze; delete inventory.freeze; }
 for (const k of POWER_KEYS) if (typeof inventory[k] !== 'number') inventory[k] = 0;
 // migrate old saves (which had no level-start score semantics) gracefully
 let save = store.get('save', null);
@@ -520,6 +521,7 @@ let gridOffsetY = 0;
 let level = 1, score = 0, displayScore = 0, levelStartScore = 0;
 let cfg = null;
 let numColors = 4, shotsPerDrop = 7, misses = 0, wind = 0;
+let balls = 30, startBalls = 30, drops = false;
 let current = 0, next = 1;
 let projectile = null;
 let aiming = false, aimAngle = -Math.PI / 2;
@@ -611,7 +613,7 @@ function levelConfig(L) {
     if (unlocked.includes('gift') && rng() < 0.6) c.t.gift = twistAmount('gift', L, false, rng);
     if (unlocked.includes('shape') && rng() < 0.45) c.shape = pick(SHAPES);
   }
-  if (c.t.rush) c.shots = Math.max(3, c.shots - 2);
+  if (c.t.rush) c.shots = Math.max(4, c.shots);
   if (c.t.wind) c.wind = (rng() < 0.5 ? -1 : 1) * (110 + rng() * Math.min(240, 40 + L * 0.5));
   return c;
 }
@@ -679,6 +681,14 @@ function buildLevel(L) {
   if (t.cham) take(t.cham, cell => { cell.cham = true; });
   if (t.gift) take(t.gift, cell => { cell.gift = true; });
   removeUnattached();
+  // limited balls: based on how many colored orbs there are to clear, tighter as levels go up
+  let colored = 0, tricky = 0;
+  forEachCell(cell => { if (cell.c >= 0) colored++; if (cell.ice || cell.mystery) tricky++; if (cell.cham) tricky += 2; });
+  const f = Math.max(0.5, 0.68 - L * 0.0006);
+  startBalls = Math.ceil(colored * f + 7 + tricky + (cfg.t.stone || 0) + (cfg.t.wind ? 3 : 0) + (cfg.t.rush ? 6 : 0) + (cfg.kind === 'boss' ? 6 : 0));
+  if (has('zippy')) startBalls += 5;
+  balls = startBalls;
+  drops = !!cfg.t.rush;
   projectile = null;
   effects = []; fallers = []; particles = []; popups = []; rings = []; bolts = [];
   current = pickColor(); next = pickColor();
@@ -730,13 +740,14 @@ function clampAngle(a) {
 
 function shoot() {
   if (projectile || state !== 'playing') return;
+  if (!armed && balls <= 0) { showToast('Out of balls!'); return; }
   projectile = {
     x: shooterX, y: shooterY,
     vx: Math.cos(aimAngle) * SPEED, vy: Math.sin(aimAngle) * SPEED,
     color: current, power: armed, burned: 0,
   };
   if (armed) { armed = null; renderPowerbar(); }
-  else { current = next; next = pickColor(); }
+  else { current = next; next = pickColor(); balls--; }
   if (frozenShots > 0) frozenShots--;
   sfx.shoot();
 }
@@ -809,8 +820,10 @@ function flood(r, c, color) {
   return out;
 }
 
+let lastPlaced = null;
 function place(p) {
   const [r, c] = snapCell(p.x, p.y);
+  lastPlaced = [r, c];
   while (grid.length <= r) grid.push(new Array(COLS).fill(null));
   const ix = cellX(r, c), iy = cellY(r);
   let popped = [];
@@ -937,7 +950,9 @@ function dropFloating() {
   return dropped;
 }
 
+let simulating = false;
 function finishShot(hadPop, x, y, gained) {
+  if (simulating) { if (hadPop) dropFloating(); return; }
   if (hadPop) {
     const dropped = dropFloating();
     if (dropped) { gained += dropped * 20 * (dropped >= 6 ? 2 : 1); sfx.drop(dropped); shake = Math.max(shake, Math.min(10, 3 + dropped)); }
@@ -945,7 +960,7 @@ function finishShot(hadPop, x, y, gained) {
     misses = 0;
   } else {
     sfx.stick();
-    if (frozenShots <= 0) {
+    if (drops && frozenShots <= 0) {
       misses++;
       if (misses >= shotsPerDrop) { misses = 0; pushRow(); }
     }
@@ -970,6 +985,21 @@ function finishShot(hadPop, x, y, gained) {
     return;
   }
   checkLose();
+  if (state === 'playing' && balls <= 0 && !armed) outOfBalls();
+}
+
+function outOfBalls() {
+  state = 'over';
+  sfx.lose();
+  setTimeout(() => showOverlay(`
+    <h2>Out of balls!</h2>
+    <p>So close! Level ${level} still has orbs left.</p>
+    ${inventory.extra ? `<button class="btn" data-act="useExtra">Use 🫧 +5 Balls (${inventory.extra} left)</button>` : ''}
+    ${(() => { const rec = bestBuddyFor(cfg); return rec && rec.key !== buddy ? `<p class="progtxt">Try <b>${rec.name}</b>: ${rec.desc}</p>` : ''; })()}
+    <button class="btn ${inventory.extra ? 'alt' : ''}" data-act="retry">Try Level ${level} Again</button>
+    <button class="btn alt" data-act="buddyRestart">Change buddy &amp; retry</button>
+    <button class="btn alt" data-act="menu">Main Menu</button>
+  `), 600);
 }
 
 function pushRow() {
@@ -1029,6 +1059,7 @@ function rainbowBurst(x, y) {
 function showToast(text) { toast = { text, life: 2.2 }; }
 
 function awardGift(x, y) {
+  if (simulating) return;
   const k = POWER_KEYS[Math.floor(Math.random() * POWER_KEYS.length)];
   const n = has('lucky') ? 2 : 1;
   inventory[k] += n;
@@ -1061,10 +1092,10 @@ function usePower(k) {
   if (state !== 'playing') return;
   if (armed === k) { armed = null; inventory[k]++; store.set('powers', inventory); renderPowerbar(); sfx.swap(); return; }
   if (!inventory[k]) { showToast('Beat levels and pop 🎁 to earn more ' + POWERS[k].icon); return; }
-  if (k === 'freeze') {
-    inventory.freeze--; frozenShots = 10; misses = 0;
-    showToast('❄️ Frozen for 10 shots!');
-    [1200, 1500, 1800].forEach((f, i) => tone(f, 0.2, 'sine', 0.06, 0, i * 0.07));
+  if (k === 'extra') {
+    inventory.extra--; balls += 5;
+    showToast('🫧 +5 balls!');
+    [900, 1200, 1500].forEach((f, i) => tone(f, 0.15, 'sine', 0.07, 0, i * 0.06));
   } else {
     if (armed) inventory[armed]++;
     inventory[k]--; armed = k;
@@ -1115,7 +1146,7 @@ function showMenu() {
       <button class="btn alt" data-act="new">Start Over</button>`
     : `<p>Match 3 or more glowing orbs to pop them.<br>Knock loose ones down for bonus points!</p>
        <button class="btn" data-act="${save ? 'resume' : 'begin'}">Play</button>`}
-    <p class="hint">Drag to aim, let go to shoot. Tap SWAP to switch orbs.<br>${MAX_LEVEL} levels · win power-ups 💣🌈🔥❄️</p>
+    <p class="hint">Drag to aim, let go to shoot. Tap SWAP to switch orbs.<br>Clear each level before you run out of balls!<br>${MAX_LEVEL} levels · win power-ups 💣🌈🔥🫧</p>
   `);
 }
 
@@ -1179,7 +1210,7 @@ function startLevel(L, sc) {
     const title = cfg.kind === 'boss' ? '👑 Boss Level ' + level : cfg.kind === 'party' ? '🎉 Party Level ' + level
       : cfg.kind === 'final' ? '🏆 Final Level!' : 'Level ' + level;
     const sub = cfg.kind === 'party' ? 'Lots of gifts!' : cfg.kind === 'boss' ? 'Big reward if you win!' : (wind ? (wind < 0 ? '🍃 ← wind' : 'wind → 🍃') : '');
-    banner = { title, sub: sub || icons, life: 2 };
+    banner = { title, sub: [sub || icons, '🫧 ' + balls + ' balls'].filter(Boolean).join('  ·  '), life: 2.2 };
     const rec = bestBuddyFor(cfg);
     if (rec && rec.key !== buddy) setTimeout(() => { if (state === 'playing' && level === L) showToast('Tip: ' + rec.name + ' is great on this level!'); }, 2100);
   }
@@ -1187,7 +1218,8 @@ function startLevel(L, sc) {
 
 function levelClear() {
   state = 'clear';
-  const bonus = 500 * level;
+  const leftover = balls;
+  const bonus = 500 * level + leftover * 100;
   score += bonus;
   updateHud();
   sfx.win();
@@ -1203,7 +1235,7 @@ function levelClear() {
   const newBuds = BUDDIES.filter(b => isUnlocked(b) && !before.includes(b.key));
   setTimeout(() => showOverlay(`
     <h2>✨ Level ${finished} Clear! ✨</h2>
-    <p>Bonus <b>+${bonus.toLocaleString()}</b> · Score ${score.toLocaleString()}</p>
+    <p>Bonus <b>+${bonus.toLocaleString()}</b>${leftover ? ` <span style="opacity:.75">(🫧 ${leftover} balls left × 100)</span>` : ''}<br>Score ${score.toLocaleString()}</p>
     <p>You earned:</p>
     <div class="reward">${got.map(k => `<div><span class="ic">${POWERS[k].icon}</span><span class="nm">${POWERS[k].name}</span></div>`).join('')}</div>
     <div class="prog"><div style="width:${Math.max(2, Math.round((finished / MAX_LEVEL) * 100))}%"></div></div>
@@ -1285,6 +1317,9 @@ card.addEventListener('click', e => {
   else if (act === 'buddyRestart') showPicker(() => startLevel(level, levelStartScore));
   else if (act === 'buddyMenu') showPicker(() => showMenu());
   else if (act === 'go') { state = 'playing'; hideOverlay(); }
+  else if (act === 'useExtra') {
+    if (inventory.extra > 0) { inventory.extra--; balls += 5; store.set('powers', inventory); renderPowerbar(); state = 'playing'; hideOverlay(); showToast('🫧 +5 balls!'); }
+  }
   else if (act === 'unpause') { state = 'playing'; hideOverlay(); }
   else if (act === 'menu') showMenu();
   if (act !== 'new') confirmReset = false;
@@ -1509,7 +1544,7 @@ function draw() {
   if (state !== 'menu') {
     const bob = Math.sin(time * 3) * 1.2;
     const sa = swapAnim;
-    if (!projectile) drawShot(shooterX, shooterY + bob, armed, current, 1 - sa * 0.3);
+    if (!projectile && (balls > 0 || armed)) drawShot(shooterX, shooterY + bob, armed, current, 1 - sa * 0.3);
 
     // swap pod: a clearly visible ring with the next orb inside, labeled SWAP
     const sp = swapPos();
@@ -1549,21 +1584,30 @@ function draw() {
       ctx.fillText(BUD[buddy].name.toUpperCase(), bx, by + sz / 2 + 12);
     }
 
-    // shots-until-drop dots (centered under the shooter)
+    // balls left (under the shooter)
+    ctx.textAlign = 'center';
+    ctx.font = '900 22px -apple-system, system-ui, sans-serif';
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(30,15,70,.8)';
+    const ballTxt = balls + (balls === 1 ? ' ball' : ' balls');
+    ctx.strokeText(ballTxt, shooterX, shooterY + R + 28);
+    ctx.fillStyle = balls <= 5 ? `rgba(255,${110 + 40 * Math.sin(time * 8)},115,1)` : '#ffffff';
+    ctx.fillText(ballTxt, shooterX, shooterY + R + 28);
+
+    // rush levels: shots-until-a-new-row dots (above the shooter)
     const left = shotsPerDrop - misses;
     const perRow = Math.min(shotsPerDrop, 10);
-    for (let i = 0; i < shotsPerDrop; i++) {
-      const x = shooterX + ((i % perRow) - (perRow - 1) / 2) * 11, y = shooterY + R + 18 + Math.floor(i / perRow) * 11;
+    for (let i = 0; i < (drops ? shotsPerDrop : 0); i++) {
+      const x = shooterX + ((i % perRow) - (perRow - 1) / 2) * 11, y = shooterY - R - 16;
       ctx.fillStyle = frozenShots > 0 ? '#9fe3ff' : i < left ? (left <= 2 ? '#ff7a7f' : 'rgba(255,255,255,.75)') : 'rgba(255,255,255,.15)';
       ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill();
     }
     if (frozenShots > 0) {
       ctx.fillStyle = '#9fe3ff'; ctx.font = '800 12px -apple-system, system-ui, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('❄️ ' + frozenShots + ' shots', shooterX, shooterY + R + 40);
+      ctx.fillText('❄️ ' + frozenShots, shooterX + 40, shooterY - R - 12);
     }
     if (wind) {
       ctx.fillStyle = 'rgba(200,255,220,.8)'; ctx.font = '800 12px -apple-system, system-ui, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(wind < 0 ? '🍃 ← wind' : 'wind → 🍃', shooterX, shooterY - R - 30);
+      ctx.fillText(wind < 0 ? '🍃 ← wind' : 'wind → 🍃', shooterX + 98, shooterY - 44);
     }
   }
 
@@ -1702,10 +1746,58 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
+// ---------- test bot (used only by automated balance tests) ----------
+function countAll() { let n = 0; forEachCell(() => n++); return n; }
+function simulate(angle, color) {
+  const saved = { grid: grid.map(r => r.map(c => c && { ...c })), parity, gridOffsetY, effects, fallers, particles, popups, rings, bolts, shake };
+  simulating = true;
+  const before = countAll();
+  const b = { x: shooterX, y: shooterY, vx: Math.cos(angle) * SPEED, vy: Math.sin(angle) * SPEED, color, power: null, burned: 0 };
+  const h = 6 / SPEED;
+  for (let i = 0; i < 3000; i++) { stepBall(b, h); if (hitTest(b.x, b.y)) { place(b); break; } }
+  const gain = before + 1 - countAll();
+  const low = lowestY();
+  let setup = 0;
+  if (gain === 0 && lastPlaced) {
+    const [pr, pc] = lastPlaced;
+    for (const [a, bb] of neighbors(pr, pc)) { const cell = get(a, bb); if (cell && cell.c === color && !cell.ice) setup++; }
+  }
+  Object.assign(window, {});
+  grid = saved.grid; parity = saved.parity; gridOffsetY = saved.gridOffsetY;
+  effects = saved.effects; fallers = saved.fallers; particles = saved.particles; popups = saved.popups; rings = saved.rings; bolts = saved.bolts; shake = saved.shake;
+  simulating = false;
+  return gain * 10 + setup * 6 - (gain === 0 ? low / 60 : 0) + Math.random();
+}
+function botShot() {
+  let best = null;
+  for (const useNext of [false, true]) {
+    if (useNext && current === next) continue;
+    const col = useNext ? next : current;
+    for (let i = 0; i <= 80; i++) {
+      const a = -Math.PI + 0.12 + (Math.PI - 0.24) * i / 80;
+      const v = simulate(a, col);
+      if (!best || v > best.v) best = { v, a, useNext };
+    }
+  }
+  if (best.useNext) [current, next] = [next, current];
+  aimAngle = best.a;
+  shoot();
+  for (let i = 0; i < 2000 && projectile; i++) updateProjectile(1 / 120);
+  gridOffsetY = 0;
+  if (state === 'playing') checkLose();
+}
+
 // test hooks
 window.__bubby = {
+  botPlay(L) {
+    soundOn = false;
+    startLevel(L, 0); state = 'playing';
+    let shots = 0;
+    while (state === 'playing' && shots < 400) { botShot(); shots++; }
+    return { L, result: state, start: startBalls, left: balls, shots, kind: cfg.kind };
+  },
   get grid() { return grid; }, get state() { return state; }, get score() { return score; },
-  get level() { return level; }, get cfg() { return cfg; }, get inventory() { return inventory; },
+  get level() { return level; }, get balls() { return balls; }, set balls(v) { balls = v; }, get cfg() { return cfg; }, get inventory() { return inventory; },
   levelConfig, startLevel, get buddy() { return buddy; },
   clearBoard() { for (const row of grid) row.fill(null); grid[0][0] = { c: 0 }; },
 };

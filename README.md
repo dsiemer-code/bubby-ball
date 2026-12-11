@@ -7,16 +7,46 @@ Open the GitHub Pages URL in Safari, then tap **Share → Add to Home Screen**.
 After that it opens full-screen like a normal app and works offline.
 
 ## How to play
-- Drag to aim, let go to shoot. Tap the small "NEXT" orb to swap.
+- Drag to aim, let go to shoot. Tap the **SWAP** orb (left of the shooter) to switch orbs.
 - Match 3 or more of the same color to pop them. Orbs left hanging fall off for bonus points.
-- Every few shots without a match, a new row drops in. Don't let the orbs reach the dashed line.
-- Clear the board to win a power-up (two on every 3rd level):
-  - 💣 **Bomb**: blows up every orb near where it lands
-  - 🌈 **Rainbow**: matches any color
-  - 🔥 **Fireball**: burns straight through everything in its path
-  - ❄️ **Freeze**: no new rows for 10 shots
+- Every few shots without a match, a new row drops in (dots under the shooter count down). Don't let the orbs reach the dashed line.
+- Losing a level just lets you retry it. Progress is saved.
 
-Power-ups, best score and level progress are saved on the phone.
+## 500 levels
+Difficulty ramps up gradually (more colors, more rows, faster drops). New twists unlock along the way:
+
+| Level | Twist |
+|---|---|
+| 3 | 🎁 Gift orbs: pop or drop them for a free power-up |
+| 5 | 💗 Shaped boards (heart, V, waves, columns…) |
+| 8 | 🪨 Stones: can't be matched, must be dropped or blasted |
+| 12 | 🧊 Ice orbs: pop a neighbor to crack the ice |
+| 17 | ⚡ Lightning orbs: zap a whole row |
+| 23 | 🦎 Chameleon orbs: change color every shot |
+| 30 | ⏩ Rush levels: rows drop faster |
+| 38 | ❓ Mystery orbs: color hidden until a neighbor pops |
+| 55 | 🍃 Windy levels: shots drift sideways |
+
+After that, levels mix several twists. Every 25th level is a 🎉 party level (lots of gifts), every 50th is a 👑 boss level, and level 500 is the finale.
+
+## Buddies
+Pick a buddy to play as. Each has a power that's best on certain levels, and the game tells you who's best for each level.
+
+| Buddy | Power | Best for | Unlocks |
+|---|---|---|---|
+| Sunny | Shots melt ice and reveal mystery orbs they land next to | 🧊 ❓ | start |
+| Rocky | Shots smash stones they touch | 🪨 | start |
+| Lucky | Gift orbs give 2 power-ups | 🎁 🎉 | start |
+| Zippy | Rows take 2 extra shots to drop | ⏩ | level 15 |
+| Sparky | Lightning zaps 3 rows | ⚡ | level 20 |
+| Breezy | Ignores wind, chameleons hold still | 🍃 🦎 | level 45 |
+
+## Power-ups
+Win them by clearing levels (more on every 5th level and boss levels) and from 🎁 gift orbs:
+- 💣 **Bomb**: blows up every orb near where it lands
+- 🌈 **Rainbow**: matches any color
+- 🔥 **Fireball**: burns straight through everything in its path
+- ❄️ **Freeze**: no new rows for 10 shots
 
 ## Files
 - `index.html`: the whole game (HTML, CSS, JS)

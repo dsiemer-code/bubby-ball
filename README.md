@@ -58,14 +58,21 @@ After that, levels mix several twists. Every 25th level is a 🎉 party level (l
 ## The map
 Each world's map has its own scenery: a winding road with rivers, bridges, landmarks and decorations. Buttons along the bottom open:
 - 🧰 **Star chests**: every 30 stars opens a chest with 3 power-ups.
-- 🐱 **Kitten Cottage**: every kitten you rescue moves in, each with its own name and coat (60 to collect).
+- 🐱 **Kitten Cottage**: every kitten you rescue moves in, each with its own name and coat (60 to collect). Tap a kitten to pet it. Furniture arrives as the cottage fills up (couch, yarn, cat tree, sunny window, fish bowl, fireplace, big bed).
 - 🎀 **Closet**: dress up your cats with outfits unlocked by stars (bow, party hat, flower crown, glasses, wizard hat, crown, top hat, tiara, halo, rainbow crown).
+- 📒 **Sticker Book**: 37 stickers for things like finishing worlds, rescuing kittens, big combos, perfect levels and more.
 
 ## Extras
 - **Combo meter**: the golden ring around the shooter fills as you keep popping. When it's full your next shot is a free 💣.
 - **Big shots** get a "Great!", "Amazing!" or "Incredible!", and your cat buddy chats in a speech bubble.
 - **Bonus rounds**: after each world's boss level, 30 seconds of popping with unlimited balls for extra power-ups.
 - **Music**: a soft tune for each world (toggle in the menu or pause screen).
+- 💡 **Hints**: tap your buddy cat for a hint (3 per level). She shows a glowing path to a good shot.
+- ↩️ **Undo**: take back one shot per level (button on the left, or from the pause and game-over screens).
+- 🌙 **Relax mode**: endless boards with unlimited balls, and you can't lose. Start it from the menu.
+- 👑 **Boss creatures**: on boss levels a little creature drifts back and forth and bounces your shots away.
+- 🎄 **Holidays**: around Christmas, Valentine's Day, St. Patrick's Day and Halloween the game dresses up with falling snow, hearts, clovers or leaves, map decorations and a limited-time hat.
+- 💾 **Backup**: copy a code that holds all your progress and paste it back on any phone (from the menu).
 - **Stats**: orbs popped, kittens rescued, best combo and more, from the menu.
 
 ## Buddies

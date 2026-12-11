@@ -184,7 +184,7 @@
   .sign .big { display: block; font-size: 40px; text-align: center; margin: -2px 0 2px; }
   #mapfoot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 8px; padding: 18px 10px 10px;
     background: linear-gradient(0deg, rgba(10,6,30,.85), rgba(10,6,30,0)); pointer-events: none; }
-  .fbtn { pointer-events: auto; position: relative; flex: 0 1 120px; border: 0; border-radius: 18px; padding: 8px 6px; font: inherit; color: #fff;
+  .fbtn { pointer-events: auto; position: relative; flex: 0 1 100px; min-width: 0; border: 0; border-radius: 18px; padding: 8px 6px; font: inherit; color: #fff;
     background: rgba(255,255,255,.16); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; flex-direction: column; align-items: center; }
   .fbtn .ic { font-size: 24px; line-height: 1.1; }
   .fbtn .nm { font-size: 11px; font-weight: 800; opacity: .9; }
@@ -212,6 +212,36 @@
   .chestbig { font-size: 84px; margin: 6px 0; display: inline-block; }
   .chestbig.shake { animation: wiggle .5s ease-in-out infinite; }
   @keyframes wiggle { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-8deg) scale(1.05) } 75% { transform: rotate(8deg) scale(1.05) } }
+  #stoast { position: fixed; left: 50%; top: calc(var(--sat, 0px) + 10px); transform: translate(-50%, -140%); z-index: 50; display: flex; align-items: center; gap: 10px;
+    padding: 8px 16px 8px 10px; border-radius: 18px; background: linear-gradient(135deg, #ffe680, #ff9fd0); color: #3a1d60; font-size: 14px; text-align: left;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .45s cubic-bezier(.3,1.5,.5,1); pointer-events: none; }
+  #stoast.show { transform: translate(-50%, 0); }
+  .stickers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+  .stickers div { display: flex; flex-direction: column; align-items: center; padding: 6px 2px; border-radius: 14px; background: rgba(255,255,255,.1); font-size: 10.5px; font-weight: 800; line-height: 1.15; }
+  .stickers .ic { font-size: 30px; line-height: 1.2; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+  .stickers div.got { background: rgba(255,214,90,.2); box-shadow: inset 0 0 0 2px rgba(255,214,90,.6); }
+  .stickers div.no .ic { filter: grayscale(1) brightness(.6); opacity: .45; }
+  .stickers div.no { color: rgba(255,255,255,.55); font-weight: 600; }
+  .room { position: relative; height: 150px; margin: 8px 0 4px; border-radius: 18px; overflow: hidden;
+    background: linear-gradient(180deg, #f3c9a8 0 58%, #b9825a 58% 100%); box-shadow: inset 0 -4px 0 rgba(0,0,0,.15); }
+  .room::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 58%; background: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 14px, transparent 14px 28px); }
+  .room .f { position: absolute; transform: translate(-50%, -50%); line-height: 1; filter: drop-shadow(0 3px 2px rgba(0,0,0,.25)); }
+  .room .rk { position: absolute; transform: translate(-50%, -50%); }
+  .room .rk svg { display: block; }
+  .room .empty { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); color: #6a3c22; font-size: 13px; font-weight: 800; opacity: .7; }
+  .pet { animation: petwig .6s ease-in-out; }
+  @keyframes petwig { 0%,100% { transform: rotate(0) } 20% { transform: rotate(-10deg) scale(1.08) } 40% { transform: rotate(10deg) scale(1.12) } 60% { transform: rotate(-6deg) scale(1.06) } 80% { transform: rotate(4deg) } }
+  .cafe div { position: relative; }
+  .heart { position: absolute; left: 50%; top: 10px; pointer-events: none; font-size: 22px; animation: heartup 1s ease-out forwards; }
+  @keyframes heartup { from { transform: translate(-50%, 0) scale(.5); opacity: 1 } to { transform: translate(-50%, -46px) scale(1.2); opacity: 0 } }
+  textarea.code { width: 100%; height: 76px; border-radius: 12px; border: 0; padding: 8px; font: 13px/1.3 ui-monospace, Menlo, monospace; resize: none;
+    background: rgba(255,255,255,.92); color: #2a1450; -webkit-user-select: text; user-select: text; }
+  textarea.code.paste { font-size: 16px; height: 64px; }
+  #mapfall { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+  #mapfall span { position: absolute; top: -40px; animation: fall linear infinite; opacity: .85; }
+  @keyframes fall { from { transform: translate(0, 0) rotate(0) } to { transform: translate(30px, calc(100vh + 80px)) rotate(200deg) } }
+  .hol { display: inline-block; margin: 2px 0 6px; padding: 4px 14px; border-radius: 999px; background: rgba(255,255,255,.14); font-weight: 900; }
+  .closet .lim { font-size: 9px; font-weight: 900; color: #ffd65a; }
   .goalbox { display: inline-block; margin: 6px 0; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.14); font-weight: 800; }
 </style>
 </head>
@@ -237,10 +267,13 @@
         <button class="fbtn" data-foot="chest"><span class="ic">🧰</span><span class="nm" id="chestTxt">Star chest</span></button>
         <button class="fbtn" data-foot="cafe"><span class="ic">🐱</span><span class="nm">Kitten Cottage</span></button>
         <button class="fbtn" data-foot="closet"><span class="ic">🎀</span><span class="nm">Closet</span></button>
+        <button class="fbtn" data-foot="stickers"><span class="ic">📒</span><span class="nm" id="stickTxt">Stickers</span></button>
       </div>
+      <div id="mapfall"></div>
     </div>
     <div id="overlay"><div class="card" id="card"></div></div>
   </div>
+  <div id="stoast"></div>
   <div id="powerbar"></div>
 
 <script>
@@ -258,7 +291,7 @@ const SPEED = 1500;           // projectile speed, logical px / s
 const STONE = -1;
 const KITTY = -2;             // a trapped kitten (rescue levels)
 const MAX_LEVEL = 500;
-const BUILD = '12';   // keep in sync with version.txt
+const BUILD = '13';   // keep in sync with version.txt
 
 const PALETTE = [
   { core: '#ffe14d', glow: '#ffd21f', dark: '#d99a00' }, // golden
@@ -469,6 +502,34 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('bubby.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem('bubby.' + k, JSON.stringify(v)); } catch {} },
 };
+// Holidays: the game dresses up on its own around these dates.
+const heartPath = (x, y, k) => `M${x} ${y + 2 * k} C${x} ${y - 1 * k} ${x - 4.5 * k} ${y - 1.5 * k} ${x - 4.5 * k} ${y + 1.5 * k} C${x - 4.5 * k} ${y + 4 * k} ${x} ${y + 5.5 * k} ${x} ${y + 7 * k} C${x} ${y + 5.5 * k} ${x + 4.5 * k} ${y + 4 * k} ${x + 4.5 * k} ${y + 1.5 * k} C${x + 4.5 * k} ${y - 1.5 * k} ${x} ${y - 1 * k} ${x} ${y + 2 * k}Z`;
+const HOLIDAYS = {
+  xmas: { name: 'Merry Christmas!', icon: '🎄', fall: ['❄️', '❄️', '✨'], snow: true, deco: ['🎄', '⛄', '🎁', '❄️', '🦌'],
+    hat: { key: 'santa', name: 'Santa Hat', icon: '🎅', stars: 0, holiday: true,
+      svg: `<path d="M20 18 Q25 1 40 3 Q48 5 50 13 Q45 9 40 10 L44 18 Z" fill="#e23b3b" stroke="#a51d22" stroke-width="1"/><rect x="17" y="15" width="30" height="5.5" rx="2.7" fill="#fff"/><circle cx="50" cy="13.5" r="3.4" fill="#fff"/>` } },
+  valentine: { name: 'Happy Valentine\'s Day!', icon: '💕', fall: ['💗', '💕', '❤️'], deco: ['💕', '💌', '🌹', '💝'],
+    hat: { key: 'hearts', name: 'Heart Band', icon: '💗', stars: 0, holiday: true,
+      svg: `<path d="M15 20 Q32 9 49 20" stroke="#ff6fae" stroke-width="2.2" fill="none"/><path d="M24 15 L22 9 M40 15 L42 9" stroke="#ff6fae" stroke-width="1.2"/><path d="${heartPath(22, 3, 1)}" fill="#ff3b6f"/><path d="${heartPath(42, 3, 1)}" fill="#ff3b6f"/>` } },
+  patrick: { name: 'Happy St. Patrick\'s Day!', icon: '🍀', fall: ['🍀', '☘️'], deco: ['🍀', '🌈', '🪙', '☘️'],
+    hat: { key: 'lucky', name: 'Lucky Hat', icon: '🍀', stars: 0, holiday: true,
+      svg: `<rect x="23" y="3" width="18" height="14" rx="2" fill="#2f9a4a"/><rect x="23" y="12" width="18" height="3" fill="#1d1630"/><rect x="30" y="11.3" width="4.2" height="4.4" fill="none" stroke="#ffd21f" stroke-width="1.3"/><ellipse cx="32" cy="18" rx="14" ry="2.6" fill="#2f9a4a"/>` } },
+  halloween: { name: 'Happy Halloween!', icon: '🎃', fall: ['🍂', '🍁', '🍂'], deco: ['🎃', '👻', '🦇', '🕸️', '🍬'],
+    hat: { key: 'witch', name: 'Witch Hat', icon: '🧙', stars: 0, holiday: true,
+      svg: `<path d="M19 18 Q30 10 35 0 Q37 9 45 18 Z" fill="#3a2a5a" stroke="#1d1630" stroke-width="1"/><ellipse cx="32" cy="18.5" rx="17" ry="3" fill="#2a1f45"/><rect x="23" y="13.5" width="18" height="3" fill="#ff9c3f"/>` } },
+};
+function holidayNow() {
+  const o = new URLSearchParams(location.search).get('holiday');
+  if (o) return o === 'none' ? null : o;
+  const d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+  if (m === 12 || (m === 1 && day <= 2)) return 'xmas';
+  if (m === 2 && day >= 7 && day <= 14) return 'valentine';
+  if (m === 3 && day >= 14 && day <= 17) return 'patrick';
+  if (m === 10 && day >= 20) return 'halloween';
+  return null;
+}
+const HOLIDAY = HOLIDAYS[holidayNow()] || null;
+
 // Dress-up items, unlocked by total stars. Drawn on top of the cat's head (64×64 box).
 const OUTFITS = [
   { key: 'bow',    name: 'Pink Bow',     stars: 10,  icon: '🎀',
@@ -492,8 +553,14 @@ const OUTFITS = [
   { key: 'rainbow', name: 'Rainbow Crown', stars: 460, icon: '🌈',
     svg: `${['#ff5a5f', '#ff9c3f', '#ffe14d', '#5ff07a', '#4fb4ff', '#b57bff'].map((c, i) => `<path d="M${18 + i * 1.5} 19 Q32 ${2 + i * 2.2} ${46 - i * 1.5} 19" stroke="${c}" stroke-width="1.8" fill="none"/>`).join('')}` },
 ];
-let outfits = store.get('outfits', {});   // { buddyKey: outfitKey }
-const outfitOf = k => outfits[k] || null;
+let outfits = store.get('outfits', {});   // { buddyKey: outfitKey or 'none' }
+const allOutfits = () => HOLIDAY ? [HOLIDAY.hat, ...OUTFITS] : OUTFITS;
+function outfitOf(k) {
+  const v = outfits[k];
+  if (v === 'none') return null;
+  if (v && allOutfits().some(o => o.key === v)) return v;
+  return HOLIDAY ? HOLIDAY.hat.key : null;    // holiday hat by default during holidays
+}
 
 // Kittens rescued on rescue levels join the Kitten Cottage. Each has a name and a coat.
 const KITTEN_NAMES = ['Mochi', 'Biscuit', 'Pumpkin', 'Noodle', 'Pepper', 'Ziggy', 'Luna', 'Clover', 'Pickles', 'Waffles',
@@ -520,10 +587,82 @@ const CAFE_SIZE = KITTEN_NAMES.length;
 let kittensSaved = store.get('kittens', 0);
 
 // Lifetime stats for the stats page
-let stats = Object.assign({ popped: 0, dropped: 0, shots: 0, bestCombo: 0, powers: 0, levels: 0, bonus: 0 }, store.get('stats', {}));
+let stats = Object.assign({ popped: 0, dropped: 0, shots: 0, bestCombo: 0, powers: 0, levels: 0, bonus: 0, gifts: 0, hints: 0, undos: 0,
+  bigDrop: 0, kinds: [], relax: 0, perfect: 0, closeCall: 0, sharp: 0, dressed: 0, petted: 0 }, store.get('stats', {}));
 const saveStats = () => store.set('stats', stats);
 let chestsOpened = store.get('chests', 0);
 const CHEST_EVERY = 30;   // stars per star chest
+
+// Sticker book: little achievements, each with a cute sticker.
+const STICKERS = [
+  { key: 'first',   icon: '🌟', name: 'First Pop',        desc: 'Clear your first level',            ok: () => stats.levels >= 1 },
+  ...WORLDS.map((w, i) => ({ key: 'world' + i, icon: w.icon, name: w.name, desc: `Finish all of ${w.name}`, ok: () => maxLevel > (i + 1) * 50 || (i === 9 && store.get('beaten', false)) })),
+  { key: 'kit1',    icon: '🐱', name: 'Kitten Friend',    desc: 'Rescue a kitten',                    ok: () => kittensSaved >= 1 },
+  { key: 'kit10',   icon: '🏡', name: 'Cozy Cottage',     desc: 'Rescue 10 kittens',                  ok: () => kittensSaved >= 10 },
+  { key: 'kit30',   icon: '🧶', name: 'Cat Herder',       desc: 'Rescue 30 kittens',                  ok: () => kittensSaved >= 30 },
+  { key: 'kit60',   icon: '👑', name: 'Full House',       desc: 'Rescue all 60 kittens',              ok: () => kittensSaved >= 60 },
+  { key: 'star50',  icon: '⭐', name: 'Star Gazer',       desc: 'Collect 50 stars',                   ok: () => totalStars() >= 50 },
+  { key: 'star200', icon: '🌠', name: 'Star Catcher',     desc: 'Collect 200 stars',                  ok: () => totalStars() >= 200 },
+  { key: 'star600', icon: '🌌', name: 'Superstar',        desc: 'Collect 600 stars',                  ok: () => totalStars() >= 600 },
+  { key: 'perfect', icon: '💯', name: 'Perfect!',         desc: 'Get ★★★ on a level',                 ok: () => stats.perfect >= 1 },
+  { key: 'combo5',  icon: '🔥', name: 'On Fire',          desc: 'Pop 5 shots in a row',               ok: () => stats.bestCombo >= 5 },
+  { key: 'combo10', icon: '🌪️', name: 'Unstoppable',      desc: 'Pop 10 shots in a row',              ok: () => stats.bestCombo >= 10 },
+  { key: 'drop20',  icon: '💥', name: 'Avalanche',        desc: 'Drop 20 orbs with one shot',         ok: () => stats.bigDrop >= 20 },
+  { key: 'sharp',   icon: '🎯', name: 'Sharp Shooter',    desc: 'Clear a level using 10 balls or less', ok: () => stats.sharp >= 1 },
+  { key: 'close',   icon: '😅', name: 'Close Call',       desc: 'Win with only 1 ball left',          ok: () => stats.closeCall >= 1 },
+  { key: 'pop1k',   icon: '🫧', name: 'Pop Star',         desc: 'Pop 1,000 orbs',                     ok: () => stats.popped >= 1000 },
+  { key: 'pop10k',  icon: '🎆', name: 'Pop Legend',       desc: 'Pop 10,000 orbs',                    ok: () => stats.popped >= 10000 },
+  { key: 'gifts',   icon: '🎁', name: 'Gift Grabber',     desc: 'Collect 25 gifts',                   ok: () => stats.gifts >= 25 },
+  { key: 'powers',  icon: '🧪', name: 'Power Player',     desc: 'Use every kind of power-up',         ok: () => POWER_KEYS.every(k => stats.kinds.includes(k)) },
+  { key: 'chest',   icon: '🧰', name: 'Treasure Hunter',  desc: 'Open a star chest',                  ok: () => chestsOpened >= 1 },
+  { key: 'dress',   icon: '🎀', name: 'Fashion Cat',      desc: 'Dress up a cat in the closet',       ok: () => stats.dressed >= 1 },
+  { key: 'pet',     icon: '💗', name: 'Purr Machine',     desc: 'Pet 20 kittens in the cottage',      ok: () => stats.petted >= 20 },
+  { key: 'bonus',   icon: '⏱️', name: 'Speedy Paws',      desc: 'Pop 60 orbs in one bonus round',     ok: () => (store.get('bestBonus', 0)) >= 60 },
+  { key: 'relax',   icon: '🌙', name: 'Chill Kitty',      desc: 'Clear a board in relax mode',        ok: () => stats.relax >= 1 },
+  { key: 'hint',    icon: '💡', name: 'Bright Idea',      desc: 'Ask your buddy for a hint',          ok: () => stats.hints >= 1 },
+  { key: 'undo',    icon: '↩️', name: 'Second Chance',    desc: 'Undo a shot',                        ok: () => stats.undos >= 1 },
+  { key: 'boss',    icon: '🛡️', name: 'Boss Buster',      desc: 'Beat a boss level',                  ok: () => maxLevel > 50 },
+  { key: 'holiday', icon: '🎉', name: 'Holiday Spirit',   desc: 'Play on a holiday',                  ok: () => !!HOLIDAY },
+];
+let stickers = store.get('stickers', []);
+let stickerQueue = [];   // newly earned, shown on the next level-clear card
+function checkStickers(silent = false) {
+  if (typeof simulating !== 'undefined' && simulating) return [];
+  const got = [];
+  for (const st of STICKERS) if (!stickers.includes(st.key) && st.ok()) { stickers.push(st.key); got.push(st); }
+  if (got.length) { store.set('stickers', stickers); if (!silent) { stickerQueue.push(...got); for (const st of got) stickerToast(st); } }
+  return got;
+}
+let stoastTimer = null;
+function stickerToast(st) {
+  const el = document.getElementById('stoast');
+  if (!el) return;
+  el.innerHTML = `<span style="font-size:30px">${st.icon}</span><span><b>New sticker!</b><br>${st.name}</span>`;
+  el.classList.add('show');
+  clearTimeout(stoastTimer);
+  stoastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  if (typeof sfx !== 'undefined') sfx.gift();
+}
+
+// Progress backup: everything packed into one code she can save in Notes or email to herself.
+function makeBackup() {
+  let st = '';
+  for (let L = 1; L <= MAX_LEVEL; L++) st += starsMap[L] || 0;
+  const data = { v: 1, m: maxLevel, s: st.replace(/0+$/, ''), p: inventory, k: kittensSaved, o: outfits, b: buddy, w: seenWorlds,
+    c: chestsOpened, t: stats, bd: bonusDone, sk: stickers, bb: store.get('bestBonus', 0), x: store.get('beaten', false) };
+  return 'BUBBY1-' + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+}
+function restoreBackup(code) {
+  const raw = code.trim().replace(/\s+/g, '');
+  if (!raw.startsWith('BUBBY1-')) throw new Error('bad');
+  const d = JSON.parse(decodeURIComponent(escape(atob(raw.slice(7)))));
+  const stars = {};
+  for (let i = 0; i < (d.s || '').length; i++) if (+d.s[i]) stars[i + 1] = +d.s[i];
+  store.set('maxLevel', d.m || 1); store.set('stars', stars); store.set('powers', d.p || {}); store.set('kittens', d.k || 0);
+  store.set('outfits', d.o || {}); store.set('buddy', d.b || null); store.set('seenWorlds', d.w || []); store.set('chests', d.c || 0);
+  store.set('stats', d.t || {}); store.set('bonusDone', d.bd || []); store.set('stickers', d.sk || []); store.set('bestBonus', d.bb || 0);
+  store.set('beaten', !!d.x); store.set('save', null);
+}
 
 // Cute cat faces drawn as SVG (used in menus and, as images, on the game board).
 function buddySVG(b, size = 64, outfit = b.kitten ? null : outfitOf(b.key)) {
@@ -575,7 +714,7 @@ function buddySVG(b, size = 64, outfit = b.kitten ? null : outfitOf(b.key)) {
     if (b.pattern === 'patch') marks = `<path d="M8 20 Q22 14 30 22 Q30 34 20 40 Q8 38 8 20Z" fill="${m}"/>`;
   }
   // dress-up items from the closet
-  const O = OUTFITS.find(o => o.key === outfit);
+  const O = allOutfits().find(o => o.key === outfit);
   if (O) top += O.svg;
   const pupil = b.key === 'sparky' ? 1.6 : 2.2;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">
@@ -821,6 +960,7 @@ function audio() {
   return actx;
 }
 function tone(freq, dur, type = 'sine', vol = 0.15, slide = 0, delay = 0) {
+  if (simulating) return;
   const a = audio(); if (!a) return;
   const t = a.currentTime + delay;
   const o = a.createOscillator(), gn = a.createGain();
@@ -913,6 +1053,13 @@ const COMBO_MAX = 5;
 let speech = null, lastSay = -99, cheer = null;
 let bonusMode = false, bonusTime = 0, bonusPopped = 0, bonusRound = 0;
 const BONUS_TIME = 30;
+let relaxMode = false, relaxRound = 0;
+let hintsLeft = 3, hintGuide = null, undoSnap = null, undoUsed = false;
+let creature = null;
+const HINTS_PER_LEVEL = 3;
+// boss levels: a little creature drifts back and forth and bounces shots away
+const BOSS_PETS = ['🦔', '🦇', '🐐', '☁️', '🐒', '🐝', '🦉', '🐉', '👾', '🎈'];
+let holidayFx = [];
 let current = 0, next = 1;
 let projectile = null;
 let aiming = false, aimAngle = -Math.PI / 2;
@@ -1067,8 +1214,17 @@ function bonusConfig(L) {
   return { L, rng: mulberry32(L * 131 + bonusRound * 977 + 5), colors: 4, rows: 8, shots: 99, shape: 'full', t: {}, intro: null,
     kind: 'bonus', wind: 0, reward: 0, world: worldOf(L), goal: 'clear', goalIntro: null, pattern: null };
 }
+function relaxConfig(L) {
+  const rng = mulberry32((Date.now() & 0xffffff) + relaxRound * 977);
+  const c = { L, rng, colors: 5, rows: 10, shots: 99, shape: 'full', t: { gift: 2 }, intro: null,
+    kind: 'relax', wind: 0, reward: 0, world: worldOf(L), goal: 'clear', goalIntro: null, pattern: null };
+  const r = rng();
+  if (r < 0.35) { const ok = PATTERNS.filter(p => !p.goal && p.needs.every(k => k === 'gift')); if (ok.length) c.pattern = ok[Math.floor(rng() * ok.length)]; }
+  else if (r < 0.7) c.shape = SHAPES[Math.floor(rng() * SHAPES.length)];
+  return c;
+}
 function buildLevel(L) {
-  cfg = bonusMode ? bonusConfig(L) : levelConfig(L);
+  cfg = bonusMode ? bonusConfig(L) : relaxMode ? relaxConfig(L) : levelConfig(L);
   const rng = cfg.rng;
   const randC = () => Math.floor(rng() * numColors);
   numColors = cfg.colors;
@@ -1168,7 +1324,10 @@ function buildLevel(L) {
   const f = Math.max(0.5, 0.68 - L * 0.0006) * Math.pow(10 / Math.max(10, cfg.rows), 0.3);
   startBalls = Math.ceil((colored * f + 7 + tricky + stones + (cfg.t.wind ? 3 : 0) + (cfg.t.rush ? 6 : 0) + (cfg.kind === 'boss' ? 6 : 0)) * (pat && pat.art ? 1.1 : 1));
   if (has('zippy')) startBalls += 5;
-  if (bonusMode) startBalls = 999;
+  creature = cfg.kind === 'boss' ? { icon: BOSS_PETS[cfg.world] || '🦔', hit: 0 } : null;
+  if (creature) startBalls += 4;
+  if (bonusMode || relaxMode) startBalls = 999;
+  hintsLeft = HINTS_PER_LEVEL; hintGuide = null; undoSnap = null; undoUsed = false;
   balls = startBalls;
   combo = 0; comboMeter = 0; freeArmed = false; levelKittens = 0; speech = null; cheer = null; streaksFx = [];
   drops = !!cfg.t.rush;
@@ -1230,13 +1389,18 @@ function clampAngle(a) {
 function shoot() {
   if (projectile || state !== 'playing') return;
   if (!armed && balls <= 0) { showToast('Out of balls!'); return; }
+  if (!simulating && !bonusMode) undoSnap = {
+    grid: grid.map(r => r.map(c => c && { ...c })), parity, gridOffsetY: 0, balls, current, next, armed, freeArmed, misses, frozenShots,
+    score, giftsGot, dropCount, combo, comboMeter, levelKittens, inventory: { ...inventory }, scrollY: scrollTarget(),
+  };
+  hintGuide = null;
   projectile = {
     x: shooterX, y: shooterY,
     vx: Math.cos(aimAngle) * SPEED, vy: Math.sin(aimAngle) * SPEED,
     color: current, power: armed, burned: 0,
   };
   if (armed) { armed = null; freeArmed = false; renderPowerbar(); }
-  else { current = next; next = pickColor(); if (!bonusMode) balls--; }
+  else { current = next; next = pickColor(); if (!bonusMode && !relaxMode) balls--; }
   if (!simulating) stats.shots++;
   if (frozenShots > 0) frozenShots--;
   sfx.shoot();
@@ -1262,6 +1426,18 @@ function stepBall(b, h) {
   b.x += b.vx * h; b.y += b.vy * h;
   if (b.x < R) { b.x = 2 * R - b.x; b.vx = Math.abs(b.vx); }
   else if (b.x > W - R) { b.x = 2 * (W - R) - b.x; b.vx = -Math.abs(b.vx); }
+  if (creature && b.power !== 'fire') {
+    const c = creaturePos(), dx = b.x - c.x, dy = b.y - c.y, d = Math.hypot(dx, dy), min = R + CREATURE_R;
+    if (d < min && d > 0) {
+      const nx = dx / d, ny = dy / d, dot = b.vx * nx + b.vy * ny;
+      if (dot < 0) { b.vx -= 2 * dot * nx; b.vy -= 2 * dot * ny; b.bounced = true; }
+      b.x = c.x + nx * min; b.y = c.y + ny * min;
+    }
+  }
+}
+const CREATURE_R = 22;
+function creaturePos() {
+  return { x: W / 2 + Math.sin(time * 0.8) * (W / 2 - 46), y: viewBottom() + 26 + Math.sin(time * 2.1) * 6 };
 }
 
 function updateProjectile(dt) {
@@ -1275,6 +1451,12 @@ function updateProjectile(dt) {
       burnAround(p);
       continue;
     }
+    if (p.bounced && !p.said) {
+      p.said = true; creature.hit = 0.5;
+      tone(320, 0.14, 'triangle', 0.08, 260);
+      if (Math.random() < 0.5) say(['Hey!', 'Move it!', 'Shoo!', 'Boing!'][Math.floor(Math.random() * 4)], true);
+    }
+    if (p.y > shooterY + R * 2 && p.vy > 0) { projectile = null; showToast('Bounced away!'); finishShot(false, p.x, shooterY, 0); return; }
     if (hitTest(p.x, p.y)) { place(p); projectile = null; return; }
   }
 }
@@ -1478,6 +1660,7 @@ function finishShot(hadPop, x, y, gained) {
     const dropped = dropFloating();
     dropCount += dropped;
     stats.popped += pops; stats.dropped += dropped;
+    stats.bigDrop = Math.max(stats.bigDrop, dropped);
     if (bonusMode) bonusPopped += pops + dropped;
     if (dropped) { gained += dropped * 20 * (dropped >= 6 ? 2 : 1); sfx.drop(dropped); shake = Math.max(shake, Math.min(10, 3 + dropped)); }
     if (gained) addScore(gained, x, y);
@@ -1521,6 +1704,28 @@ function finishShot(hadPop, x, y, gained) {
 
   updateHud();
   saveStats();
+  checkStickers();
+  if (relaxMode) {
+    if (coloredLeft() === 0) {
+      relaxRound++; stats.relax++; saveStats(); checkStickers();
+      burst(); sfx.win(); showToast('🌙 Board cleared! Here\'s a new one…');
+      say(['So relaxing!', 'Purrrr…', 'Nice and easy!'][Math.floor(Math.random() * 3)], true);
+      buildLevel(level); scrollY = scrollTarget();
+      return;
+    }
+    // you can't lose in relax mode: when the orbs get close, the bottom rows float away
+    if (lowestY() > deathY - ROW_H * 1.5) {
+      let n = 0;
+      for (let k = 0; k < 3; k++) {
+        const row = grid.pop(); if (!row) break;
+        row.forEach((cell, c) => { if (cell) { n++; fallers.push({ x: cellX(grid.length, c), y: cellY(grid.length), vx: (Math.random() - 0.5) * 120, vy: -Math.random() * 150, cell }); } });
+      }
+      if (n) { showToast('🌙 Whoosh! Making some room'); sfx.drop(n); }
+      while (grid.length && grid[grid.length - 1].every(v => !v)) grid.pop();
+      if (coloredLeft() === 0) { relaxRound++; stats.relax++; saveStats(); buildLevel(level); scrollY = scrollTarget(); }
+    }
+    return;
+  }
   if (bonusMode) {
     if (coloredLeft() === 0) { bonusRound++; burst(); sfx.win(); showToast('Board cleared! Here comes another…'); const t = bonusTime; buildLevel(level); bonusTime = t; scrollY = scrollTarget(); }
     return;
@@ -1566,6 +1771,7 @@ function outOfBalls() {
     <h2>Out of balls!</h2>
     <p>So close! ${goal.type === 'clear' ? `Level ${level} still has orbs left.` : `Still to go: ${goalText(goal).replace(/^\S+ /, '')} (${goalLeft()} left)`}</p>
     ${inventory.extra ? `<button class="btn" data-act="useExtra">Use 🫧 +5 Balls (${inventory.extra} left)</button>` : ''}
+    ${canUndo() ? `<button class="btn alt" data-act="undo">↩️ Undo last shot</button>` : ''}
     ${(() => { const rec = bestBuddyFor(cfg); return rec && rec.key !== buddy ? `<p class="progtxt">Try <b>${rec.name}</b>: ${rec.desc}</p>` : ''; })()}
     <button class="btn ${inventory.extra ? 'alt' : ''}" data-act="retry">Try Level ${level} Again</button>
     <button class="btn alt" data-act="buddyRestart">Change buddy &amp; retry</button>
@@ -1591,7 +1797,7 @@ function lowestY() {
   return b ? TOP + scrollTarget() + b : 0;
 }
 function checkLose() {
-  if (bonusMode) return;
+  if (bonusMode || relaxMode) return;
   if (lowestY() > deathY) gameOver();
 }
 
@@ -1632,7 +1838,7 @@ function showToast(text) { toast = { text, life: 2.2 }; }
 
 function awardGift(x, y) {
   if (simulating) return;
-  giftsGot++;
+  giftsGot++; stats.gifts++;
   if (Math.random() < 0.4) say(['Ooh, presents!', 'A gift!', 'Lucky us!'][Math.floor(Math.random() * 3)]);
   const k = POWER_KEYS[Math.floor(Math.random() * POWER_KEYS.length)];
   const n = has('lucky') ? 2 : 1;
@@ -1667,8 +1873,10 @@ function usePower(k) {
   if (freeArmed) { showToast('Shoot your free 💣 first!'); return; }
   if (armed === k) { armed = null; inventory[k]++; store.set('powers', inventory); renderPowerbar(); sfx.swap(); return; }
   if (!inventory[k]) { showToast('Beat levels and pop 🎁 to earn more ' + POWERS[k].icon); return; }
+  if (!stats.kinds.includes(k)) stats.kinds.push(k);
   if (k === 'extra') {
-    inventory.extra--; balls += 5;
+    if (relaxMode) { showToast('No need, balls are unlimited! ∞'); return; }
+    inventory.extra--; balls += 5; saveStats();
     showToast('🫧 +5 balls!');
     [900, 1200, 1500].forEach((f, i) => tone(f, 0.15, 'sine', 0.07, 0, i * 0.06));
   } else {
@@ -1679,6 +1887,7 @@ function usePower(k) {
   }
   store.set('powers', inventory);
   renderPowerbar();
+  checkStickers();
 }
 function grantRewards(n) {
   const got = [];
@@ -1693,7 +1902,7 @@ function grantRewards(n) {
 
 // ---------- hud / overlays ----------
 function updateHud() {
-  $level.textContent = level;
+  $level.textContent = relaxMode ? '🌙' : level;
   $best.textContent = '★' + totalStars();
   if (goal.type === 'clear') { $goalLbl.textContent = 'Score'; $score.textContent = displayScore.toLocaleString(); }
   else {
@@ -1719,7 +1928,7 @@ function screenInfo() {
 }
 function showMenu() {
   state = 'menu';
-  bonusMode = false;
+  bonusMode = false; relaxMode = false; creature = null;
   hideMap();
   setMusic(worldOf(maxLevel));
   const w = worldOf(maxLevel);
@@ -1727,11 +1936,13 @@ function showMenu() {
   const started = maxLevel > 1 || Object.keys(starsMap).length > 0;
   showOverlay(`
     <h1>Bubby Ball</h1>
+    ${HOLIDAY ? `<div class="hol">${HOLIDAY.icon} ${HOLIDAY.name}</div>` : ''}
     ${catsRow(52)}
     ${started ? `
       <div class="prog"><div style="width:${Math.max(2, pct)}%"></div></div>
       <p class="progtxt">${WORLDS[w].icon} ${WORLDS[w].name} · Level ${maxLevel} · ★ ${totalStars()}</p>
       <button class="btn" data-act="play">Play · Level ${maxLevel}</button>
+      <button class="btn alt" data-act="relax">🌙 Relax mode <span style="font-size:13px;opacity:.75">· endless, no limits</span></button>
       ${buddy ? `<button class="btn alt budbtn" data-act="buddyMenu"><span class="av">${buddySVG(BUD[buddy], 30)}</span> Buddy: ${BUD[buddy].name} · change</button>` : ''}`
     : `<p>Help April, Sky and Serie follow the trail of glowing orbs through 10 magical worlds!</p>
        <button class="btn" data-act="play">Play</button>`}
@@ -1739,6 +1950,10 @@ function showMenu() {
     <div style="display:flex;gap:8px">
       ${started ? `<button class="btn alt" data-act="stats" style="font-size:15px">📊 Stats</button>` : ''}
       <button class="btn alt" data-act="music" style="font-size:15px">${musicOn ? '🎵 Music: on' : '🎵 Music: off'}</button>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn alt" data-act="stickers" style="font-size:15px">📒 Stickers</button>
+      <button class="btn alt" data-act="backup" style="font-size:15px">💾 Backup</button>
     </div>
     ${started ? `<button class="btn alt" data-act="reset" style="font-size:13px;padding:8px;margin-top:10px;opacity:.6">Reset progress</button>` : ''}
     <p class="hint" style="font-size:11px !important;opacity:.4 !important">version ${BUILD} · ${screenInfo()}</p>
@@ -1770,7 +1985,7 @@ const MAPART = [
 ];
 function showMap(w = worldOf(maxLevel), focus = null) {
   state = 'map';
-  bonusMode = false;
+  bonusMode = false; relaxMode = false; creature = null;
   hideOverlay();
   mapWorld = Math.max(0, Math.min(WORLDS.length - 1, w));
   setMusic(mapWorld);
@@ -1820,7 +2035,8 @@ function showMap(w = worldOf(maxLevel), focus = null) {
     const y = topPad - 90 + rnd() * (49 * NODE_GAP + 160);
     const x = 14 + rnd() * (MW - 28);
     if (Math.abs(x - roadX(y)) < 50) continue;
-    const e = art.deco[Math.floor(rnd() * art.deco.length)];
+    const hol = HOLIDAY && rnd() < 0.18;
+    const e = hol ? HOLIDAY.deco[Math.floor(rnd() * HOLIDAY.deco.length)] : art.deco[Math.floor(rnd() * art.deco.length)];
     html += `<span class="deco" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;font-size:${(18 + rnd() * 16).toFixed(0)}px;opacity:${(0.75 + rnd() * 0.25).toFixed(2)}">${e}</span>`;
   }
   // bigger landmarks every 10 levels
@@ -1861,6 +2077,7 @@ function updateFoot() {
   document.getElementById('chestTxt').textContent = ready > 0 ? (ready > 1 ? ready + ' chests!' : 'Open chest!') : `★ ${totalStars() % CHEST_EVERY}/${CHEST_EVERY}`;
   const cafe = mapEl.querySelector('[data-foot=cafe] .nm');
   cafe.textContent = `Cottage · ${Math.min(kittensSaved, CAFE_SIZE)}/${CAFE_SIZE}`;
+  document.getElementById('stickTxt').textContent = `Stickers · ${stickers.length}/${STICKERS.length}`;
 }
 mapEl.querySelector('#mapfoot').addEventListener('click', e => {
   const b = e.target.closest('[data-foot]'); if (!b) return;
@@ -1869,6 +2086,7 @@ mapEl.querySelector('#mapfoot').addEventListener('click', e => {
   if (k === 'chest') showChest();
   else if (k === 'cafe') showCafe();
   else if (k === 'closet') showCloset(buddy || 'sunny');
+  else if (k === 'stickers') showStickers(true);
 });
 function backToMapBtn() { return `<button class="btn alt" data-act="toMap">← Back to map</button>`; }
 
@@ -1892,6 +2110,7 @@ function openChest() {
   if (chestsReady() <= 0) return showChest();
   chestsOpened++; store.set('chests', chestsOpened);
   const got = grantRewards(3);
+  checkStickers();
   burst(); sfx.gift(); setTimeout(() => sfx.win(), 200);
   showOverlay(`
     <h2>🎉 Yay!</h2>
@@ -1902,20 +2121,44 @@ function openChest() {
   updateFoot();
 }
 
+// cottage furniture arrives as more kittens move in: [kittens needed, emoji, name, x%, y%, size]
+const FURNITURE = [
+  [1, '🧺', 'basket', 16, 80, 34], [5, '🛋️', 'cushion couch', 40, 74, 44], [10, '🧶', 'yarn', 62, 86, 24], [20, '🌳', 'cat tree', 86, 50, 64],
+  [30, '🪟', 'sunny window', 30, 26, 46], [40, '🐠', 'fish bowl', 62, 52, 28], [50, '🔥', 'cozy fireplace', 8, 52, 34], [60, '🛏️', 'big comfy bed', 72, 76, 44],
+];
+const KIT_SPOTS = [[18, 70], [42, 62], [60, 80], [86, 30], [32, 44], [76, 70]];
 function showCafe() {
   state = 'mapcard';
   const n = Math.min(kittensSaved, CAFE_SIZE);
   let grid = '';
   for (let i = 0; i < CAFE_SIZE; i++) {
-    if (i < n) { const k = kittenDef(i); grid += `<div>${buddySVG(k, 46)}<span>${k.name}</span></div>`; }
+    if (i < n) { const k = kittenDef(i); grid += `<div data-act="pet" data-i="${i}">${buddySVG(k, 46)}<span>${k.name}</span></div>`; }
     else grid += `<div><span class="q">?</span><span style="opacity:.4">???</span></div>`;
   }
+  const have = FURNITURE.filter(f => n >= f[0]), nextF = FURNITURE.find(f => n < f[0]);
+  let room = have.map(f => `<span class="f" style="left:${f[3]}%;top:${f[4]}%;font-size:${f[5]}px">${f[1]}</span>`).join('');
+  for (let i = 0; i < Math.min(n, KIT_SPOTS.length); i++) {
+    const [x, y] = KIT_SPOTS[i];
+    room += `<span class="rk" data-act="pet" data-i="${i}" style="left:${x}%;top:${y}%">${buddySVG(kittenDef(i), 40)}</span>`;
+  }
+  if (!n) room += `<span class="empty">It's a little empty… rescue some kittens!</span>`;
   showOverlay(`
-    <h2>🐱 Kitten Cottage</h2>
-    <p class="progtxt">${n} of ${CAFE_SIZE} kittens${kittensSaved > CAFE_SIZE ? ` · ${kittensSaved - CAFE_SIZE} more visiting friends` : ''}</p>
-    <p style="font-size:14px">Every kitten you rescue on 🐱 levels comes to live here.</p>
+    <h2>🏡 Kitten Cottage</h2>
+    <div class="room">${room}</div>
+    <p class="progtxt">${n} of ${CAFE_SIZE} kittens${kittensSaved > CAFE_SIZE ? ` · ${kittensSaved - CAFE_SIZE} more visiting friends` : ''}${nextF ? ` · ${nextF[1]} ${nextF[2]} at ${nextF[0]}` : ''}</p>
+    <p style="font-size:14px">${n ? 'Tap a kitten to pet it! 💗' : 'Every kitten you rescue on 🐱 levels comes to live here.'}</p>
     <div class="cafe">${grid}</div>
     ${backToMapBtn()}`);
+}
+function petKitten(el) {
+  el.classList.remove('pet'); void el.offsetWidth; el.classList.add('pet');
+  const h = document.createElement('span');
+  h.className = 'heart'; h.textContent = ['💗', '💕', '💖', '😻'][Math.floor(Math.random() * 4)];
+  el.appendChild(h); setTimeout(() => h.remove(), 1000);
+  // a soft little purr
+  for (let i = 0; i < 7; i++) tone(55 + (i % 2) * 6, 0.09, 'triangle', 0.09, 0, i * 0.085);
+  tone(1320, 0.08, 'sine', 0.03, 200, 0.05);
+  stats.petted++; saveStats(); checkStickers();
 }
 
 let closetBuddy = 'sunny';
@@ -1930,8 +2173,8 @@ function showCloset(k = closetBuddy) {
     <div class="introicon">${buddySVG(BUD[k], 110)}</div>
     <div class="closet">
       <button class="${!cur ? 'sel' : ''}" data-act="dress" data-o=""><span class="ic">🚫</span><span class="nm">Nothing</span></button>
-      ${OUTFITS.map(o => ts >= o.stars
-        ? `<button class="${cur === o.key ? 'sel' : ''}" data-act="dress" data-o="${o.key}"><span class="ic">${o.icon}</span><span class="nm">${o.name}</span></button>`
+      ${allOutfits().map(o => ts >= o.stars
+        ? `<button class="${cur === o.key ? 'sel' : ''}" data-act="dress" data-o="${o.key}"><span class="ic">${o.icon}</span><span class="nm">${o.name}</span>${o.holiday ? '<span class="lim">HOLIDAY ONLY</span>' : ''}</button>`
         : `<button disabled><span class="ic">🔒</span><span class="nm">★ ${o.stars}</span></button>`).join('')}
     </div>
     <p class="progtxt">Earn stars to unlock more outfits.</p>
@@ -1945,6 +2188,8 @@ function showStats() {
     ['🐱 Kittens rescued', kittensSaved], ['🫧 Orbs popped', stats.popped.toLocaleString()], ['⬇️ Orbs dropped', stats.dropped.toLocaleString()],
     ['🎯 Shots', stats.shots.toLocaleString()], ['🔥 Best combo', stats.bestCombo], ['💣 Power-ups used', stats.powers],
     ['🧰 Chests opened', chestsOpened], ['🎁 Bonus orbs', stats.bonus.toLocaleString()],
+    ['🌙 Relax boards', stats.relax], ['💡 Hints used', stats.hints], ['↩️ Undos', stats.undos], ['💗 Kitten pets', stats.petted],
+    ['📒 Stickers', stickers.length + ' / ' + STICKERS.length],
   ];
   showOverlay(`
     <h2>📊 Stats</h2>
@@ -1952,10 +2197,92 @@ function showStats() {
     <button class="btn alt" data-act="menu">← Back</button>`);
 }
 
+function showStickers(fromMap) {
+  state = fromMap ? 'mapcard' : 'menu';
+  const cells = STICKERS.map(st => stickers.includes(st.key)
+    ? `<div class="got"><span class="ic">${st.icon}</span>${st.name}</div>`
+    : `<div class="no"><span class="ic">${st.icon}</span>${st.desc}</div>`).join('');
+  showOverlay(`
+    <h2>📒 Sticker Book</h2>
+    <p class="progtxt">${stickers.length} of ${STICKERS.length} stickers collected</p>
+    <div class="stickers">${cells}</div>
+    ${fromMap ? backToMapBtn() : `<button class="btn alt" data-act="menu">← Back</button>`}`);
+}
+
+function showBackup() {
+  state = 'menu';
+  const code = makeBackup();
+  showOverlay(`
+    <h2>💾 Backup</h2>
+    <p style="font-size:14px">This code holds all your progress: levels, stars, kittens, outfits and power-ups. Save it in Notes or send it to yourself.</p>
+    <textarea class="code" id="bkOut" readonly>${code}</textarea>
+    <div style="display:flex;gap:8px">
+      <button class="btn" data-act="bkCopy" style="font-size:16px">📋 Copy</button>
+      ${navigator.share ? `<button class="btn alt" data-act="bkShare" style="font-size:16px">📤 Share</button>` : ''}
+    </div>
+    <p style="font-size:14px;margin-top:14px">To bring progress back (on a new phone, say), paste a code here:</p>
+    <textarea class="code paste" id="bkIn" placeholder="BUBBY1-…"></textarea>
+    <button class="btn alt" data-act="bkRestore">Restore from code</button>
+    <p class="progtxt" id="bkMsg"></p>
+    <button class="btn alt" data-act="menu">← Back</button>`);
+}
+let confirmRestore = false;
+
+function startRelax() {
+  hideMap(); hideOverlay();
+  bonusMode = false; relaxMode = true; relaxRound = 0;
+  level = maxLevel; score = 0; displayScore = 0;
+  setMusic(worldOf(level));
+  buildLevel(level);
+  if (bgWorld !== worldOf(level)) buildBackground();
+  updateHud(); renderPowerbar();
+  state = 'playing';
+  scrollY = scrollTarget();
+  banner = { title: '🌙 Relax Mode', sub: 'No limits, no losing. Just pop!', life: 2.4 };
+}
+
+// ---------- hints and undo ----------
+const buddyPos = () => ({ x: shooterX + 98, y: shooterY + 2 });
+function giveHint() {
+  if (state !== 'playing' || projectile) return;
+  if (bonusMode) { say('No hints in the bonus round!', true); return; }
+  if (armed) { say('Shoot your ' + POWERS[armed].icon + ' anywhere!', true); return; }
+  if (!relaxMode && hintsLeft <= 0) { say('No more hints this level!', true); return; }
+  const best = findBestShot();
+  if (!best) return;
+  if (!relaxMode) hintsLeft--;
+  stats.hints++; saveStats(); checkStickers();
+  hintGuide = { a: best.a, useNext: best.useNext, life: 6 };
+  buddyJump = 1;
+  say(best.useNext ? 'Swap first, then aim here!' : ['Try this one!', 'Aim right here!', 'Ooh, this way!'][Math.floor(Math.random() * 3)], true);
+  [880, 1175].forEach((f, i) => tone(f, 0.1, 'sine', 0.06, 0, i * 0.07));
+}
+const canUndo = () => !!undoSnap && (relaxMode || !undoUsed) && !projectile && !bonusMode;
+function undoShot() {
+  if (!canUndo()) return false;
+  const u = undoSnap;
+  grid = u.grid.map(r => r.map(c => c && { ...c })); parity = u.parity; gridOffsetY = 0;
+  balls = u.balls; current = u.current; next = u.next; armed = u.armed; freeArmed = u.freeArmed; misses = u.misses; frozenShots = u.frozenShots;
+  score = u.score; displayScore = Math.min(displayScore, score); giftsGot = u.giftsGot; dropCount = u.dropCount; combo = u.combo; comboMeter = u.comboMeter;
+  levelKittens = u.levelKittens; inventory = { ...u.inventory }; store.set('powers', inventory);
+  scrollY = u.scrollY;
+  effects = []; fallers = []; particles = []; popups = []; rings = []; bolts = []; streaksFx = []; cheer = null; hintGuide = null;
+  undoSnap = null; undoUsed = true;
+  stats.undos++; saveStats();
+  state = 'playing'; hideOverlay();
+  renderPowerbar(); updateHud();
+  tone(700, 0.12, 'sine', 0.07, -300); tone(500, 0.14, 'sine', 0.06, -200, 0.08);
+  showToast('↩️ Shot undone!');
+  checkStickers();
+  return true;
+}
+const undoPos = () => ({ x: 30, y: shooterY - 46 });
+
 // Bonus round at the end of each world: 30 seconds, unlimited balls, can't lose.
 let bonusDone = store.get('bonusDone', []);
 function startBonus(L) {
   hideMap();
+  relaxMode = false;
   bonusMode = true; bonusRound = 0; bonusPopped = 0; bonusTime = BONUS_TIME;
   level = L; score = 0; displayScore = 0;
   buildLevel(L);
@@ -1977,6 +2304,8 @@ function bonusEnd() {
   const w = worldOf(level);
   if (!bonusDone.includes(w)) { bonusDone.push(w); store.set('bonusDone', bonusDone); }
   stats.bonus += bonusPopped; saveStats();
+  if (bonusPopped > store.get('bestBonus', 0)) store.set('bestBonus', bonusPopped);
+  checkStickers();
   const got = grantRewards(Math.max(1, Math.min(5, Math.floor(bonusPopped / 30))));
   sfx.win(); burst();
   showOverlay(`
@@ -2056,7 +2385,7 @@ let pickerPrev = null;
 
 function startLevel(L) {
   hideMap();
-  bonusMode = false;
+  bonusMode = false; relaxMode = false;
   setMusic(worldOf(L));
   level = L; score = 0; displayScore = 0; levelStartScore = 0;
   buildLevel(level);
@@ -2083,9 +2412,10 @@ function startLevel(L) {
     const icons = Object.keys(cfg.t).filter(k => TW[k] && k !== 'gift').map(k => TW[k].icon).join(' ');
     const title = cfg.kind === 'boss' ? '👑 Boss Level ' + level : cfg.kind === 'party' ? '🎉 Party Level ' + level
       : cfg.kind === 'final' ? '🏆 Final Level!' : 'Level ' + level;
-    let sub = goal.type !== 'clear' ? goalText(goal) : cfg.kind === 'boss' ? 'Big reward if you win!' : cfg.pattern ? '“' + cfg.pattern.name + '”' : (wind ? (wind < 0 ? '🍃 ← wind' : 'wind → 🍃') : icons);
+    let sub = goal.type !== 'clear' ? goalText(goal) : cfg.kind === 'boss' ? 'Watch out for the ' + creature.icon + '!' : cfg.pattern ? '“' + cfg.pattern.name + '”' : (wind ? (wind < 0 ? '🍃 ← wind' : 'wind → 🍃') : icons);
     banner = { title, sub: [sub, '🫧 ' + balls].filter(Boolean).join('  ·  '), life: 2.4 };
-    if (Math.random() < 0.35) setTimeout(() => { if (state === 'playing' && level === L) say(['Let\'s go!', 'We can do this!', 'Ready? Pop pop!', 'I believe in you!'][Math.floor(Math.random() * 4)]); }, 2600);
+    if (creature) setTimeout(() => { if (state === 'playing' && level === L) say('Don\'t hit the ' + creature.icon + '!', true); }, 2600);
+    else if (Math.random() < 0.35) setTimeout(() => { if (state === 'playing' && level === L) say(['Let\'s go!', 'We can do this!', 'Ready? Pop pop!', 'I believe in you!'][Math.floor(Math.random() * 4)]); }, 2600);
     if (rec && rec.key !== buddy) setTimeout(() => { if (state === 'playing' && level === L) showToast('Tip: ' + rec.name + ' is great on this level!'); }, 2300);
   }
 }
@@ -2116,12 +2446,18 @@ function levelClear() {
   kittensSaved += levelKittens; store.set('kittens', kittensSaved);
   const newKits = [];
   for (let i = kitsFrom; i < Math.min(kittensSaved, CAFE_SIZE); i++) newKits.push(kittenDef(i));
-  stats.levels++; saveStats();
+  stats.levels++;
+  if (stars === 3) stats.perfect++;
+  if (leftover === 1) stats.closeCall++;
+  if (startBalls - leftover <= 10) stats.sharp++;
+  saveStats();
   // full rewards the first time, one power-up for beating your old stars
   const got = grantRewards(prev === 0 ? cfg.reward : stars > prev ? 1 : 0);
   const before = BUDDIES.filter(isUnlocked).map(b => b.key);
   if (L + 1 > maxLevel && L < MAX_LEVEL) { maxLevel = L + 1; store.set('maxLevel', maxLevel); }
   updateHud();
+  checkStickers();
+  const newStickers = stickerQueue.splice(0);
   if (L >= MAX_LEVEL) { store.set('beaten', true); setTimeout(() => showWin(stars), 1000); return; }
   const newBuds = BUDDIES.filter(b => isUnlocked(b) && !before.includes(b.key));
   const worldDone = L % 50 === 0;
@@ -2138,6 +2474,7 @@ function levelClear() {
     ${newKits.length ? `<div class="newkits">${newKits.map(k => buddySVG(k, 44)).join('')}</div><p class="progtxt">${listNames(newKits.map(k => k.name))} joined the Kitten Cottage!</p>` : ''}
     ${newBuds.map(b => `<div class="unlock"><span class="av">${buddySVG(b, 48)}</span><span><b>New buddy: ${b.name}!</b><br>${b.desc}</span></div>`).join('')}
     ${newOutfits.map(o => `<div class="unlock"><span style="font-size:34px">${o.icon}</span><span><b>New outfit: ${o.name}!</b><br>Dress up your cat in the 🎀 Closet on the map.</span></div>`).join('')}
+    ${newStickers.map(st => `<div class="unlock"><span style="font-size:34px">${st.icon}</span><span><b>New sticker: ${st.name}!</b><br>${st.desc}. See it in your 📒 Sticker Book.</span></div>`).join('')}
     ${chestNew ? `<div class="unlock"><span style="font-size:34px">🧰</span><span><b>A star chest is ready!</b><br>Open it from the map.</span></div>` : ''}
     ${worldDone && !bonusDone.includes(w) ? `<button class="btn" data-act="bonus">⏱️ Bonus Round!</button>` : ''}
     <button class="btn ${worldDone && !bonusDone.includes(w) ? 'alt' : ''}" data-act="next">${worldDone ? WORLDS[w + 1].icon + ' On to ' + WORLDS[w + 1].name : 'Level ' + (L + 1) + ' →'}</button>
@@ -2167,6 +2504,7 @@ function gameOver() {
     <h2>Out of room!</h2>
     <p>Level ${level} got the best of you this time.</p>
     <p class="hint">Tip: power-ups help on tough levels, and you keep any you didn't use.</p>
+    ${canUndo() ? `<button class="btn" data-act="undo">↩️ Undo last shot</button>` : ''}
     ${(() => { const rec = bestBuddyFor(cfg); return rec && rec.key !== buddy ? `<p class="progtxt">Try <b>${rec.name}</b>: ${rec.desc}</p>` : ''; })()}
     <button class="btn" data-act="retry">Try Level ${level} Again</button>
     <button class="btn alt" data-act="buddyRestart">Change buddy &amp; retry</button>
@@ -2182,11 +2520,19 @@ function pause() {
     <p class="progtxt">⏱️ Bonus round · ${Math.ceil(bonusTime)}s left · ${bonusPopped} popped</p>
     <button class="btn" data-act="unpause">Keep Playing</button>
     <button class="btn alt" data-act="bonusQuit">End bonus round</button>`);
+  if (relaxMode) return showOverlay(`
+    <h2>Paused</h2>
+    <p class="progtxt">🌙 Relax mode · ${relaxRound} board${relaxRound === 1 ? '' : 's'} cleared</p>
+    <button class="btn" data-act="unpause">Keep Playing</button>
+    <button class="btn alt" data-act="relaxNew">New board</button>
+    <button class="btn alt" data-act="music">${musicOn ? '🎵 Music: on' : '🎵 Music: off'}</button>
+    <button class="btn alt" data-act="menu">🏠 Done relaxing</button>`);
   showOverlay(`
     <h2>Paused</h2>
     <p class="progtxt">Level ${level} · ${WORLDS[worldOf(level)].icon} ${WORLDS[worldOf(level)].name}</p>
     ${goal.type !== 'clear' ? `<div class="goalbox">${goalText(goal)}</div>` : ''}
     <button class="btn" data-act="unpause">Keep Playing</button>
+    ${canUndo() ? `<button class="btn alt" data-act="undo">↩️ Undo last shot</button>` : ''}
     <button class="btn alt" data-act="retry">Restart Level</button>
     <button class="btn alt" data-act="buddyRestart">Change buddy (restarts level)</button>
     <button class="btn alt" data-act="music">${musicOn ? '🎵 Music: on' : '🎵 Music: off'}</button>
@@ -2247,12 +2593,38 @@ card.addEventListener('click', e => {
   else if (act === 'openChest') openChest();
   else if (act === 'closetBuddy') showCloset(b.dataset.b);
   else if (act === 'dress') {
-    outfits[closetBuddy] = b.dataset.o || null; store.set('outfits', outfits);
+    outfits[closetBuddy] = b.dataset.o || 'none'; store.set('outfits', outfits);
+    if (b.dataset.o) { stats.dressed++; saveStats(); checkStickers(); }
     makeBuddyImg(closetBuddy);
     tone(880, 0.08, 'sine', 0.07, 200); tone(1320, 0.1, 'sine', 0.05, 0, 0.07);
     showCloset(closetBuddy);
   }
   else if (act === 'bonus') startBonus(level);
+  else if (act === 'relax') withBuddy(startRelax);
+  else if (act === 'relaxNew') { relaxRound++; buildLevel(level); scrollY = scrollTarget(); state = 'playing'; hideOverlay(); }
+  else if (act === 'undo') undoShot();
+  else if (act === 'pet') petKitten(b);
+  else if (act === 'stickers') showStickers(false);
+  else if (act === 'backup') showBackup();
+  else if (act === 'bkCopy') {
+    const ta = document.getElementById('bkOut');
+    const done = () => { b.textContent = '✅ Copied!'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, () => { ta.select(); document.execCommand('copy'); done(); });
+    else { ta.select(); document.execCommand('copy'); done(); }
+  }
+  else if (act === 'bkShare') navigator.share({ title: 'Bubby Ball backup', text: document.getElementById('bkOut').value }).catch(() => {});
+  else if (act === 'bkRestore') {
+    const val = document.getElementById('bkIn').value, msg = document.getElementById('bkMsg');
+    try {
+      const d = JSON.parse(decodeURIComponent(escape(atob(val.trim().replace(/\s+/g, '').slice(7)))));
+      if (!val.trim().startsWith('BUBBY1-') || !d.m) throw new Error('bad');
+      if (!confirmRestore) { confirmRestore = true; b.textContent = `Tap again to load Level ${d.m} (replaces this phone's progress)`; return; }
+      restoreBackup(val);
+      msg.textContent = 'Restored! Reloading…';
+      setTimeout(() => location.reload(), 500);
+    } catch (err) { msg.textContent = "Hmm, that code doesn't look right. Copy the whole thing and try again."; }
+  }
+  if (act !== 'bkRestore') confirmRestore = false;
   else if (act === 'bonusQuit') bonusEnd();
   if (act !== 'reset') confirmReset = false;
 });
@@ -2287,7 +2659,9 @@ canvas.addEventListener('pointerdown', e => {
   if (state !== 'playing') return;
   audio();
   const p = toLogical(e);
-  const sp = swapPos();
+  const sp = swapPos(), bp = buddyPos(), up = undoPos();
+  if (buddy && Math.hypot(p.x - bp.x, p.y - bp.y) < 34) { giveHint(); return; }
+  if (canUndo() && Math.hypot(p.x - up.x, p.y - up.y) < 24) { undoShot(); return; }
   if (Math.hypot(p.x - sp.x, p.y - sp.y) < R * 2 || Math.hypot(p.x - shooterX, p.y - shooterY) < R * 1.4) {
     doSwap();
     return;
@@ -2314,13 +2688,14 @@ document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('touchmove', e => { if (!e.target.closest || !e.target.closest('.card, #mapscroll')) e.preventDefault(); }, { passive: false });
 
 // ---------- aim guide ----------
-function guidePoints() {
+function guidePoints(angle = aimAngle) {
   const pts = [];
-  const b = { x: shooterX, y: shooterY, vx: Math.cos(aimAngle) * SPEED, vy: Math.sin(aimAngle) * SPEED };
+  const b = { x: shooterX, y: shooterY, vx: Math.cos(angle) * SPEED, vy: Math.sin(angle) * SPEED, power: armed };
   const h = 6 / SPEED;
   const fire = armed === 'fire';
   for (let i = 0; i < 600; i++) {
     stepBall(b, h);
+    if (b.y > shooterY + R * 2) break;
     if (fire ? b.y - R <= Math.max(gridTop(), 0) : hitTest(b.x, b.y)) break;
     if (i % 4 === 0) pts.push([b.x, b.y]);
   }
@@ -2405,6 +2780,12 @@ function draw() {
     ctx.beginPath(); ctx.arc(s.x, s.y * H, s.r, 0, Math.PI * 2); ctx.fill();
   }
 
+  // holiday weather: snow, hearts, clovers or leaves drifting down
+  for (const f of holidayFx) {
+    if (f.snow) { ctx.fillStyle = `rgba(255,255,255,${f.a})`; ctx.beginPath(); ctx.arc(f.x, f.y, f.s, 0, Math.PI * 2); ctx.fill(); }
+    else drawEmoji(f.e, f.x, f.y, f.s, f.a);
+  }
+
   // wind streaks
   if (wind && state !== 'menu') {
     ctx.strokeStyle = 'rgba(200,255,220,.18)'; ctx.lineWidth = 2; ctx.lineCap = 'round';
@@ -2470,6 +2851,22 @@ function draw() {
     ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
   }
   ctx.globalAlpha = 1;
+
+  // the buddy's hint: a glowing golden path
+  if (hintGuide && state === 'playing' && !projectile) {
+    const pts = guidePoints(hintGuide.a);
+    const fade = Math.min(1, hintGuide.life);
+    ctx.shadowColor = '#ffe680'; ctx.shadowBlur = 10;
+    pts.forEach(([x, y], i) => {
+      const pulse = 0.55 + 0.45 * Math.sin(time * 8 - i * 0.5);
+      ctx.globalAlpha = fade * pulse;
+      ctx.fillStyle = '#fff3a8';
+      ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.shadowBlur = 0;
+    if (pts.length) { const [ex, ey] = pts[pts.length - 1]; ctx.globalAlpha = fade; ctx.strokeStyle = '#ffe680'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(ex, ey, R + 2 + Math.sin(time * 6) * 3, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
 
   if (state === 'playing' && aiming === true && !projectile) {
     const pts = guidePoints();
@@ -2550,6 +2947,18 @@ function draw() {
       ctx.fillStyle = 'rgba(255,255,255,.8)';
       ctx.font = '800 11px -apple-system, system-ui, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(BUD[buddy].name.toUpperCase(), bx, by + sz / 2 + 12);
+      // hint bubble: tap the buddy for a hint
+      if (!bonusMode && state === 'playing') {
+        const hx = bx + 26, hy = by - 24 - jump;
+        const left = relaxMode ? '∞' : hintsLeft;
+        ctx.globalAlpha = relaxMode || hintsLeft > 0 ? 1 : 0.35;
+        ctx.fillStyle = '#ffe680';
+        ctx.beginPath(); ctx.arc(hx, hy, 12, 0, Math.PI * 2); ctx.fill();
+        drawEmoji('💡', hx - 2, hy, 13);
+        ctx.fillStyle = '#3a1d60'; ctx.font = '900 10px -apple-system, system-ui, sans-serif';
+        ctx.fillText(left, hx + 8, hy + 10);
+        ctx.globalAlpha = 1;
+      }
       if (speech) {
         const a = Math.min(1, speech.life * 3, (2.2 - speech.life) * 6);
         ctx.globalAlpha = Math.max(0, a);
@@ -2569,8 +2978,22 @@ function draw() {
     ctx.textAlign = 'center';
     ctx.font = '900 22px -apple-system, system-ui, sans-serif';
     ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(30,15,70,.8)';
-    const ballTxt = bonusMode ? '⏱ ' + Math.max(0, Math.ceil(bonusTime)) + 's' : balls + (balls === 1 ? ' ball' : ' balls');
-    const low = bonusMode ? bonusTime <= 5 : balls <= 5;
+    const ballTxt = bonusMode ? '⏱ ' + Math.max(0, Math.ceil(bonusTime)) + 's' : relaxMode ? '∞ balls' : balls + (balls === 1 ? ' ball' : ' balls');
+    const low = bonusMode ? bonusTime <= 5 : !relaxMode && balls <= 5;
+
+    // undo button (one per level)
+    if (canUndo() && state === 'playing') {
+      const u = undoPos();
+      ctx.fillStyle = 'rgba(255,255,255,.16)';
+      ctx.beginPath(); ctx.arc(u.x, u.y, 19, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 2; ctx.stroke();
+      drawEmoji('↩️', u.x, u.y, 18);
+      ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.font = '800 10px -apple-system, system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('UNDO', u.x, u.y + 32);
+    }
+    ctx.textAlign = 'center';
+    ctx.font = '900 22px -apple-system, system-ui, sans-serif';
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(30,15,70,.8)';
     ctx.strokeText(ballTxt, shooterX, shooterY + R + 28);
     ctx.fillStyle = low ? `rgba(255,${110 + 40 * Math.sin(time * 8)},115,1)` : '#ffffff';
     ctx.fillText(ballTxt, shooterX, shooterY + R + 28);
@@ -2596,6 +3019,16 @@ function draw() {
       ctx.fillStyle = 'rgba(200,255,220,.8)'; ctx.font = '800 12px -apple-system, system-ui, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(wind < 0 ? '🍃 ← wind' : 'wind → 🍃', shooterX - 92, shooterY - 34);
     }
+  }
+
+  if (creature && state !== 'menu') {
+    const c = creaturePos();
+    const wob = creature.hit > 0 ? Math.sin(creature.hit * 40) * 0.25 : 0;
+    ctx.fillStyle = 'rgba(255,255,255,.12)';
+    ctx.beginPath(); ctx.arc(c.x, c.y, CREATURE_R + 4, 0, Math.PI * 2); ctx.fill();
+    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(wob); ctx.scale(Math.cos(time * 0.8) < 0 ? -1 : 1, 1);
+    drawEmoji(creature.icon, 0, 0, 34);
+    ctx.restore();
   }
 
   if (projectile) drawShot(projectile.x, projectile.y, projectile.power, projectile.color);
@@ -2707,6 +3140,17 @@ function update(dt) {
   if (speech) { speech.life -= dt; if (speech.life <= 0) speech = null; }
   if (cheer) { cheer.life -= dt; if (cheer.life <= 0) cheer = null; }
   for (const st of streaksFx) st.t += dt;
+  if (hintGuide) { hintGuide.life -= dt; if (hintGuide.life <= 0) hintGuide = null; }
+  if (creature && creature.hit > 0) creature.hit = Math.max(0, creature.hit - dt);
+  if (HOLIDAY) {
+    if (holidayFx.length < (HOLIDAY.snow ? 46 : 12) && Math.random() < dt * (HOLIDAY.snow ? 14 : 3)) {
+      holidayFx.push(HOLIDAY.snow
+        ? { snow: true, x: Math.random() * W, y: -6, s: 1 + Math.random() * 2.4, vy: 18 + Math.random() * 30, ph: Math.random() * 6, a: 0.35 + Math.random() * 0.45 }
+        : { e: HOLIDAY.fall[Math.floor(Math.random() * HOLIDAY.fall.length)], x: Math.random() * W, y: -16, s: 12 + Math.random() * 8, vy: 22 + Math.random() * 22, ph: Math.random() * 6, a: 0.35 });
+    }
+    for (const f of holidayFx) { f.y += f.vy * dt; f.x += Math.sin(time * 1.3 + f.ph) * 14 * dt; }
+    holidayFx = holidayFx.filter(f => f.y < H + 20);
+  }
   streaksFx = streaksFx.filter(st => st.t < 0.35);
   if (bonusMode && state === 'playing') { bonusTime -= dt; if (bonusTime <= 0 && !projectile) bonusEnd(); }
   if (banner) { banner.life -= dt; if (banner.life <= 0) banner = null; }
@@ -2759,6 +3203,13 @@ renderPowerbar();   // render the bar first so the stage is measured at its fina
 relayout();
 setTimeout(relayout, 300);
 setTimeout(relayout, 1000);
+if (HOLIDAY) {
+  const mf = document.getElementById('mapfall');
+  let h = '';
+  for (let i = 0; i < 16; i++) h += `<span style="left:${(Math.random() * 100).toFixed(1)}%;font-size:${14 + Math.floor(Math.random() * 12)}px;animation-duration:${(7 + Math.random() * 7).toFixed(1)}s;animation-delay:-${(Math.random() * 14).toFixed(1)}s">${HOLIDAY.fall[i % HOLIDAY.fall.length]}</span>`;
+  mf.innerHTML = h;
+}
+checkStickers(true);
 level = maxLevel;
 buildLevel(level);   // board shown behind the menu
 buildBackground();
@@ -2797,12 +3248,13 @@ checkForUpdate();
 // ---------- test bot (used only by automated balance tests) ----------
 function countAll() { let n = 0; forEachCell(() => n++); return n; }
 function simulate(angle, color) {
-  const saved = { grid: grid.map(r => r.map(c => c && { ...c })), parity, gridOffsetY, effects, fallers, particles, popups, rings, bolts, shake };
+  const saved = { grid: grid.map(r => r.map(c => c && { ...c })), parity, gridOffsetY, effects, fallers, particles, popups, rings, bolts, shake, buddyJump };
   simulating = true;
   const before = countAll();
   const b = { x: shooterX, y: shooterY, vx: Math.cos(angle) * SPEED, vy: Math.sin(angle) * SPEED, color, power: null, burned: 0 };
   const h = 6 / SPEED;
-  for (let i = 0; i < 3000; i++) { stepBall(b, h); if (hitTest(b.x, b.y)) { place(b); break; } }
+  let lost = false;
+  for (let i = 0; i < 3000; i++) { stepBall(b, h); if (b.y > shooterY + R * 2) { lost = true; break; } if (hitTest(b.x, b.y)) { place(b); break; } }
   const gain = before + 1 - countAll();
   const low = lowestY();
   let setup = 0;
@@ -2812,21 +3264,26 @@ function simulate(angle, color) {
   }
   Object.assign(window, {});
   grid = saved.grid; parity = saved.parity; gridOffsetY = saved.gridOffsetY;
-  effects = saved.effects; fallers = saved.fallers; particles = saved.particles; popups = saved.popups; rings = saved.rings; bolts = saved.bolts; shake = saved.shake;
+  effects = saved.effects; fallers = saved.fallers; particles = saved.particles; popups = saved.popups; rings = saved.rings; bolts = saved.bolts; shake = saved.shake; buddyJump = saved.buddyJump;
   simulating = false;
-  return gain * 10 + setup * 6 - (gain === 0 ? low / 60 : 0) + Math.random();
+  if (lost) return -50 + Math.random();
+  return gain * 10 + setup * 6 - (gain === 0 ? low / 60 : 0) + (b.bounced ? -3 : 0) + Math.random();
 }
-function botShot() {
+function findBestShot() {
   let best = null;
   for (const useNext of [false, true]) {
     if (useNext && current === next) continue;
     const col = useNext ? next : current;
     for (let i = 0; i <= 80; i++) {
       const a = -Math.PI + 0.12 + (Math.PI - 0.24) * i / 80;
-      const v = simulate(a, col);
+      const v = simulate(a, col) - (useNext ? 0.5 : 0);
       if (!best || v > best.v) best = { v, a, useNext };
     }
   }
+  return best;
+}
+function botShot() {
+  const best = findBestShot();
   if (best.useNext) [current, next] = [next, current];
   aimAngle = best.a;
   shoot();
@@ -2851,6 +3308,10 @@ window.__bubby = {
   botStep() { botShot(); }, get dropCount() { return dropCount; }, startBonus, bonusEnd, get bonusPopped() { return bonusPopped; }, set bonusTime(v) { bonusTime = v; },
   get kittensSaved() { return kittensSaved; }, showCafe, showCloset, showChest, showStats, get combo() { return comboMeter; }, usePower, get maxLevel() { return maxLevel; }, set maxLevel(v) { maxLevel = v; store.set('maxLevel', v); }, get stars() { return starsMap; }, PATTERNS,
   clearBoard() { for (const row of grid) row.fill(null); grid[0][0] = { c: 0 }; },
+  findBestShot, gridTop, get scrollY() { return scrollY; }, get current() { return current; },
+  startRelax, giveHint, undoShot, canUndo, get hintGuide() { return hintGuide; }, get hintsLeft() { return hintsLeft; },
+  get creature() { return creature; }, set creature(v) { creature = v; }, creaturePos, showStickers, showBackup, makeBackup, restoreBackup, get stickers() { return stickers; },
+  get stats() { return stats; }, get relaxRound() { return relaxRound; }, HOLIDAY, set kittensSaved(v) { kittensSaved = v; store.set('kittens', v); },
 };
 })();
 </script>

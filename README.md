@@ -9,9 +9,34 @@ After that it opens full-screen like a normal app and works offline.
 ## How to play
 - Drag to aim, let go to shoot. Tap the **SWAP** orb (left of the shooter) to switch orbs.
 - Match 3 or more of the same color to pop them. Orbs left hanging fall off for bonus points.
-- Each level gives you a limited number of balls (shown under the shooter). Clear every orb before you run out. Leftover balls are worth 100 points each.
+- Each level gives you a limited number of balls (shown under the shooter). Finish the level's goal before you run out.
 - Don't let the orbs reach the dashed line.
+- Finish with balls to spare to earn up to ★★★. Replay any level from the map to improve its stars.
 - Losing a level just lets you retry it. Progress is saved.
+
+## Worlds and story
+The 500 levels are split into 10 worlds of 50, each with its own colors, a twist it uses a lot, and a short story with April, Sky and Serie as they follow a trail of glowing orbs. Pick levels on the world map; clearing a level unlocks the next one.
+
+| Levels | World | Loves |
+|---|---|---|
+| 1–50 | 🌼 Sunny Meadow | the basics |
+| 51–100 | 💎 Crystal Caves | 🧊 ice |
+| 101–150 | ⛰️ Rocky Mountains | 🪨 stones |
+| 151–200 | ⛈️ Stormy Skies | ⚡ lightning, 🍃 wind |
+| 201–250 | 🌴 Rainbow Jungle | 🦎 chameleons |
+| 251–300 | 🍭 Candy Castle | 🎁 gifts |
+| 301–350 | 🌙 Moonlight Lake | ❓ mystery orbs |
+| 351–400 | 🌋 Volcano Valley | ⏩ rush |
+| 401–450 | 🚀 Starry Space | 🍃 wind, ❓ mystery |
+| 451–500 | ☁️ Cloud Kingdom | everything |
+
+## Goals
+Most levels ask you to clear every orb. Others have a different goal, shown at the top of the screen:
+- 🐱 **Kitten Rescue** (from level 10): kittens are stuck in bubbles. Pop an orb next to a kitten to free it. Free them all to win.
+- 🎁 **Gift Hunt** (from level 15): collect the gifts by popping or dropping them.
+- ⬇️ **Orb Drop** (from level 20): knock down enough orbs.
+
+About 4 in 10 levels use a designed board (stripes, ripples, a cat face, a flower, a stone fortress, an ice prison, a kitten cage and more) instead of random orbs.
 
 ## 500 levels
 Difficulty ramps up gradually (more colors, more rows, tighter ball counts). Boards grow from 5 rows to 10 by level 30, then keep growing (one row every 20 levels, up to 22; boss levels up to 26). Tall boards scroll: you see the bottom part and the board slides down as you clear it, with a progress bar on the right edge. New twists unlock along the way:
@@ -43,7 +68,7 @@ Pick a cat buddy to play as. Each has a power that's best on certain levels, and
 | Breezy | Ignores wind, chameleons hold still | 🍃 🦎 | level 45 |
 
 ## Power-ups
-Win them by clearing levels (more on every 5th level and boss levels) and from 🎁 gift orbs:
+Win them by clearing a level for the first time (more on every 5th level and boss levels), by beating a level's old star score, and from 🎁 gift orbs:
 - 💣 **Bomb**: blows up every orb near where it lands
 - 🌈 **Rainbow**: matches any color
 - 🔥 **Fireball**: burns straight through everything in its path

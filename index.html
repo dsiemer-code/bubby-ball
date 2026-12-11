@@ -171,6 +171,7 @@ const TOP = 6;
 const SPEED = 1500;           // projectile speed, logical px / s
 const STONE = -1;
 const MAX_LEVEL = 500;
+const BUILD = '6';   // keep in sync with version.txt
 
 const PALETTE = [
   { core: '#ffe14d', glow: '#ffd21f', dark: '#d99a00' }, // golden
@@ -1147,6 +1148,7 @@ function showMenu() {
     : `<p>Match 3 or more glowing orbs to pop them.<br>Knock loose ones down for bonus points!</p>
        <button class="btn" data-act="${save ? 'resume' : 'begin'}">Play</button>`}
     <p class="hint">Drag to aim, let go to shoot. Tap SWAP to switch orbs.<br>Clear each level before you run out of balls!<br>${MAX_LEVEL} levels · win power-ups 💣🌈🔥🫧</p>
+    <p class="hint" style="font-size:11px !important;opacity:.35 !important">version ${BUILD}</p>
   `);
 }
 
@@ -1743,8 +1745,31 @@ showMenu();
 requestAnimationFrame(frame);
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
 }
+
+// Home-screen apps can stay open in memory for days. When she comes back to the app,
+// check for a newer version and reload, but never in the middle of a level.
+let updateReady = false;
+function maybeReload() {
+  if (!updateReady || !['menu', 'over', 'clear', 'won', 'paused', 'intro'].includes(state)) return;
+  if (store.get('reloadedFor', '') === updateReady) return;   // only try once per version
+  store.set('reloadedFor', updateReady);
+  location.reload();
+}
+async function checkForUpdate() {
+  if (location.protocol !== 'https:') return;
+  try {
+    const r = await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const v = (await r.text()).trim();
+    if (v && v !== BUILD) { updateReady = v; maybeReload(); }
+  } catch {}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdate(); });
+setInterval(() => { checkForUpdate(); }, 10 * 60 * 1000);
+setInterval(maybeReload, 2000);
+checkForUpdate();
 
 // ---------- test bot (used only by automated balance tests) ----------
 function countAll() { let n = 0; forEachCell(() => n++); return n; }

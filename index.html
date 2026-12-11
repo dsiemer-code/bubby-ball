@@ -207,7 +207,7 @@ const POWER_KEYS = Object.keys(POWERS);
 
 // Playable buddies. Each has a power that shines on certain twists.
 const BUDDIES = [
-  { key: 'sunny',  name: 'April',  fur: '#ffb45c', dark: '#c76a12', eye: '#7ed957', unlock: 1,  best: ['ice', 'mystery'],
+  { key: 'sunny',  name: 'April',  fur: '#8f7a5c', dark: '#3b2f22', eye: '#a9bf86', unlock: 1,  best: ['ice', 'mystery'],
     power: 'Sunshine', desc: 'Your shots melt ice and reveal mystery orbs they land next to.' },
   { key: 'lucky',  name: 'Sky',    fur: '#a9b8d6', dark: '#5a6890', eye: '#ffd84a', unlock: 1,  best: ['gift', 'party'],
     power: 'Lucky Charm', desc: 'Gift orbs give you 2 power-ups instead of 1.' },
@@ -229,11 +229,16 @@ function buddySVG(b, size = 64) {
   const earL = 'M11 30 L15 5 L30 17 Z', earR = 'M53 30 L49 5 L34 17 Z';
   const inL = 'M15 25 L17 11 L26 18 Z', inR = 'M49 25 L47 11 L38 18 Z';
   let earFillL = `url(#${id})`, earFillR = `url(#${id})`;
-  let marks = '', top = '', back = '', mask = '';
+  let marks = '', top = '', back = '', mask = '', innerEar = '#ff9fc4';
   switch (b.key) {
-    case 'sunny': // April: orange tabby with a little sun clip
-      marks = `<path d="M32 17 V25 M25 18 L27 25 M39 18 L37 25" stroke="${b.dark}" stroke-width="3" stroke-linecap="round"/>
-               <path d="M9 36 H16 M10 42 H16 M48 36 H55 M48 42 H54" stroke="${b.dark}" stroke-width="2.4" stroke-linecap="round"/>`;
+    case 'sunny': // April: brown tabby (forehead "M", cheek stripes, pale chin) with a little sun clip
+      marks = `<path d="M24 26 L26 18 L32 23 L38 18 L40 26" stroke="#2a2018" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+               <path d="M32 23 V29" stroke="#2a2018" stroke-width="2.2" stroke-linecap="round"/>
+               <path d="M28 17 V21 M36 17 V21" stroke="#2a2018" stroke-width="2" stroke-linecap="round"/>
+               <path d="M9 33 Q14 34 17 37 M9 39 Q13 40 16 42 M55 33 Q50 34 47 37 M55 39 Q51 40 48 42" stroke="#2a2018" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+               <path d="M17 29 Q19 27 21 28 M47 29 Q45 27 43 28" stroke="#2a2018" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+      mask = `<ellipse cx="32" cy="46" rx="9" ry="6.5" fill="#eadfcc"/>`;
+      earFillL = '#5a4632'; earFillR = '#5a4632'; innerEar = '#d9a08a';
       top = `<g transform="translate(50 12)">${[0,1,2,3,4,5,6,7].map(i => { const a = i * Math.PI / 4; return `<line x1="${(Math.cos(a)*5).toFixed(1)}" y1="${(Math.sin(a)*5).toFixed(1)}" x2="${(Math.cos(a)*8).toFixed(1)}" y2="${(Math.sin(a)*8).toFixed(1)}" stroke="#ffc21f" stroke-width="2" stroke-linecap="round"/>`; }).join('')}<circle r="4.5" fill="#ffe14d"/></g>`;
       break;
     case 'lucky': // Sky: blue-grey with a four-leaf clover
@@ -266,7 +271,7 @@ function buddySVG(b, size = 64) {
     ${back}
     <path d="${earL}" fill="${earFillL}" stroke="${b.dark}" stroke-width="1" stroke-linejoin="round"/>
     <path d="${earR}" fill="${earFillR}" stroke="${b.dark}" stroke-width="1" stroke-linejoin="round"/>
-    <path d="${inL}" fill="#ff9fc4"/><path d="${inR}" fill="#ff9fc4"/>
+    <path d="${inL}" fill="${innerEar}"/><path d="${inR}" fill="${innerEar}"/>
     <ellipse cx="32" cy="37" rx="24" ry="20" fill="url(#${id})"/>
     <g clip-path="url(#${id}h)">${marks}${mask}</g>
     <ellipse cx="23" cy="34" rx="5" ry="5.6" fill="#fff"/><ellipse cx="41" cy="34" rx="5" ry="5.6" fill="#fff"/>

@@ -242,6 +242,14 @@
   @keyframes fall { from { transform: translate(0, 0) rotate(0) } to { transform: translate(30px, calc(100vh + 80px)) rotate(200deg) } }
   .hol { display: inline-block; margin: 2px 0 6px; padding: 4px 14px; border-radius: 999px; background: rgba(255,255,255,.14); font-weight: 900; }
   .closet .lim { font-size: 9px; font-weight: 900; color: #ffd65a; }
+  .bh { display: block; font-size: 11px; letter-spacing: 1px; }
+  .dance { display: inline-block; animation: dance 1s ease-in-out infinite; margin: 2px 0; }
+  .dance svg { display: block; }
+  @keyframes dance { 0%,100% { transform: translateY(0) rotate(0) } 25% { transform: translateY(-12px) rotate(-12deg) } 50% { transform: translateY(0) rotate(0) scaleX(-1) } 75% { transform: translateY(-12px) rotate(12deg) scaleX(-1) } }
+  .room.garden { background: linear-gradient(180deg, #9fd8ff 0 45%, #7cc66a 45% 100%); }
+  .room.garden::before { background: none; }
+  .room.garden .empty { color: #2f6a2a; }
+  .photo { width: 100%; border-radius: 16px; display: block; margin: 8px 0; box-shadow: 0 6px 20px rgba(0,0,0,.35); -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; }
   .goalbox { display: inline-block; margin: 6px 0; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.14); font-weight: 800; }
 </style>
 </head>
@@ -291,7 +299,7 @@ const SPEED = 1500;           // projectile speed, logical px / s
 const STONE = -1;
 const KITTY = -2;             // a trapped kitten (rescue levels)
 const MAX_LEVEL = 500;
-const BUILD = '13';   // keep in sync with version.txt
+const BUILD = '14';   // keep in sync with version.txt
 
 const PALETTE = [
   { core: '#ffe14d', glow: '#ffd21f', dark: '#d99a00' }, // golden
@@ -351,7 +359,8 @@ const WORLDS = [
     intro: 'The Cloud Kingdom is where the orb trail ends. Every twist is here. Let\'s finish this together!',
     outro: 'They did it! The whole orb trail is cleared.' },
 ];
-const worldOf = L => Math.min(WORLDS.length - 1, Math.floor((Math.max(1, L) - 1) / 50));
+const worldOf = L => L > MAX_LEVEL ? Math.floor((L - MAX_LEVEL - 1) / 10) % WORLDS.length : Math.min(WORLDS.length - 1, Math.floor((Math.max(1, L) - 1) / 50));
+const EVENT_BASE = 9000;    // event levels use level numbers 9001-9010 behind the scenes
 
 // Level goals. Plain levels: clear every orb. Others mix things up.
 const GOALS = {
@@ -505,16 +514,16 @@ const store = {
 // Holidays: the game dresses up on its own around these dates.
 const heartPath = (x, y, k) => `M${x} ${y + 2 * k} C${x} ${y - 1 * k} ${x - 4.5 * k} ${y - 1.5 * k} ${x - 4.5 * k} ${y + 1.5 * k} C${x - 4.5 * k} ${y + 4 * k} ${x} ${y + 5.5 * k} ${x} ${y + 7 * k} C${x} ${y + 5.5 * k} ${x + 4.5 * k} ${y + 4 * k} ${x + 4.5 * k} ${y + 1.5 * k} C${x + 4.5 * k} ${y - 1.5 * k} ${x} ${y - 1 * k} ${x} ${y + 2 * k}Z`;
 const HOLIDAYS = {
-  xmas: { name: 'Merry Christmas!', icon: '🎄', fall: ['❄️', '❄️', '✨'], snow: true, deco: ['🎄', '⛄', '🎁', '❄️', '🦌'],
+  xmas: { name: 'Merry Christmas!', event: 'Christmas Event', shapes: ['tree', 'full', 'tree', 'v', 'tree'], icon: '🎄', fall: ['❄️', '❄️', '✨'], snow: true, deco: ['🎄', '⛄', '🎁', '❄️', '🦌'],
     hat: { key: 'santa', name: 'Santa Hat', icon: '🎅', stars: 0, holiday: true,
       svg: `<path d="M20 18 Q25 1 40 3 Q48 5 50 13 Q45 9 40 10 L44 18 Z" fill="#e23b3b" stroke="#a51d22" stroke-width="1"/><rect x="17" y="15" width="30" height="5.5" rx="2.7" fill="#fff"/><circle cx="50" cy="13.5" r="3.4" fill="#fff"/>` } },
-  valentine: { name: 'Happy Valentine\'s Day!', icon: '💕', fall: ['💗', '💕', '❤️'], deco: ['💕', '💌', '🌹', '💝'],
+  valentine: { name: 'Happy Valentine\'s Day!', event: 'Valentine Event', shapes: ['heart', 'heart', 'wave', 'heart', 'arch'], icon: '💕', fall: ['💗', '💕', '❤️'], deco: ['💕', '💌', '🌹', '💝'],
     hat: { key: 'hearts', name: 'Heart Band', icon: '💗', stars: 0, holiday: true,
       svg: `<path d="M15 20 Q32 9 49 20" stroke="#ff6fae" stroke-width="2.2" fill="none"/><path d="M24 15 L22 9 M40 15 L42 9" stroke="#ff6fae" stroke-width="1.2"/><path d="${heartPath(22, 3, 1)}" fill="#ff3b6f"/><path d="${heartPath(42, 3, 1)}" fill="#ff3b6f"/>` } },
-  patrick: { name: 'Happy St. Patrick\'s Day!', icon: '🍀', fall: ['🍀', '☘️'], deco: ['🍀', '🌈', '🪙', '☘️'],
+  patrick: { name: 'Happy St. Patrick\'s Day!', event: 'Lucky Event', shapes: ['clover', 'full', 'clover', 'arch', 'clover'], icon: '🍀', fall: ['🍀', '☘️'], deco: ['🍀', '🌈', '🪙', '☘️'],
     hat: { key: 'lucky', name: 'Lucky Hat', icon: '🍀', stars: 0, holiday: true,
       svg: `<rect x="23" y="3" width="18" height="14" rx="2" fill="#2f9a4a"/><rect x="23" y="12" width="18" height="3" fill="#1d1630"/><rect x="30" y="11.3" width="4.2" height="4.4" fill="none" stroke="#ffd21f" stroke-width="1.3"/><ellipse cx="32" cy="18" rx="14" ry="2.6" fill="#2f9a4a"/>` } },
-  halloween: { name: 'Happy Halloween!', icon: '🎃', fall: ['🍂', '🍁', '🍂'], deco: ['🎃', '👻', '🦇', '🕸️', '🍬'],
+  halloween: { name: 'Happy Halloween!', event: 'Spooky Event', shapes: ['pumpkin', 'wave', 'pumpkin', 'v', 'pumpkin'], icon: '🎃', fall: ['🍂', '🍁', '🍂'], deco: ['🎃', '👻', '🦇', '🕸️', '🍬'],
     hat: { key: 'witch', name: 'Witch Hat', icon: '🧙', stars: 0, holiday: true,
       svg: `<path d="M19 18 Q30 10 35 0 Q37 9 45 18 Z" fill="#3a2a5a" stroke="#1d1630" stroke-width="1"/><ellipse cx="32" cy="18.5" rx="17" ry="3" fill="#2a1f45"/><rect x="23" y="13.5" width="18" height="3" fill="#ff9c3f"/>` } },
 };
@@ -528,7 +537,11 @@ function holidayNow() {
   if (m === 10 && day >= 20) return 'halloween';
   return null;
 }
-const HOLIDAY = HOLIDAYS[holidayNow()] || null;
+const HOLIDAY_KEY = HOLIDAYS[holidayNow()] ? holidayNow() : null;
+const HOLIDAY = HOLIDAYS[HOLIDAY_KEY] || null;
+// each holiday's event is new every year (Christmas on Jan 1-2 still counts for the December before)
+const EVENT_ID = HOLIDAY ? HOLIDAY_KEY + '-' + (new Date().getFullYear() - (new Date().getMonth() === 0 ? 1 : 0)) : null;
+const EVENT_LEVELS = 10;
 
 // Dress-up items, unlocked by total stars. Drawn on top of the cat's head (64×64 box).
 const OUTFITS = [
@@ -568,6 +581,11 @@ const KITTEN_NAMES = ['Mochi', 'Biscuit', 'Pumpkin', 'Noodle', 'Pepper', 'Ziggy'
   'Hazel', 'Jellybean', 'Kiwi', 'Lemon', 'Maple', 'Nugget', 'Oreo', 'Poppy', 'Quinn', 'Rosie', 'Sushi', 'Toffee', 'Velvet',
   'Willow', 'Yuki', 'Zuzu', 'Bubbles', 'Churro', 'Dumpling', 'Fig', 'Gizmo', 'Honey', 'Inky', 'Jasper', 'Koko', 'Lulu',
   'Mango', 'Nala', 'Peaches', 'Pip', 'Ravioli', 'Smudge', 'Taco', 'Sesame', 'Whiskers', 'Marshmallow', 'Pretzel'];
+const GARDEN_NAMES = ['Acorn', 'Bluebell', 'Cricket', 'Dandelion', 'Ember', 'Fern', 'Goose', 'Huckleberry', 'Iris', 'Juniper',
+  'Kale', 'Lilac', 'Moss', 'Nutmeg', 'Orchid', 'Parsley', 'Quill', 'Radish', 'Saffron', 'Thistle', 'Umber', 'Violet', 'Wren',
+  'Yarrow', 'Zinnia', 'Basil', 'Cinnamon', 'Dewdrop', 'Elm', 'Freckles', 'Glow', 'Hopper', 'Ivy', 'Jam', 'Kitty Kat', 'Lark',
+  'Meadow', 'Nibbles', 'Oats', 'Petal', 'Pebble', 'Robin', 'Sunny', 'Tulip', 'Twig', 'Blossom', 'Clementine', 'Dot', 'Echo',
+  'Flick', 'Gumdrop', 'Hollyhock', 'Indigo', 'Jinx', 'Lavender', 'Mittens', 'Noodle Jr', 'Puddle', 'Sprinkles', 'Snowpea'];
 const COATS = [
   { fur: '#ffb46a', dark: '#c46a1e', markCol: '#c8661a' }, { fur: '#9aa0ad', dark: '#5a5f6c', markCol: '#5d6270' },
   { fur: '#3a3346', dark: '#16121e', markCol: '#16121e' }, { fur: '#fbf7f2', dark: '#cfc3b6', markCol: '#e0a060', mark2: '#3a3346' },
@@ -579,19 +597,29 @@ function kittenDef(i) {
   const rnd = mulberry32(i * 7907 + 11);
   const coat = COATS[(i * 3 + Math.floor(rnd() * 2)) % COATS.length];
   const pattern = ['solid', 'tabby', 'tux', 'spots', 'point', 'patch'][(i * 5 + Math.floor(rnd() * 2)) % 6];
-  return { key: 'kit' + i, kitten: true, name: KITTEN_NAMES[i % KITTEN_NAMES.length] + (i >= KITTEN_NAMES.length ? ' ' + (Math.floor(i / KITTEN_NAMES.length) + 1) : ''),
+  return { key: 'kit' + i, kitten: true, name: i < KITTEN_NAMES.length ? KITTEN_NAMES[i] : i < KITTEN_NAMES.length + GARDEN_NAMES.length ? GARDEN_NAMES[i - KITTEN_NAMES.length] : KITTEN_NAMES[i % KITTEN_NAMES.length] + ' ' + (Math.floor(i / KITTEN_NAMES.length) + 1),
     ...coat, pattern, eye: KITTEN_EYES[Math.floor(rnd() * KITTEN_EYES.length)],
     collar: rnd() < 0.5 ? ['#ff6fae', '#4fb4ff', '#ffe14d', '#5ff07a', '#b57bff'][Math.floor(rnd() * 5)] : null };
 }
-const CAFE_SIZE = KITTEN_NAMES.length;
+const CAFE_SIZE = KITTEN_NAMES.length, GARDEN_SIZE = GARDEN_NAMES.length, HOME_SIZE = CAFE_SIZE + GARDEN_SIZE;
 let kittensSaved = store.get('kittens', 0);
 
 // Lifetime stats for the stats page
 let stats = Object.assign({ popped: 0, dropped: 0, shots: 0, bestCombo: 0, powers: 0, levels: 0, bonus: 0, gifts: 0, hints: 0, undos: 0,
-  bigDrop: 0, kinds: [], relax: 0, perfect: 0, closeCall: 0, sharp: 0, dressed: 0, petted: 0 }, store.get('stats', {}));
+  bigDrop: 0, kinds: [], relax: 0, perfect: 0, closeCall: 0, sharp: 0, dressed: 0, petted: 0,
+  puzzles: 0, photos: 0, dazed: 0, endless: 0, events: 0 }, store.get('stats', {}));
 const saveStats = () => store.set('stats', stats);
 let chestsOpened = store.get('chests', 0);
 const CHEST_EVERY = 30;   // stars per star chest
+
+// Buddy friendship: the more levels you play with a cat, the closer you get (up to 5 hearts).
+let friends = store.get('friends', {});
+const FRIEND_STEPS = [3, 10, 25, 50, 100];
+const FRIEND_PERKS = ['', 'says sweet new things', 'cheers you on at the start of levels', 'does a happy dance when you win', 'gets a golden name tag', 'is your Best Friend forever 💗'];
+const heartsOf = k => FRIEND_STEPS.filter(n => (friends[k] || 0) >= n).length;
+const heartRow = k => '💗'.repeat(heartsOf(k)) + '<span style="opacity:.35">' + '🤍'.repeat(5 - heartsOf(k)) + '</span>';
+const bestHearts = () => Math.max(0, ...Object.keys(friends).map(heartsOf));
+const FRIEND_LINES = ['I love playing with you!', 'You\'re the best!', 'Best team ever!', 'Hehe, this is fun!', 'You\'re so good at this!', 'My favorite human!', 'Purr purr!'];
 
 // Sticker book: little achievements, each with a cute sticker.
 const STICKERS = [
@@ -623,7 +651,22 @@ const STICKERS = [
   { key: 'undo',    icon: '↩️', name: 'Second Chance',    desc: 'Undo a shot',                        ok: () => stats.undos >= 1 },
   { key: 'boss',    icon: '🛡️', name: 'Boss Buster',      desc: 'Beat a boss level',                  ok: () => maxLevel > 50 },
   { key: 'holiday', icon: '🎉', name: 'Holiday Spirit',   desc: 'Play on a holiday',                  ok: () => !!HOLIDAY },
+  { key: 'puzzle',  icon: '🧩', name: 'Puzzle Solver',    desc: 'Solve a 🧩 puzzle level',            ok: () => stats.puzzles >= 1 },
+  { key: 'puzzle10',icon: '🧠', name: 'Big Brain',        desc: 'Solve 10 puzzle levels',             ok: () => stats.puzzles >= 10 },
+  { key: 'dizzy',   icon: '💫', name: 'Dizzy!',           desc: 'Make a boss creature dizzy',         ok: () => stats.dazed >= 1 },
+  { key: 'garden',  icon: '🌷', name: 'Garden Party',     desc: 'Fill the garden with 120 kittens',   ok: () => kittensSaved >= HOME_SIZE },
+  { key: 'photo',   icon: '📸', name: 'Say Cheese!',      desc: 'Take a photo in the closet',         ok: () => stats.photos >= 1 },
+  { key: 'friend3', icon: '💞', name: 'Good Friends',     desc: 'Reach 3 hearts with a buddy',        ok: () => bestHearts() >= 3 },
+  { key: 'friend5', icon: '💖', name: 'Best Friends',     desc: 'Reach 5 hearts with a buddy',        ok: () => bestHearts() >= 5 },
+  { key: 'endless', icon: '♾️', name: 'Beyond the Trail', desc: 'Clear 10 Endless Trail levels',      ok: () => stats.endless >= 10 },
+  { key: 'ev_xmas',      icon: '🎅', name: 'Christmas Champ',  desc: 'Finish a Christmas event (December)',     ok: () => eventsWon.includes('xmas') },
+  { key: 'ev_valentine', icon: '💘', name: 'Sweetheart',       desc: 'Finish a Valentine event (February)',     ok: () => eventsWon.includes('valentine') },
+  { key: 'ev_patrick',   icon: '🌈', name: 'Lucky Charm',      desc: 'Finish a St. Patrick\'s event (March)',  ok: () => eventsWon.includes('patrick') },
+  { key: 'ev_halloween', icon: '🎃', name: 'Pumpkin King',     desc: 'Finish a Halloween event (October)',      ok: () => eventsWon.includes('halloween') },
 ];
+let eventsProg = store.get('events', {});      // { 'xmas-2026': levels done }
+let eventsWon = store.get('eventsWon', []);    // holiday kinds finished at least once
+let endlessLevel = store.get('endless', MAX_LEVEL + 1);
 let stickers = store.get('stickers', []);
 let stickerQueue = [];   // newly earned, shown on the next level-clear card
 function checkStickers(silent = false) {
@@ -649,7 +692,8 @@ function makeBackup() {
   let st = '';
   for (let L = 1; L <= MAX_LEVEL; L++) st += starsMap[L] || 0;
   const data = { v: 1, m: maxLevel, s: st.replace(/0+$/, ''), p: inventory, k: kittensSaved, o: outfits, b: buddy, w: seenWorlds,
-    c: chestsOpened, t: stats, bd: bonusDone, sk: stickers, bb: store.get('bestBonus', 0), x: store.get('beaten', false) };
+    c: chestsOpened, t: stats, bd: bonusDone, sk: stickers, bb: store.get('bestBonus', 0), x: store.get('beaten', false),
+    f: friends, e: endlessLevel, ev: eventsProg, ew: eventsWon };
   return 'BUBBY1-' + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
 }
 function restoreBackup(code) {
@@ -662,6 +706,7 @@ function restoreBackup(code) {
   store.set('outfits', d.o || {}); store.set('buddy', d.b || null); store.set('seenWorlds', d.w || []); store.set('chests', d.c || 0);
   store.set('stats', d.t || {}); store.set('bonusDone', d.bd || []); store.set('stickers', d.sk || []); store.set('bestBonus', d.bb || 0);
   store.set('beaten', !!d.x); store.set('save', null);
+  store.set('friends', d.f || {}); store.set('endless', d.e || MAX_LEVEL + 1); store.set('events', d.ev || {}); store.set('eventsWon', d.ew || []);
 }
 
 // Cute cat faces drawn as SVG (used in menus and, as images, on the game board).
@@ -1056,6 +1101,8 @@ const BONUS_TIME = 30;
 let relaxMode = false, relaxRound = 0;
 let hintsLeft = 3, hintGuide = null, undoSnap = null, undoUsed = false;
 let creature = null;
+let puzzleQueue = null, puzzleIdx = 0;
+const peekQueue = n => { const cs = colorsOnBoard(), out = []; for (let i = 0; i < n; i++) { const c = puzzleQueue[(puzzleIdx + i) % puzzleQueue.length]; out.push(!cs.length || cs.includes(c) ? c : cs[c % cs.length]); } return out; };
 const HINTS_PER_LEVEL = 3;
 // boss levels: a little creature drifts back and forth and bounces shots away
 const BOSS_PETS = ['🦔', '🦇', '🐐', '☁️', '🐒', '🐝', '🦉', '🐉', '👾', '🎈'];
@@ -1184,6 +1231,13 @@ function levelConfig(L) {
       for (const k of c.pattern.needs) if (k !== 'gift') delete c.t[k];   // the design already has them
     }
   }
+  // puzzle levels: a small board, a known order of orbs, and just enough balls
+  if (c.kind === 'normal' && !c.intro && !c.goalIntro && L >= 27 && L % 10 === 7) {
+    c.kind = 'puzzle'; c.goal = 'clear'; c.t = {}; c.pattern = null; c.wind = 0; c.reward = 2;
+    c.shape = pick(['heart', 'v', 'arch', 'wave', 'full', 'split']);
+    c.rows = 5 + (L > 120 ? 1 : 0) + (L > 300 ? 1 : 0);
+    c.colors = L < 80 ? 3 : 4;
+  }
   if (c.goal === 'gifts') c.t.gift = Math.max(c.t.gift || 0, c.kind === 'party' ? 6 : 5 + Math.floor(L / 150));
   if (c.t.rush) { c.shots = Math.max(4, c.shots); c.rows = Math.min(c.rows, 12); }   // rush boards start short and grow
   if (c.goal === 'rescue') c.rows = Math.min(c.rows, 14);
@@ -1206,6 +1260,9 @@ function inShape(shape, r, c, rows, phase) {
     case 'wave': return Y <= 0.55 + Math.sin(X * 3.2 + phase) * 0.4;
     case 'split': return Math.abs(X) > 0.2 || r < 1;
     case 'arch': return r < 2 || Math.abs(X) > 0.35 + 0.0 * Y || Y < 0.35;
+    case 'tree': return r < 1 ? Math.abs(X) < 0.15 : Math.abs(X) <= 0.1 + Y * 0.95;
+    case 'pumpkin': return r < 1 ? Math.abs(X) < 0.15 : X * X + ((Y - 0.55) / 0.5) ** 2 <= 1.05;
+    case 'clover': { const lobes = [[-0.45, 0.3], [0.45, 0.3], [0, 0.62]]; return r < 1 || lobes.some(([cx, cy]) => (X - cx) ** 2 + ((Y - cy) * 1.3) ** 2 < 0.2) || (Math.abs(X) < 0.12); }
     default: return true;
   }
 }
@@ -1223,8 +1280,19 @@ function relaxConfig(L) {
   else if (r < 0.7) c.shape = SHAPES[Math.floor(rng() * SHAPES.length)];
   return c;
 }
+function eventConfig(L) {
+  const i = L - EVENT_BASE - 1;
+  const rng = mulberry32(L * 613 + (HOLIDAY_KEY || '').length * 7919);
+  const shapes = (HOLIDAY && HOLIDAY.shapes) || ['heart'];
+  const t = { gift: 3 + (i % 3) };
+  if (i >= 2) t.ice = 2 + i;
+  if (i >= 5) t.mystery = 2 + (i >> 1);
+  if (i >= 7) t.bolt = 2;
+  return { L, rng, colors: i < 3 ? 4 : i < 7 ? 5 : 6, rows: 7 + i, shots: 8, shape: shapes[i % shapes.length], t, intro: null,
+    kind: 'event', wind: 0, reward: i === EVENT_LEVELS - 1 ? 3 : 1, world: worldOf(maxLevel), goal: i % 4 === 3 ? 'gifts' : 'clear', goalIntro: null, pattern: null };
+}
 function buildLevel(L) {
-  cfg = bonusMode ? bonusConfig(L) : relaxMode ? relaxConfig(L) : levelConfig(L);
+  cfg = bonusMode ? bonusConfig(L) : relaxMode ? relaxConfig(L) : L > EVENT_BASE ? eventConfig(L) : levelConfig(L);
   const rng = cfg.rng;
   const randC = () => Math.floor(rng() * numColors);
   numColors = cfg.colors;
@@ -1324,8 +1392,17 @@ function buildLevel(L) {
   const f = Math.max(0.5, 0.68 - L * 0.0006) * Math.pow(10 / Math.max(10, cfg.rows), 0.3);
   startBalls = Math.ceil((colored * f + 7 + tricky + stones + (cfg.t.wind ? 3 : 0) + (cfg.t.rush ? 6 : 0) + (cfg.kind === 'boss' ? 6 : 0)) * (pat && pat.art ? 1.1 : 1));
   if (has('zippy')) startBalls += 5;
-  creature = cfg.kind === 'boss' ? { icon: BOSS_PETS[cfg.world] || '🦔', hit: 0 } : null;
+  creature = cfg.kind === 'boss' ? { icon: BOSS_PETS[cfg.world] || '🦔', hit: 0, phase: 0, sleep: 0 } : null;
   if (creature) startBalls += 4;
+  if (cfg.kind === 'event') startBalls += 6;
+  puzzleQueue = null; puzzleIdx = 0;
+  if (cfg.kind === 'puzzle') {
+    startBalls = Math.ceil(colored / 3.4) + 6 + (has('zippy') ? 3 : 0);
+    // the orbs come in a fixed order she can see ahead of time
+    const cs = colorsOnBoard();
+    puzzleQueue = [];
+    for (let i = 0; i < startBalls + 4; i++) puzzleQueue.push(cs[Math.floor(rng() * cs.length)]);
+  }
   if (bonusMode || relaxMode) startBalls = 999;
   hintsLeft = HINTS_PER_LEVEL; hintGuide = null; undoSnap = null; undoUsed = false;
   balls = startBalls;
@@ -1365,6 +1442,10 @@ function colorsOnBoard() {
 }
 function pickColor() {
   const cs = colorsOnBoard();
+  if (puzzleQueue) {
+    const c = puzzleQueue[puzzleIdx % puzzleQueue.length]; puzzleIdx++;
+    return !cs.length || cs.includes(c) ? c : cs[c % cs.length];
+  }
   if (!cs.length) return Math.floor(Math.random() * numColors);
   return cs[Math.floor(Math.random() * cs.length)];
 }
@@ -1392,6 +1473,7 @@ function shoot() {
   if (!simulating && !bonusMode) undoSnap = {
     grid: grid.map(r => r.map(c => c && { ...c })), parity, gridOffsetY: 0, balls, current, next, armed, freeArmed, misses, frozenShots,
     score, giftsGot, dropCount, combo, comboMeter, levelKittens, inventory: { ...inventory }, scrollY: scrollTarget(),
+    puzzleIdx, sleep: creature ? creature.sleep : 0,
   };
   hintGuide = null;
   projectile = {
@@ -1426,7 +1508,7 @@ function stepBall(b, h) {
   b.x += b.vx * h; b.y += b.vy * h;
   if (b.x < R) { b.x = 2 * R - b.x; b.vx = Math.abs(b.vx); }
   else if (b.x > W - R) { b.x = 2 * (W - R) - b.x; b.vx = -Math.abs(b.vx); }
-  if (creature && b.power !== 'fire') {
+  if (creature && b.power !== 'fire' && creature.sleep <= 0) {
     const c = creaturePos(), dx = b.x - c.x, dy = b.y - c.y, d = Math.hypot(dx, dy), min = R + CREATURE_R;
     if (d < min && d > 0) {
       const nx = dx / d, ny = dy / d, dot = b.vx * nx + b.vy * ny;
@@ -1437,7 +1519,8 @@ function stepBall(b, h) {
 }
 const CREATURE_R = 22;
 function creaturePos() {
-  return { x: W / 2 + Math.sin(time * 0.8) * (W / 2 - 46), y: viewBottom() + 26 + Math.sin(time * 2.1) * 6 };
+  const bob = creature.sleep > 0 ? 0 : Math.sin(time * 2.1) * 6;
+  return { x: W / 2 + Math.sin(creature.phase) * (W / 2 - 46), y: viewBottom() + 26 + bob };
 }
 
 function updateProjectile(dt) {
@@ -1655,6 +1738,7 @@ function dropFloating() {
 let simulating = false;
 function finishShot(hadPop, x, y, gained) {
   if (simulating) { if (hadPop) dropFloating(); return; }
+  if (creature && creature.sleep > 0) { creature.sleep--; if (!creature.sleep) say('It woke up!', true); }
   if (hadPop) {
     const pops = Math.round(gained / 10);
     const dropped = dropFloating();
@@ -1671,9 +1755,15 @@ function finishShot(hadPop, x, y, gained) {
     comboMeter = Math.min(COMBO_MAX, comboMeter + 1);
     if (combo >= 3) popups.push({ x, y: y - 26, text: 'Combo ×' + combo, life: 1.2, combo: true });
     const total = pops + dropped;
+    // boss creatures get dizzy from big hits and nap for 2 shots
+    if (creature) {
+      if (total >= 6) { creature.sleep = 2; creature.hit = 0.6; stats.dazed++; say(creature.icon + ' is dizzy! Shoot now!', true); tone(600, 0.3, 'sine', 0.06, -400); }
+      else if (total >= 3) creature.hit = 0.4;
+    }
     if (total >= 8) {
       cheer = { text: total >= 25 ? 'Incredible!' : total >= 15 ? 'Amazing!' : 'Great!', life: 1.3, big: total >= 15 };
-      say(['Purrfect!', 'Wow!', 'Meow-velous!', 'Yay!', 'So good!', 'Look at them fall!'][Math.floor(Math.random() * 6)], true);
+      const lines = ['Purrfect!', 'Wow!', 'Meow-velous!', 'Yay!', 'So good!', 'Look at them fall!'].concat(heartsOf(buddy) >= 1 ? FRIEND_LINES : []);
+      say(lines[Math.floor(Math.random() * lines.length)], true);
     }
     if (comboMeter >= COMBO_MAX && !armed) {
       comboMeter = 0; armed = 'bomb'; freeArmed = true; renderPowerbar();
@@ -1769,11 +1859,11 @@ function outOfBalls() {
   sfx.lose();
   setTimeout(() => showOverlay(`
     <h2>Out of balls!</h2>
-    <p>So close! ${goal.type === 'clear' ? `Level ${level} still has orbs left.` : `Still to go: ${goalText(goal).replace(/^\S+ /, '')} (${goalLeft()} left)`}</p>
+    <p>So close! ${goal.type === 'clear' ? `${levelName(level)} still has orbs left.` : `Still to go: ${goalText(goal).replace(/^\S+ /, '')} (${goalLeft()} left)`}</p>
     ${inventory.extra ? `<button class="btn" data-act="useExtra">Use 🫧 +5 Balls (${inventory.extra} left)</button>` : ''}
     ${canUndo() ? `<button class="btn alt" data-act="undo">↩️ Undo last shot</button>` : ''}
     ${(() => { const rec = bestBuddyFor(cfg); return rec && rec.key !== buddy ? `<p class="progtxt">Try <b>${rec.name}</b>: ${rec.desc}</p>` : ''; })()}
-    <button class="btn ${inventory.extra ? 'alt' : ''}" data-act="retry">Try Level ${level} Again</button>
+    <button class="btn ${inventory.extra ? 'alt' : ''}" data-act="retry">Try Again</button>
     <button class="btn alt" data-act="buddyRestart">Change buddy &amp; retry</button>
     <button class="btn alt" data-act="map">🗺️ Map</button>
   `), 600);
@@ -1902,7 +1992,7 @@ function grantRewards(n) {
 
 // ---------- hud / overlays ----------
 function updateHud() {
-  $level.textContent = relaxMode ? '🌙' : level;
+  $level.textContent = relaxMode ? '🌙' : level > EVENT_BASE ? (HOLIDAY ? HOLIDAY.icon : '🎉') + (level - EVENT_BASE) : level;
   $best.textContent = '★' + totalStars();
   if (goal.type === 'clear') { $goalLbl.textContent = 'Score'; $score.textContent = displayScore.toLocaleString(); }
   else {
@@ -1942,6 +2032,8 @@ function showMenu() {
       <div class="prog"><div style="width:${Math.max(2, pct)}%"></div></div>
       <p class="progtxt">${WORLDS[w].icon} ${WORLDS[w].name} · Level ${maxLevel} · ★ ${totalStars()}</p>
       <button class="btn" data-act="play">Play · Level ${maxLevel}</button>
+      ${HOLIDAY && maxLevel >= 6 ? `<button class="btn alt" data-act="event">${HOLIDAY.icon} ${HOLIDAY.event} · ${eventDone() >= EVENT_LEVELS ? '✅ done!' : eventDone() + '/' + EVENT_LEVELS}</button>` : ''}
+      ${store.get('beaten', false) ? `<button class="btn alt" data-act="endless">♾️ Endless Trail · Level ${endlessLevel}</button>` : ''}
       <button class="btn alt" data-act="relax">🌙 Relax mode <span style="font-size:13px;opacity:.75">· endless, no limits</span></button>
       ${buddy ? `<button class="btn alt budbtn" data-act="buddyMenu"><span class="av">${buddySVG(BUD[buddy], 30)}</span> Buddy: ${BUD[buddy].name} · change</button>` : ''}`
     : `<p>Help April, Sky and Serie follow the trail of glowing orbs through 10 magical worlds!</p>
@@ -2046,14 +2138,16 @@ function showMap(w = worldOf(maxLevel), focus = null) {
     html += `<span class="deco" style="left:${Math.max(30, Math.min(MW - 30, p.x + side * 100))}px;top:${p.y}px;font-size:46px">${art.marks[k]}</span>`;
   }
   html += `<span class="deco" style="left:30px;top:${topPad - 100}px;font-size:34px;opacity:.85">🧭</span>`;
-  html += `<div class="sign" style="top:6px"><span class="big">${mapWorld === WORLDS.length - 1 ? '🏆' : WORLDS[mapWorld + 1].icon}</span>${mapWorld === WORLDS.length - 1 ? 'The end of the trail' : 'To ' + WORLDS[mapWorld + 1].name}</div>`;
+  const lastW = mapWorld === WORLDS.length - 1, beaten = store.get('beaten', false);
+  html += lastW && beaten ? `<button class="sign" data-endless="1" style="top:6px;font:inherit;font-weight:900;font-size:14px;pointer-events:auto"><span class="big">♾️</span>Endless Trail · Level ${endlessLevel} →</button>`
+    : `<div class="sign" style="top:6px"><span class="big">${lastW ? '🏆' : WORLDS[mapWorld + 1].icon}</span>${lastW ? 'The end of the trail' : 'To ' + WORLDS[mapWorld + 1].name}</div>`;
   html += `<div class="sign" style="top:${height - botPad + 50}px">${wd.icon} ${wd.name}</div>`;
   for (let i = 0; i < 50; i++) {
     const L = first + i, p = pos(i);
     const c = levelConfig(L);
     const st = starsMap[L] || 0;
     const locked = L > maxLevel, cur = L === maxLevel;
-    const special = c.kind === 'boss' ? '👑' : c.kind === 'party' ? '🎉' : c.kind === 'final' ? '🏆' : '';
+    const special = c.kind === 'boss' ? '👑' : c.kind === 'party' ? '🎉' : c.kind === 'final' ? '🏆' : c.kind === 'puzzle' ? '🧩' : '';
     const gl = c.kind === 'normal' && c.goal !== 'clear' ? GOALS[c.goal].icon : '';
     const cls = ['node', locked ? 'locked' : st ? 'done' : '', cur ? 'cur' : '', special ? 'special' : ''].join(' ');
     html += `<button class="${cls}" data-lv="${L}" style="left:${p.x.toFixed(1)}px;top:${p.y}px">${locked ? '🔒' : special || L}
@@ -2076,7 +2170,7 @@ function updateFoot() {
   btn.classList.toggle('ready', ready > 0);
   document.getElementById('chestTxt').textContent = ready > 0 ? (ready > 1 ? ready + ' chests!' : 'Open chest!') : `★ ${totalStars() % CHEST_EVERY}/${CHEST_EVERY}`;
   const cafe = mapEl.querySelector('[data-foot=cafe] .nm');
-  cafe.textContent = `Cottage · ${Math.min(kittensSaved, CAFE_SIZE)}/${CAFE_SIZE}`;
+  cafe.textContent = kittensSaved >= CAFE_SIZE ? `Garden · ${Math.min(kittensSaved, HOME_SIZE) - CAFE_SIZE}/${GARDEN_SIZE}` : `Cottage · ${kittensSaved}/${CAFE_SIZE}`;
   document.getElementById('stickTxt').textContent = `Stickers · ${stickers.length}/${STICKERS.length}`;
 }
 mapEl.querySelector('#mapfoot').addEventListener('click', e => {
@@ -2084,7 +2178,7 @@ mapEl.querySelector('#mapfoot').addEventListener('click', e => {
   audio(); sfx.swap();
   const k = b.dataset.foot;
   if (k === 'chest') showChest();
-  else if (k === 'cafe') showCafe();
+  else if (k === 'cafe') showCafe(kittensSaved >= CAFE_SIZE ? 'garden' : 'cottage');
   else if (k === 'closet') showCloset(buddy || 'sunny');
   else if (k === 'stickers') showStickers(true);
 });
@@ -2127,26 +2221,44 @@ const FURNITURE = [
   [30, '🪟', 'sunny window', 30, 26, 46], [40, '🐠', 'fish bowl', 62, 52, 28], [50, '🔥', 'cozy fireplace', 8, 52, 34], [60, '🛏️', 'big comfy bed', 72, 76, 44],
 ];
 const KIT_SPOTS = [[18, 70], [42, 62], [60, 80], [86, 30], [32, 44], [76, 70]];
-function showCafe() {
+// the garden opens once the cottage is full: 60 more kittens, counted from the total
+const GARDEN_ITEMS = [
+  [60, '🌳', 'big tree', 12, 30, 60], [65, '🌷', 'tulips', 30, 82, 26], [70, '🦋', 'butterflies', 52, 22, 22], [80, '🪺', 'bird nest', 14, 14, 22],
+  [90, '⛲', 'fountain', 54, 62, 46], [100, '🌻', 'sunflowers', 88, 44, 40], [110, '🛝', 'slide', 80, 78, 40], [120, '🌈', 'rainbow', 64, 14, 54],
+];
+const GARDEN_SPOTS = [[30, 60], [70, 84], [44, 86], [88, 70], [22, 88], [62, 44]];
+let cottageRoom = 'cottage';
+function showCafe(roomKey = cottageRoom) {
   state = 'mapcard';
-  const n = Math.min(kittensSaved, CAFE_SIZE);
+  const garden = roomKey === 'garden' && kittensSaved >= CAFE_SIZE;
+  cottageRoom = garden ? 'garden' : 'cottage';
+  const from = garden ? CAFE_SIZE : 0, size = garden ? GARDEN_SIZE : CAFE_SIZE;
+  const n = Math.max(0, Math.min(kittensSaved - from, size));
   let grid = '';
-  for (let i = 0; i < CAFE_SIZE; i++) {
-    if (i < n) { const k = kittenDef(i); grid += `<div data-act="pet" data-i="${i}">${buddySVG(k, 46)}<span>${k.name}</span></div>`; }
+  for (let j = 0; j < size; j++) {
+    const i = from + j;
+    if (j < n) { const k = kittenDef(i); grid += `<div data-act="pet" data-i="${i}">${buddySVG(k, 46)}<span>${k.name}</span></div>`; }
     else grid += `<div><span class="q">?</span><span style="opacity:.4">???</span></div>`;
   }
-  const have = FURNITURE.filter(f => n >= f[0]), nextF = FURNITURE.find(f => n < f[0]);
+  const items = garden ? GARDEN_ITEMS : FURNITURE, spots = garden ? GARDEN_SPOTS : KIT_SPOTS;
+  const total = Math.min(kittensSaved, HOME_SIZE);
+  const have = items.filter(f => total >= f[0]), nextF = items.find(f => total < f[0]);
   let room = have.map(f => `<span class="f" style="left:${f[3]}%;top:${f[4]}%;font-size:${f[5]}px">${f[1]}</span>`).join('');
-  for (let i = 0; i < Math.min(n, KIT_SPOTS.length); i++) {
-    const [x, y] = KIT_SPOTS[i];
-    room += `<span class="rk" data-act="pet" data-i="${i}" style="left:${x}%;top:${y}%">${buddySVG(kittenDef(i), 40)}</span>`;
+  for (let j = 0; j < Math.min(n, spots.length); j++) {
+    const [x, y] = spots[j];
+    room += `<span class="rk" data-act="pet" data-i="${from + j}" style="left:${x}%;top:${y}%">${buddySVG(kittenDef(from + j), 40)}</span>`;
   }
-  if (!n) room += `<span class="empty">It's a little empty… rescue some kittens!</span>`;
+  if (!n) room += `<span class="empty">${garden ? 'The garden is waiting for kittens!' : "It's a little empty… rescue some kittens!"}</span>`;
+  const gardenOpen = kittensSaved >= CAFE_SIZE;
   showOverlay(`
-    <h2>🏡 Kitten Cottage</h2>
-    <div class="room">${room}</div>
-    <p class="progtxt">${n} of ${CAFE_SIZE} kittens${kittensSaved > CAFE_SIZE ? ` · ${kittensSaved - CAFE_SIZE} more visiting friends` : ''}${nextF ? ` · ${nextF[1]} ${nextF[2]} at ${nextF[0]}` : ''}</p>
-    <p style="font-size:14px">${n ? 'Tap a kitten to pet it! 💗' : 'Every kitten you rescue on 🐱 levels comes to live here.'}</p>
+    <h2>${garden ? '🌷 Kitten Garden' : '🏡 Kitten Cottage'}</h2>
+    <div class="tabs">
+      <button class="${garden ? '' : 'sel'}" data-act="room" data-r="cottage" style="padding:6px 12px">🏡 Cottage</button>
+      <button class="${garden ? 'sel' : ''}" data-act="room" data-r="garden" style="padding:6px 12px">${gardenOpen ? '🌷 Garden' : '🔒 Garden · opens at 60'}</button>
+    </div>
+    <div class="room ${garden ? 'garden' : ''}">${room}</div>
+    <p class="progtxt">${n} of ${size} kittens${kittensSaved > HOME_SIZE && garden ? ` · ${kittensSaved - HOME_SIZE} more visiting friends` : ''}${nextF ? ` · ${nextF[1]} ${nextF[2]} at ${nextF[0]}` : ''}</p>
+    <p style="font-size:14px">${n ? 'Tap a kitten to pet it! 💗' : garden ? 'Kittens you rescue from now on play out here.' : 'Every kitten you rescue on 🐱 levels comes to live here.'}</p>
     <div class="cafe">${grid}</div>
     ${backToMapBtn()}`);
 }
@@ -2178,6 +2290,7 @@ function showCloset(k = closetBuddy) {
         : `<button disabled><span class="ic">🔒</span><span class="nm">★ ${o.stars}</span></button>`).join('')}
     </div>
     <p class="progtxt">Earn stars to unlock more outfits.</p>
+    <button class="btn" data-act="photo">📸 Take a photo</button>
     ${backToMapBtn()}`);
 }
 
@@ -2189,13 +2302,73 @@ function showStats() {
     ['🎯 Shots', stats.shots.toLocaleString()], ['🔥 Best combo', stats.bestCombo], ['💣 Power-ups used', stats.powers],
     ['🧰 Chests opened', chestsOpened], ['🎁 Bonus orbs', stats.bonus.toLocaleString()],
     ['🌙 Relax boards', stats.relax], ['💡 Hints used', stats.hints], ['↩️ Undos', stats.undos], ['💗 Kitten pets', stats.petted],
-    ['📒 Stickers', stickers.length + ' / ' + STICKERS.length],
+    ['🧩 Puzzles solved', stats.puzzles], ['💫 Dizzy bosses', stats.dazed], ['♾️ Endless levels', stats.endless], ['🎉 Event levels', stats.events],
+    ['📸 Photos', stats.photos], ['📒 Stickers', stickers.length + ' / ' + STICKERS.length],
   ];
   showOverlay(`
     <h2>📊 Stats</h2>
     <div class="statlist">${rows.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
     <button class="btn alt" data-act="menu">← Back</button>`);
 }
+
+// Photo mode: a picture of her cat in its outfit, in a world's scenery, to save or share.
+let photoScene = 0, photoGroup = false, photoSeed = 1;
+const svgImage = svg => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+async function renderPhoto() {
+  const Wp = 600, Hp = 760;
+  const cv = document.createElement('canvas'); cv.width = Wp; cv.height = Hp;
+  const g = cv.getContext('2d');
+  const art = MAPART[photoScene], wd = WORLDS[photoScene], rnd = mulberry32(photoSeed * 97 + photoScene);
+  const sky = g.createLinearGradient(0, 0, 0, Hp);
+  sky.addColorStop(0, wd.bg[0]); sky.addColorStop(0.55, wd.bg[1]); sky.addColorStop(1, wd.bg[2]);
+  g.fillStyle = sky; g.fillRect(0, 0, Wp, Hp);
+  for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(255,255,255,${0.2 + rnd() * 0.5})`; g.beginPath(); g.arc(rnd() * Wp, rnd() * Hp * 0.5, 1 + rnd() * 2.5, 0, 7); g.fill(); }
+  g.fillStyle = art.ground[1]; g.beginPath(); g.ellipse(Wp / 2, Hp + 120, Wp, 360, 0, 0, 7); g.fill();
+  g.fillStyle = art.patch; g.globalAlpha = 0.35; g.beginPath(); g.ellipse(Wp / 2, Hp - 140, 240, 60, 0, 0, 7); g.fill(); g.globalAlpha = 1;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  const deco = HOLIDAY ? art.deco.concat(HOLIDAY.deco) : art.deco;
+  for (let i = 0; i < 9; i++) {
+    const x = 40 + rnd() * (Wp - 80), y = Hp - 330 + rnd() * 260;
+    if (Math.abs(x - Wp / 2) < 150 && y > Hp - 330) continue;
+    g.font = `${34 + rnd() * 30}px serif`; g.fillText(deco[Math.floor(rnd() * deco.length)], x, y);
+  }
+  const keys = photoGroup ? [...new Set([closetBuddy, 'sunny', 'lucky', 'rocky'])].slice(0, 3) : [closetBuddy];
+  const size = photoGroup ? 220 : 330;
+  for (let i = 0; i < keys.length; i++) {
+    const im = await svgImage(buddySVG(BUD[keys[i]], size));
+    if (!im) continue;
+    const x = keys.length === 1 ? Wp / 2 : Wp / 2 + (i - (keys.length - 1) / 2) * 185, y = Hp - 250 - (keys.length > 1 && i === 0 ? 30 : 0);
+    g.fillStyle = 'rgba(0,0,0,.2)'; g.beginPath(); g.ellipse(x, y + size * 0.43, size * 0.3, 16, 0, 0, 7); g.fill();
+    g.drawImage(im, x - size / 2, y - size / 2, size, size);
+  }
+  g.fillStyle = 'rgba(30,15,70,.75)';
+  g.beginPath(); g.roundRect ? g.roundRect(Wp / 2 - 190, 34, 380, 74, 37) : g.rect(Wp / 2 - 190, 34, 380, 74); g.fill();
+  g.fillStyle = '#fff'; g.font = '900 40px -apple-system, system-ui, sans-serif';
+  g.fillText(keys.map(k => BUD[k].name).join(', ').replace(/, ([^,]*)$/, ' & $1'), Wp / 2, 72);
+  g.font = '800 20px -apple-system, system-ui, sans-serif'; g.fillStyle = 'rgba(255,255,255,.8)';
+  g.fillText(`${wd.icon} ${wd.name} · Bubby Ball`, Wp / 2, Hp - 28);
+  return cv;
+}
+let photoCanvas = null;
+async function showPhoto() {
+  state = 'mapcard';
+  showOverlay(`<h2>📸 Photo</h2><p class="progtxt">Getting the camera ready…</p>`);
+  photoCanvas = await renderPhoto();
+  const url = photoCanvas.toDataURL('image/png');
+  stats.photos++; saveStats(); checkStickers();
+  [1200, 1600].forEach((f, i) => tone(f, 0.06, 'square', 0.04, 0, i * 0.06));
+  showOverlay(`
+    <h2>📸 Photo</h2>
+    <img class="photo" src="${url}" alt="Photo of your cat">
+    <p class="progtxt">Press and hold the photo to save it.</p>
+    <div style="display:flex;gap:8px">
+      <button class="btn alt" data-act="photoScene" style="font-size:15px">🎨 New scene</button>
+      <button class="btn alt" data-act="photoGroup" style="font-size:15px">${photoGroup ? '🐱 Just one' : '👯 Group photo'}</button>
+    </div>
+    ${navigator.share ? `<button class="btn" data-act="photoShare">📤 Share</button>` : ''}
+    <button class="btn alt" data-act="closetBack">← Back to closet</button>`);
+}
+const unlockedWorlds = () => Math.max(1, Math.min(WORLDS.length, worldOf(maxLevel) + 1));
 
 function showStickers(fromMap) {
   state = fromMap ? 'mapcard' : 'menu';
@@ -2265,6 +2438,7 @@ function undoShot() {
   balls = u.balls; current = u.current; next = u.next; armed = u.armed; freeArmed = u.freeArmed; misses = u.misses; frozenShots = u.frozenShots;
   score = u.score; displayScore = Math.min(displayScore, score); giftsGot = u.giftsGot; dropCount = u.dropCount; combo = u.combo; comboMeter = u.comboMeter;
   levelKittens = u.levelKittens; inventory = { ...u.inventory }; store.set('powers', inventory);
+  puzzleIdx = u.puzzleIdx; if (creature) creature.sleep = u.sleep;
   scrollY = u.scrollY;
   effects = []; fallers = []; particles = []; popups = []; rings = []; bolts = []; streaksFx = []; cheer = null; hintGuide = null;
   undoSnap = null; undoUsed = true;
@@ -2318,6 +2492,7 @@ function bonusEnd() {
     <button class="btn alt" data-act="map">🗺️ Map</button>`);
 }
 mapPath.addEventListener('click', e => {
+  if (e.target.closest('[data-endless]')) { audio(); withBuddy(() => startLevel(endlessLevel)); return; }
   const b = e.target.closest('[data-lv]'); if (!b) return;
   audio();
   const L = +b.dataset.lv;
@@ -2330,6 +2505,7 @@ document.getElementById('mapHome').addEventListener('click', () => { audio(); sh
 
 // Starting a level from the map or "next": show the world's story the first time she gets there.
 function playLevel(L) {
+  if (L > MAX_LEVEL) return startLevel(L);
   const w = worldOf(L);
   if ((L - 1) % 50 === 0 && !seenWorlds.includes(w)) {
     seenWorlds.push(w); store.set('seenWorlds', seenWorlds);
@@ -2363,6 +2539,7 @@ function buddyCard(b, selected) {
   return `<button class="bud ${selected ? 'sel' : ''} ${locked ? 'locked' : ''}" data-act="pick" data-buddy="${b.key}" ${locked ? 'disabled' : ''}>
     <span class="av">${buddySVG(b, 56)}</span>
     <span class="bn">${b.name}${locked ? ' 🔒' : ''}</span>
+    ${locked ? '' : `<span class="bh">${heartRow(b.key)}</span>`}
     <span class="bp">${locked ? 'Unlocks at level ' + b.unlock : '<b>' + b.power + ':</b> ' + b.desc}</span>
     ${locked ? '' : `<span class="bb">Best for ${b.best.map(k => k === 'party' ? '🎉' : TW[k].icon).join(' ')}</span>`}
   </button>`;
@@ -2373,7 +2550,7 @@ function showPicker(then, title = 'Choose your buddy', forLevel = null) {
   pickerThen = then;
   pickerPrev = state;
   state = 'picker';
-  const rc = forLevel ? levelConfig(forLevel) : (cfg && !['menu', 'map'].includes(pickerPrev) ? cfg : null);
+  const rc = forLevel && forLevel <= MAX_LEVEL ? levelConfig(forLevel) : forLevel ? null : (cfg && !['menu', 'map'].includes(pickerPrev) ? cfg : null);
   const rec = rc ? bestBuddyFor(rc) : null;
   showOverlay(`
     <h2 style="font-size:26px">${title}</h2>
@@ -2393,7 +2570,11 @@ function startLevel(L) {
   updateHud();
   renderPowerbar();
   const rec = bestBuddyFor(cfg);
-  const intro = cfg.goalIntro || cfg.intro;
+  let intro = cfg.goalIntro || cfg.intro;
+  if (!intro && cfg.kind === 'puzzle' && !store.get('seenPuzzle', false)) {
+    store.set('seenPuzzle', true);
+    intro = { icon: '🧩', name: 'Puzzle Level', desc: `A little brain teaser! You only get ${balls} balls, and you can see which orbs are coming up next. Plan your shots and clear the board.` };
+  }
   if (intro) {
     state = 'intro';
     showOverlay(`
@@ -2410,16 +2591,23 @@ function startLevel(L) {
     state = 'playing';
     hideOverlay();
     const icons = Object.keys(cfg.t).filter(k => TW[k] && k !== 'gift').map(k => TW[k].icon).join(' ');
-    const title = cfg.kind === 'boss' ? '👑 Boss Level ' + level : cfg.kind === 'party' ? '🎉 Party Level ' + level
-      : cfg.kind === 'final' ? '🏆 Final Level!' : 'Level ' + level;
-    let sub = goal.type !== 'clear' ? goalText(goal) : cfg.kind === 'boss' ? 'Watch out for the ' + creature.icon + '!' : cfg.pattern ? '“' + cfg.pattern.name + '”' : (wind ? (wind < 0 ? '🍃 ← wind' : 'wind → 🍃') : icons);
+    const title = cfg.kind === 'event' ? (HOLIDAY ? HOLIDAY.icon : '🎉') + ' ' + levelName(level)
+      : cfg.kind === 'boss' ? '👑 Boss Level ' + level : cfg.kind === 'party' ? '🎉 Party Level ' + level
+      : cfg.kind === 'puzzle' ? '🧩 Puzzle Level ' + level : cfg.kind === 'final' ? '🏆 Final Level!' : level > MAX_LEVEL ? '♾️ Level ' + level : 'Level ' + level;
+    let sub = goal.type !== 'clear' ? goalText(goal) : cfg.kind === 'puzzle' ? 'Plan ahead!' : cfg.kind === 'boss' ? 'Watch out for the ' + creature.icon + '!' : cfg.pattern ? '“' + cfg.pattern.name + '”' : (wind ? (wind < 0 ? '🍃 ← wind' : 'wind → 🍃') : icons);
     banner = { title, sub: [sub, '🫧 ' + balls].filter(Boolean).join('  ·  '), life: 2.4 };
     if (creature) setTimeout(() => { if (state === 'playing' && level === L) say('Don\'t hit the ' + creature.icon + '!', true); }, 2600);
-    else if (Math.random() < 0.35) setTimeout(() => { if (state === 'playing' && level === L) say(['Let\'s go!', 'We can do this!', 'Ready? Pop pop!', 'I believe in you!'][Math.floor(Math.random() * 4)]); }, 2600);
+    else if (heartsOf(buddy) >= 2 || Math.random() < 0.35) setTimeout(() => {
+      if (state !== 'playing' || level !== L) return;
+      const lines = ['Let\'s go!', 'We can do this!', 'Ready? Pop pop!', 'I believe in you!'].concat(heartsOf(buddy) >= 1 ? FRIEND_LINES : []);
+      say(lines[Math.floor(Math.random() * lines.length)]); buddyJump = 1;
+    }, 2600);
     if (rec && rec.key !== buddy) setTimeout(() => { if (state === 'playing' && level === L) showToast('Tip: ' + rec.name + ' is great on this level!'); }, 2300);
   }
 }
 
+const levelName = L => L > EVENT_BASE ? (HOLIDAY ? HOLIDAY.event : 'Event') + ' ' + (L - EVENT_BASE) + '/' + EVENT_LEVELS : L > MAX_LEVEL ? 'Endless Level ' + L : 'Level ' + L;
+const eventDone = () => (EVENT_ID && eventsProg[EVENT_ID]) || 0;
 function listNames(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
 function starsFor(left, start) {
   const f = left / Math.max(1, start);
@@ -2436,17 +2624,34 @@ function levelClear() {
   sfx.win();
   burst();
   const L = level;
+  const special = L > MAX_LEVEL, isEvent = L > EVENT_BASE, evI = L - EVENT_BASE;
   const stars = starsFor(leftover, startBalls);
-  const prev = starsMap[L] || 0;
+  const prev = special ? 0 : starsMap[L] || 0;
   const starsBefore = totalStars(), chestsBefore = chestsReady();
-  if (stars > prev) { starsMap[L] = stars; store.set('stars', starsMap); }
+  if (!special && stars > prev) { starsMap[L] = stars; store.set('stars', starsMap); }
   const newOutfits = OUTFITS.filter(o => starsBefore < o.stars && totalStars() >= o.stars);
   const chestNew = chestsReady() > chestsBefore;
   const kitsFrom = kittensSaved;
   kittensSaved += levelKittens; store.set('kittens', kittensSaved);
   const newKits = [];
-  for (let i = kitsFrom; i < Math.min(kittensSaved, CAFE_SIZE); i++) newKits.push(kittenDef(i));
+  for (let i = kitsFrom; i < Math.min(kittensSaved, HOME_SIZE); i++) newKits.push(kittenDef(i));
   stats.levels++;
+  if (cfg.kind === 'puzzle') stats.puzzles++;
+  // friendship with the buddy grows with every level you finish together
+  const hBefore = buddy ? heartsOf(buddy) : 0;
+  if (buddy) { friends[buddy] = (friends[buddy] || 0) + 1; store.set('friends', friends); }
+  const hNow = buddy ? heartsOf(buddy) : 0;
+  let evFinished = false, evGot = [];
+  if (special && !isEvent) { stats.endless++; endlessLevel = Math.max(endlessLevel, L + 1); store.set('endless', endlessLevel); }
+  if (isEvent && EVENT_ID) {
+    const was = eventDone();
+    eventsProg[EVENT_ID] = Math.max(was, evI); store.set('events', eventsProg);
+    stats.events++;
+    if (evI === EVENT_LEVELS && was < EVENT_LEVELS) {
+      evFinished = true; evGot = grantRewards(3);
+      if (!eventsWon.includes(HOLIDAY_KEY)) { eventsWon.push(HOLIDAY_KEY); store.set('eventsWon', eventsWon); }
+    }
+  }
   if (stars === 3) stats.perfect++;
   if (leftover === 1) stats.closeCall++;
   if (startBalls - leftover <= 10) stats.sharp++;
@@ -2458,28 +2663,32 @@ function levelClear() {
   updateHud();
   checkStickers();
   const newStickers = stickerQueue.splice(0);
-  if (L >= MAX_LEVEL) { store.set('beaten', true); setTimeout(() => showWin(stars), 1000); return; }
+  if (L === MAX_LEVEL) { store.set('beaten', true); setTimeout(() => showWin(stars), 1000); return; }
   const newBuds = BUDDIES.filter(b => isUnlocked(b) && !before.includes(b.key));
-  const worldDone = L % 50 === 0;
+  const worldDone = L % 50 === 0 && !special;
   const w = worldOf(L);
   const goalLine = goal.type === 'rescue' ? 'All the kittens are free! 🐱' : goal.type === 'gifts' ? 'You found all the gifts! 🎁' : goal.type === 'drop' ? 'Down they go! ⬇️' : '';
   setTimeout(() => showOverlay(`
     ${worldDone ? `<p class="progtxt">World ${w + 1} complete!</p><div class="introicon">${WORLDS[w].icon}</div><h2>${WORLDS[w].name} cleared!</h2>${catsRow()}<p class="story">${WORLDS[w].outro}</p>`
-      : `<h2>✨ Level ${L} Clear! ✨</h2>`}
+      : isEvent ? `<div class="introicon">${HOLIDAY ? HOLIDAY.icon : '🎉'}</div><h2>${levelName(L)} Clear!</h2>`
+      : `<h2>✨ ${levelName(L)} Clear! ✨</h2>`}
+    ${buddy && hNow >= 3 ? `<div class="dance">${buddySVG(BUD[buddy], 64)}</div>` : ''}
     ${starHtml(stars)}
     <p>${goalLine ? goalLine + '<br>' : ''}🫧 ${leftover} ball${leftover === 1 ? '' : 's'} left · Score ${score.toLocaleString()}</p>
-    ${stars < 3 ? `<p class="progtxt">Finish with more balls left for ${stars === 2 ? '★★★' : '★★'}</p>` : ''}
+    ${stars < 3 && !special ? `<p class="progtxt">Finish with more balls left for ${stars === 2 ? '★★★' : '★★'}</p>` : ''}
+    ${evFinished ? `<div class="unlock"><span style="font-size:34px">🏆</span><span><b>You finished the ${HOLIDAY.event}!</b><br>Bonus prize: ${evGot.map(k => POWERS[k].icon).join(' ')}</span></div>` : ''}
+    ${hNow > hBefore ? `<div class="unlock"><span class="av">${buddySVG(BUD[buddy], 48)}</span><span><b>${BUD[buddy].name}'s friendship grew!</b> ${'💗'.repeat(hNow)}<br>Now ${BUD[buddy].name} ${FRIEND_PERKS[hNow]}.</span></div>` : ''}
     ${got.length ? `<p>You earned:</p><div class="reward">${got.map(k => `<div><span class="ic">${POWERS[k].icon}</span><span class="nm">${POWERS[k].name}</span></div>`).join('')}</div>`
-      : `<p class="progtxt">Beat your best stars to win another power-up.</p>`}
-    ${newKits.length ? `<div class="newkits">${newKits.map(k => buddySVG(k, 44)).join('')}</div><p class="progtxt">${listNames(newKits.map(k => k.name))} joined the Kitten Cottage!</p>` : ''}
+      : special ? '' : `<p class="progtxt">Beat your best stars to win another power-up.</p>`}
+    ${newKits.length ? `<div class="newkits">${newKits.map(k => buddySVG(k, 44)).join('')}</div><p class="progtxt">${listNames(newKits.map(k => k.name))} ${newKits[0] && kitsFrom >= CAFE_SIZE ? 'moved into the Garden!' : 'joined the Kitten Cottage!'}</p>` : ''}
     ${newBuds.map(b => `<div class="unlock"><span class="av">${buddySVG(b, 48)}</span><span><b>New buddy: ${b.name}!</b><br>${b.desc}</span></div>`).join('')}
     ${newOutfits.map(o => `<div class="unlock"><span style="font-size:34px">${o.icon}</span><span><b>New outfit: ${o.name}!</b><br>Dress up your cat in the 🎀 Closet on the map.</span></div>`).join('')}
     ${newStickers.map(st => `<div class="unlock"><span style="font-size:34px">${st.icon}</span><span><b>New sticker: ${st.name}!</b><br>${st.desc}. See it in your 📒 Sticker Book.</span></div>`).join('')}
     ${chestNew ? `<div class="unlock"><span style="font-size:34px">🧰</span><span><b>A star chest is ready!</b><br>Open it from the map.</span></div>` : ''}
     ${worldDone && !bonusDone.includes(w) ? `<button class="btn" data-act="bonus">⏱️ Bonus Round!</button>` : ''}
-    <button class="btn ${worldDone && !bonusDone.includes(w) ? 'alt' : ''}" data-act="next">${worldDone ? WORLDS[w + 1].icon + ' On to ' + WORLDS[w + 1].name : 'Level ' + (L + 1) + ' →'}</button>
-    <button class="btn alt" data-act="map">🗺️ Map</button>
-    <button class="btn alt" data-act="buddyNext">Change buddy</button>
+    ${isEvent && evI >= EVENT_LEVELS ? '' : `<button class="btn ${worldDone && !bonusDone.includes(w) ? 'alt' : ''}" data-act="next">${worldDone ? WORLDS[w + 1].icon + ' On to ' + WORLDS[w + 1].name : levelName(L + 1) + ' →'}</button>`}
+    <button class="btn alt" data-act="${isEvent ? 'menu' : 'map'}">${isEvent ? '🏠 Menu' : '🗺️ Map'}</button>
+    ${isEvent && evI >= EVENT_LEVELS ? '' : `<button class="btn alt" data-act="buddyNext">Change buddy</button>`}
   `), 900);
 }
 
@@ -2493,7 +2702,9 @@ function showWin(stars) {
     ${starHtml(stars)}
     <p class="story">${WORLDS[WORLDS.length - 1].outro} April, Sky and Serie are so proud of you!</p>
     <p>All ${MAX_LEVEL} levels cleared · ★ ${totalStars()} / ${MAX_LEVEL * 3}</p>
-    <button class="btn" data-act="map">🗺️ Map</button>
+    <p class="progtxt">But the trail keeps going…</p>
+    <button class="btn" data-act="endless">♾️ Endless Trail</button>
+    <button class="btn alt" data-act="map">🗺️ Map</button>
   `);
 }
 
@@ -2502,11 +2713,11 @@ function gameOver() {
   sfx.lose();
   setTimeout(() => showOverlay(`
     <h2>Out of room!</h2>
-    <p>Level ${level} got the best of you this time.</p>
+    <p>${levelName(level)} got the best of you this time.</p>
     <p class="hint">Tip: power-ups help on tough levels, and you keep any you didn't use.</p>
     ${canUndo() ? `<button class="btn" data-act="undo">↩️ Undo last shot</button>` : ''}
     ${(() => { const rec = bestBuddyFor(cfg); return rec && rec.key !== buddy ? `<p class="progtxt">Try <b>${rec.name}</b>: ${rec.desc}</p>` : ''; })()}
-    <button class="btn" data-act="retry">Try Level ${level} Again</button>
+    <button class="btn" data-act="retry">Try Again</button>
     <button class="btn alt" data-act="buddyRestart">Change buddy &amp; retry</button>
     <button class="btn alt" data-act="map">🗺️ Map</button>
   `), 700);
@@ -2529,7 +2740,7 @@ function pause() {
     <button class="btn alt" data-act="menu">🏠 Done relaxing</button>`);
   showOverlay(`
     <h2>Paused</h2>
-    <p class="progtxt">Level ${level} · ${WORLDS[worldOf(level)].icon} ${WORLDS[worldOf(level)].name}</p>
+    <p class="progtxt">${levelName(level)} · ${WORLDS[worldOf(level)].icon} ${WORLDS[worldOf(level)].name}</p>
     ${goal.type !== 'clear' ? `<div class="goalbox">${goalText(goal)}</div>` : ''}
     <button class="btn" data-act="unpause">Keep Playing</button>
     ${canUndo() ? `<button class="btn alt" data-act="undo">↩️ Undo last shot</button>` : ''}
@@ -2564,17 +2775,19 @@ card.addEventListener('click', e => {
   }
   else if (act === 'play') withBuddy(() => showMap());
   else if (act === 'storyGo') startLevel(+b.dataset.lv);
-  else if (act === 'next') playLevel(Math.min(MAX_LEVEL, level + 1));
+  else if (act === 'next') playLevel(level >= MAX_LEVEL ? level + 1 : Math.min(MAX_LEVEL, level + 1));
   else if (act === 'retry') startLevel(level);
   else if (act === 'go' && bonusMode) { state = 'playing'; hideOverlay(); banner = { title: '⏱️ Bonus Round!', sub: 'Pop pop pop!', life: 1.6 }; }
-  else if (act === 'map') showMap(worldOf(level), level);
+  else if (act === 'map') level > MAX_LEVEL ? showMap() : showMap(worldOf(level), level);
+  else if (act === 'event') withBuddy(() => startLevel(EVENT_BASE + Math.min(EVENT_LEVELS, eventDone() >= EVENT_LEVELS ? 1 : eventDone() + 1)));
+  else if (act === 'endless') withBuddy(() => startLevel(endlessLevel));
   else if (act === 'pick') {
     buddy = b.dataset.buddy; store.set('buddy', buddy);
     tone(660, 0.08, 'sine', 0.08, 300); tone(990, 0.1, 'sine', 0.06, 0, 0.08);
     const then = pickerThen; pickerThen = null;
     if (then) then();
   }
-  else if (act === 'buddyNext') showPicker(() => playLevel(Math.min(MAX_LEVEL, level + 1)), 'Choose your buddy', Math.min(MAX_LEVEL, level + 1));
+  else if (act === 'buddyNext') { const n = level >= MAX_LEVEL ? level + 1 : Math.min(MAX_LEVEL, level + 1); showPicker(() => playLevel(n), 'Choose your buddy', n); }
   else if (act === 'buddyRestart') showPicker(() => startLevel(level));
   else if (act === 'buddyMenu') showPicker(() => showMenu());
   else if (act === 'go') { state = 'playing'; hideOverlay(); }
@@ -2604,6 +2817,18 @@ card.addEventListener('click', e => {
   else if (act === 'relaxNew') { relaxRound++; buildLevel(level); scrollY = scrollTarget(); state = 'playing'; hideOverlay(); }
   else if (act === 'undo') undoShot();
   else if (act === 'pet') petKitten(b);
+  else if (act === 'room') { if (b.dataset.r === 'garden' && kittensSaved < CAFE_SIZE) { showToast('Rescue 60 kittens to open the garden'); tone(200, 0.12, 'triangle', 0.06, -40); } else showCafe(b.dataset.r); }
+  else if (act === 'photo') { photoScene = Math.min(worldOf(maxLevel), WORLDS.length - 1); photoSeed = 1; showPhoto(); }
+  else if (act === 'photoScene') { photoScene = (photoScene + 1) % unlockedWorlds(); photoSeed++; showPhoto(); }
+  else if (act === 'photoGroup') { photoGroup = !photoGroup; showPhoto(); }
+  else if (act === 'closetBack') showCloset(closetBuddy);
+  else if (act === 'photoShare' && photoCanvas) {
+    photoCanvas.toBlob(blob => {
+      const file = new File([blob], 'bubby-ball.png', { type: 'image/png' });
+      const data = navigator.canShare && navigator.canShare({ files: [file] }) ? { files: [file], title: 'Bubby Ball' } : { title: 'Bubby Ball', text: 'My cat in Bubby Ball!' };
+      navigator.share(data).catch(() => {});
+    }, 'image/png');
+  }
   else if (act === 'stickers') showStickers(false);
   else if (act === 'backup') showBackup();
   else if (act === 'bkCopy') {
@@ -2934,6 +3159,13 @@ function draw() {
     ctx.textAlign = 'center';
     ctx.fillText('SWAP', sp.x, sp.y + podR + 15);
     ctx.globalAlpha = 1;
+    // puzzle levels: the next orbs in line
+    if (puzzleQueue) {
+      const q = peekQueue(3);
+      ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = '800 10px -apple-system, system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('COMING UP', sp.x, sp.y - podR - 30);
+      q.forEach((c, i) => drawOrb(sp.x + (i - 1) * 22, sp.y - podR - 14, c, 0.42, 1 - i * 0.2));
+    }
 
     // buddy
     if (buddy && buddyImg[buddy] && buddyImg[buddy].complete) {
@@ -2944,9 +3176,12 @@ function draw() {
       ctx.fillStyle = 'rgba(0,0,0,.18)';
       ctx.beginPath(); ctx.ellipse(bx, by + sz * 0.42, 20 - jump * 0.4, 5, 0, 0, Math.PI * 2); ctx.fill();
       ctx.drawImage(buddyImg[buddy], bx - sz / 2, by - sz / 2 - jump, sz * breathe, sz / breathe);
-      ctx.fillStyle = 'rgba(255,255,255,.8)';
+      const fh = heartsOf(buddy);
+      ctx.fillStyle = fh >= 4 ? '#ffd84a' : 'rgba(255,255,255,.8)';
       ctx.font = '800 11px -apple-system, system-ui, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(BUD[buddy].name.toUpperCase(), bx, by + sz / 2 + 12);
+      if (fh >= 4) { ctx.shadowColor = '#ffd84a'; ctx.shadowBlur = 8; }
+      ctx.fillText(BUD[buddy].name.toUpperCase() + (fh >= 5 ? ' 💗' : ''), bx, by + sz / 2 + 12);
+      ctx.shadowBlur = 0;
       // hint bubble: tap the buddy for a hint
       if (!bonusMode && state === 'playing') {
         const hx = bx + 26, hy = by - 24 - jump;
@@ -3026,9 +3261,13 @@ function draw() {
     const wob = creature.hit > 0 ? Math.sin(creature.hit * 40) * 0.25 : 0;
     ctx.fillStyle = 'rgba(255,255,255,.12)';
     ctx.beginPath(); ctx.arc(c.x, c.y, CREATURE_R + 4, 0, Math.PI * 2); ctx.fill();
-    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(wob); ctx.scale(Math.cos(time * 0.8) < 0 ? -1 : 1, 1);
-    drawEmoji(creature.icon, 0, 0, 34);
+    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(wob + (creature.sleep > 0 ? 0.35 : 0)); ctx.scale(Math.cos(creature.phase) < 0 ? -1 : 1, 1);
+    drawEmoji(creature.icon, 0, 0, 34, creature.sleep > 0 ? 0.55 : 1);
     ctx.restore();
+    if (creature.sleep > 0) {
+      for (let i = 0; i < 3; i++) { const a = time * 3 + i * 2.1; drawEmoji('💫', c.x + Math.cos(a) * 22, c.y - 22 + Math.sin(a) * 6, 13); }
+      drawEmoji('💤', c.x + 22, c.y - 30 - (time * 10 % 8), 14);
+    }
   }
 
   if (projectile) drawShot(projectile.x, projectile.y, projectile.power, projectile.color);
@@ -3142,6 +3381,7 @@ function update(dt) {
   for (const st of streaksFx) st.t += dt;
   if (hintGuide) { hintGuide.life -= dt; if (hintGuide.life <= 0) hintGuide = null; }
   if (creature && creature.hit > 0) creature.hit = Math.max(0, creature.hit - dt);
+  if (creature && creature.sleep <= 0) creature.phase += dt * 0.8;
   if (HOLIDAY) {
     if (holidayFx.length < (HOLIDAY.snow ? 46 : 12) && Math.random() < dt * (HOLIDAY.snow ? 14 : 3)) {
       holidayFx.push(HOLIDAY.snow
@@ -3311,7 +3551,8 @@ window.__bubby = {
   findBestShot, gridTop, get scrollY() { return scrollY; }, get current() { return current; },
   startRelax, giveHint, undoShot, canUndo, get hintGuide() { return hintGuide; }, get hintsLeft() { return hintsLeft; },
   get creature() { return creature; }, set creature(v) { creature = v; }, creaturePos, showStickers, showBackup, makeBackup, restoreBackup, get stickers() { return stickers; },
-  get stats() { return stats; }, get relaxRound() { return relaxRound; }, HOLIDAY, set kittensSaved(v) { kittensSaved = v; store.set('kittens', v); },
+  get stats() { return stats; }, get relaxRound() { return relaxRound; }, get friends() { return friends; }, set friends(v) { friends = v; },
+  showPhoto, get puzzleQueue() { return puzzleQueue; }, get endlessLevel() { return endlessLevel; }, EVENT_BASE, get eventsProg() { return eventsProg; }, showWin, showMenu, HOLIDAY, set kittensSaved(v) { kittensSaved = v; store.set('kittens', v); },
 };
 })();
 </script>

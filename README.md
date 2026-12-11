@@ -58,8 +58,9 @@ After that, levels mix several twists. Every 25th level is a 🎉 party level (l
 ## The map
 Each world's map has its own scenery: a winding road with rivers, bridges, landmarks and decorations. Buttons along the bottom open:
 - 🧰 **Star chests**: every 30 stars opens a chest with 3 power-ups.
-- 🐱 **Kitten Cottage**: every kitten you rescue moves in, each with its own name and coat (60 to collect). Tap a kitten to pet it. Furniture arrives as the cottage fills up (couch, yarn, cat tree, sunny window, fish bowl, fireplace, big bed).
+- 🐱 **Kitten Cottage**: every kitten you rescue moves in, each with its own name and coat (60 to collect). Tap a kitten to pet it. Furniture arrives as the cottage fills up (couch, yarn, cat tree, sunny window, fish bowl, fireplace, big bed). Once 60 kittens live there, the 🌷 Garden opens for 60 more, with its own tree, flowers, fountain, slide and rainbow.
 - 🎀 **Closet**: dress up your cats with outfits unlocked by stars (bow, party hat, flower crown, glasses, wizard hat, crown, top hat, tiara, halo, rainbow crown).
+- 📸 **Photo mode** (in the Closet): a picture of your cat, or all three, in its outfit and a world's scenery. Press and hold to save, or share it.
 - 📒 **Sticker Book**: 37 stickers for things like finishing worlds, rescuing kittens, big combos, perfect levels and more.
 
 ## Extras
@@ -70,7 +71,11 @@ Each world's map has its own scenery: a winding road with rivers, bridges, landm
 - 💡 **Hints**: tap your buddy cat for a hint (3 per level). She shows a glowing path to a good shot.
 - ↩️ **Undo**: take back one shot per level (button on the left, or from the pause and game-over screens).
 - 🌙 **Relax mode**: endless boards with unlimited balls, and you can't lose. Start it from the menu.
-- 👑 **Boss creatures**: on boss levels a little creature drifts back and forth and bounces your shots away.
+- 👑 **Boss creatures**: on boss levels a little creature drifts back and forth and bounces your shots away. Pop 6 or more at once and it gets dizzy and naps for 2 shots.
+- 🧩 **Puzzle levels**: about one level in ten is a small brain teaser with a set number of balls, and you can see which orbs are coming up.
+- 💗 **Buddy friendship**: the more levels you finish with a cat, the closer you get (up to 5 hearts). Each heart adds something: sweet new lines, cheers at the start, a happy dance when you win, a golden name tag, and Best Friend status.
+- 🎉 **Holiday events**: during each holiday, 10 special themed levels (a Christmas tree board, hearts, clovers, pumpkins) from the menu, with a prize and a unique sticker for finishing. New every year.
+- ♾️ **Endless Trail**: after level 500, the trail keeps going with new levels forever, cycling through every world's scenery.
 - 🎄 **Holidays**: around Christmas, Valentine's Day, St. Patrick's Day and Halloween the game dresses up with falling snow, hearts, clovers or leaves, map decorations and a limited-time hat.
 - 💾 **Backup**: copy a code that holds all your progress and paste it back on any phone (from the menu).
 - **Stats**: orbs popped, kittens rescued, best combo and more, from the menu.

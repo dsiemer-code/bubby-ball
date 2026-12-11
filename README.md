@@ -14,7 +14,7 @@ After that it opens full-screen like a normal app and works offline.
 - Losing a level just lets you retry it. Progress is saved.
 
 ## 500 levels
-Difficulty ramps up gradually (more colors, more rows, faster drops). New twists unlock along the way:
+Difficulty ramps up gradually (more colors, more rows, tighter ball counts). Boards grow from 5 rows to 10 by level 30, then keep growing (one row every 20 levels, up to 22; boss levels up to 26). Tall boards scroll: you see the bottom part and the board slides down as you clear it, with a progress bar on the right edge. New twists unlock along the way:
 
 | Level | Twist |
 |---|---|

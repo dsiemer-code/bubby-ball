@@ -171,7 +171,7 @@ const TOP = 6;
 const SPEED = 1500;           // projectile speed, logical px / s
 const STONE = -1;
 const MAX_LEVEL = 500;
-const BUILD = '8';   // keep in sync with version.txt
+const BUILD = '9';   // keep in sync with version.txt
 
 const PALETTE = [
   { core: '#ffe14d', glow: '#ffd21f', dark: '#d99a00' }, // golden
@@ -536,7 +536,19 @@ let shake = 0, time = 0, swapAnim = 0, buddyJump = 0;
 const isShifted = r => ((r + parity) & 1) === 1;
 const rowLen = r => isShifted(r) ? COLS - 1 : COLS;
 const cellX = (r, c) => R + c * D + (isShifted(r) ? R : 0);
-const cellY = r => TOP + R + r * ROW_H + gridOffsetY;
+// scrollY < 0 slides the whole board up so tall boards show their bottom part
+let scrollY = 0, initBottom = 0, levelTime = 0;
+const gridTop = () => TOP + gridOffsetY + scrollY;
+const cellY = r => gridTop() + R + r * ROW_H;
+function bottomRowY() {          // bottom edge of the lowest orb, measured from the grid top
+  for (let r = grid.length - 1; r >= 0; r--) if (grid[r].some((v, c) => v && c < rowLen(r))) return R + r * ROW_H + R;
+  return 0;
+}
+const viewBottom = () => deathY - ROW_H * 2.5;   // where the board's lowest row likes to sit
+function scrollLimit() { return Math.max(0, TOP + initBottom - viewBottom()); }
+function scrollTarget() {
+  return Math.max(-scrollLimit(), Math.min(0, viewBottom() - (TOP + bottomRowY())));
+}
 const get = (r, c) => (r >= 0 && r < grid.length && c >= 0 && c < rowLen(r)) ? grid[r][c] : null;
 const matchable = cell => cell && cell.c >= 0 && !cell.ice && !cell.mystery;
 
@@ -573,7 +585,7 @@ function levelConfig(L) {
   const c = {
     L, rng,
     colors: L < 5 ? 4 : L < 30 ? 5 : L < 200 ? 6 : 7,
-    rows: Math.min(10, 5 + Math.floor(L / 6)),
+    rows: L < 30 ? Math.min(10, 5 + Math.floor(L / 6)) : Math.min(22, 10 + Math.floor((L - 30) / 20)),
     shots: Math.max(4, 8 - Math.floor(L / 12)),
     shape: 'full', t: {}, intro: null, kind: 'normal', wind: 0,
     reward: L % 5 === 0 ? 2 : 1,
@@ -583,11 +595,11 @@ function levelConfig(L) {
   const pick = arr => arr[Math.floor(rng() * arr.length)];
 
   if (L === MAX_LEVEL) {
-    c.kind = 'final'; c.rows = 10; c.reward = 0;
+    c.kind = 'final'; c.rows = 26; c.reward = 0;
     for (const k of ['stone', 'ice', 'bolt', 'cham', 'mystery', 'gift']) c.t[k] = twistAmount(k, L, false, rng);
     c.shape = 'heart';
   } else if (L % 50 === 0) {
-    c.kind = 'boss'; c.rows = 10; c.reward = 3;
+    c.kind = 'boss'; c.rows = Math.min(26, c.rows + 4); c.reward = 3;
     const pool = unlocked.filter(k => !['gift', 'shape', 'wind', 'rush'].includes(k));
     for (const k of pool) c.t[k] = twistAmount(k, L, false, rng);
     c.t.gift = 2;
@@ -675,6 +687,8 @@ function buildLevel(L) {
     }
   };
   const t = cfg.t;
+  const k = Math.max(1, cfg.rows / 10);
+  for (const key of ['stone', 'ice', 'mystery', 'cham', 'bolt']) if (t[key]) t[key] = Math.round(t[key] * k);
   if (t.stone) take(t.stone, cell => { cell.c = STONE; }, r => r > 0);
   if (t.ice) take(t.ice, cell => { cell.ice = true; });
   if (t.mystery) take(t.mystery, cell => { cell.mystery = true; });
@@ -682,10 +696,13 @@ function buildLevel(L) {
   if (t.cham) take(t.cham, cell => { cell.cham = true; });
   if (t.gift) take(t.gift, cell => { cell.gift = true; });
   removeUnattached();
+  scrollY = 0; gridOffsetY = 0; levelTime = 0;
+  initBottom = bottomRowY();
   // limited balls: based on how many colored orbs there are to clear, tighter as levels go up
   let colored = 0, tricky = 0;
   forEachCell(cell => { if (cell.c >= 0) colored++; if (cell.ice || cell.mystery) tricky++; if (cell.cham) tricky += 2; });
-  const f = Math.max(0.5, 0.68 - L * 0.0006);
+  // tall boards drop big chunks at once, so they need relatively fewer balls
+  const f = Math.max(0.5, 0.68 - L * 0.0006) * Math.pow(10 / Math.max(10, cfg.rows), 0.3);
   startBalls = Math.ceil(colored * f + 7 + tricky + (cfg.t.stone || 0) + (cfg.t.wind ? 3 : 0) + (cfg.t.rush ? 6 : 0) + (cfg.kind === 'boss' ? 6 : 0));
   if (has('zippy')) startBalls += 5;
   balls = startBalls;
@@ -754,8 +771,8 @@ function shoot() {
 }
 
 function hitTest(x, y) {
-  if (y - R <= TOP + gridOffsetY) return true;
-  const rGuess = Math.round((y - TOP - R - gridOffsetY) / ROW_H);
+  if (y - R <= gridTop()) return true;
+  const rGuess = Math.round((y - gridTop() - R) / ROW_H);
   for (let r = Math.max(0, rGuess - 2); r <= Math.min(grid.length - 1, rGuess + 2); r++) {
     const cy = cellY(r);
     for (let c = 0; c < rowLen(r); c++) {
@@ -782,7 +799,7 @@ function updateProjectile(dt) {
   for (let i = 0; i < steps; i++) {
     stepBall(p, h);
     if (p.power === 'fire') {
-      if (p.y - R <= TOP + gridOffsetY) { projectile = null; finishShot(p.burned > 0, p.x, Math.max(p.y, 40), p.burned * 10); return; }
+      if (p.y - R <= Math.max(gridTop(), 0)) { projectile = null; finishShot(p.burned > 0, p.x, Math.max(p.y, 40), p.burned * 10); return; }
       burnAround(p);
       continue;
     }
@@ -791,7 +808,7 @@ function updateProjectile(dt) {
 }
 
 function snapCell(px, py) {
-  const rGuess = Math.round((py - TOP - R - gridOffsetY) / ROW_H);
+  const rGuess = Math.round((py - gridTop() - R) / ROW_H);
   let bestC = null, bd = Infinity, fallback = null, fd = Infinity;
   for (let r = Math.max(0, rGuess - 1); r <= rGuess + 1; r++) {
     for (let c = 0; c < rowLen(r); c++) {
@@ -918,7 +935,7 @@ function crackAround(cellsList) {
 }
 
 function burnAround(p) {
-  const rGuess = Math.round((p.y - TOP - R - gridOffsetY) / ROW_H);
+  const rGuess = Math.round((p.y - gridTop() - R) / ROW_H);
   const hit = [];
   for (let r = Math.max(0, rGuess - 1); r <= Math.min(grid.length - 1, rGuess + 1); r++) {
     for (let c = 0; c < rowLen(r); c++) {
@@ -1017,8 +1034,8 @@ function pushRow() {
 }
 
 function lowestY() {
-  for (let r = grid.length - 1; r >= 0; r--) if (grid[r].some((v, c) => v && c < rowLen(r))) return TOP + R + r * ROW_H + R;
-  return 0;
+  const b = bottomRowY();
+  return b ? TOP + scrollTarget() + b : 0;
 }
 function checkLose() {
   if (lowestY() > deathY) gameOver();
@@ -1394,7 +1411,7 @@ function guidePoints() {
   const fire = armed === 'fire';
   for (let i = 0; i < 600; i++) {
     stepBall(b, h);
-    if (fire ? b.y - R <= TOP + gridOffsetY : hitTest(b.x, b.y)) break;
+    if (fire ? b.y - R <= Math.max(gridTop(), 0) : hitTest(b.x, b.y)) break;
     if (i % 4 === 0) pts.push([b.x, b.y]);
   }
   return pts;
@@ -1479,9 +1496,23 @@ function draw() {
     }
   }
 
-  const ceil = TOP + gridOffsetY;
+  const ceil = gridTop();
   ctx.fillStyle = 'rgba(255,255,255,.08)';
   ctx.fillRect(0, 0, W, Math.max(0, ceil));
+
+  // progress bar on the right edge for boards taller than the screen
+  const lim = scrollLimit();
+  if (lim > 0 && state !== 'menu') {
+    const trackTop = 10, trackH = deathY - 20;
+    const total = lim + viewBottom();
+    const thumbH = Math.max(24, trackH * (viewBottom() / total));
+    const pos = (lim + scrollY) / lim;          // 0 = scrolled up (start), 1 = at the top of the board
+    const ty = trackTop + (trackH - thumbH) * (1 - pos);
+    ctx.fillStyle = 'rgba(255,255,255,.08)';
+    roundRect(W - 7, trackTop, 4, trackH, 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,230,128,.55)';
+    roundRect(W - 7, ty, 4, thumbH, 2); ctx.fill();
+  }
 
   const danger = lowestY() > deathY - ROW_H * 2;
   ctx.save();
@@ -1603,7 +1634,12 @@ function draw() {
     // rush levels: shots-until-a-new-row dots (above the shooter)
     const left = shotsPerDrop - misses;
     const perRow = Math.min(shotsPerDrop, 10);
-    for (let i = 0; i < (drops ? shotsPerDrop : 0); i++) {
+    if (drops) {
+      ctx.font = '800 13px -apple-system, system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = frozenShots > 0 ? '#9fe3ff' : left <= 2 ? '#ff7a7f' : 'rgba(255,255,255,.85)';
+      ctx.fillText('⏩ new row in ' + left, shooterX + 98, shooterY - 34);
+    }
+    for (let i = 0; i < 0; i++) {
       const x = shooterX + ((i % perRow) - (perRow - 1) / 2) * 11, y = shooterY - R - 16;
       ctx.fillStyle = frozenShots > 0 ? '#9fe3ff' : i < left ? (left <= 2 ? '#ff7a7f' : 'rgba(255,255,255,.75)') : 'rgba(255,255,255,.15)';
       ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill();
@@ -1614,7 +1650,7 @@ function draw() {
     }
     if (wind) {
       ctx.fillStyle = 'rgba(200,255,220,.8)'; ctx.font = '800 12px -apple-system, system-ui, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(wind < 0 ? '🍃 ← wind' : 'wind → 🍃', shooterX + 98, shooterY - 44);
+      ctx.fillText(wind < 0 ? '🍃 ← wind' : 'wind → 🍃', shooterX - 92, shooterY - 34);
     }
   }
 
@@ -1669,9 +1705,17 @@ function draw() {
 // ---------- loop ----------
 function update(dt) {
   time += dt;
+  levelTime += dt;
   if (gridOffsetY < 0) {
     gridOffsetY = Math.min(0, gridOffsetY + Math.max(ROW_H * 4 * dt, -gridOffsetY * 10 * dt));
     if (gridOffsetY === 0 && state === 'playing') checkLose();
+  }
+  if (!projectile) {
+    const target = scrollTarget();
+    if (Math.abs(target - scrollY) > 0.5) {
+      const speed = levelTime < 0.6 ? 0 : levelTime < 2.6 ? 1.8 : 5;   // pause at the top, then glide down
+      scrollY += (target - scrollY) * Math.min(1, dt * speed);
+    } else scrollY = target;
   }
   if (state === 'playing' && projectile) updateProjectile(dt);
 
@@ -1816,6 +1860,7 @@ function botShot() {
   shoot();
   for (let i = 0; i < 2000 && projectile; i++) updateProjectile(1 / 120);
   gridOffsetY = 0;
+  scrollY = scrollTarget();
   if (state === 'playing') checkLose();
 }
 
@@ -1823,7 +1868,7 @@ function botShot() {
 window.__bubby = {
   botPlay(L) {
     soundOn = false;
-    startLevel(L, 0); state = 'playing';
+    startLevel(L, 0); state = 'playing'; scrollY = scrollTarget();
     let shots = 0;
     while (state === 'playing' && shots < 400) { botShot(); shots++; }
     return { L, result: state, start: startBalls, left: balls, shots, kind: cfg.kind };

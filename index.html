@@ -235,7 +235,7 @@
       <div id="mapscroll"><div id="mappath"></div></div>
       <div id="mapfoot">
         <button class="fbtn" data-foot="chest"><span class="ic">🧰</span><span class="nm" id="chestTxt">Star chest</span></button>
-        <button class="fbtn" data-foot="cafe"><span class="ic">🐱</span><span class="nm">Kitten Café</span></button>
+        <button class="fbtn" data-foot="cafe"><span class="ic">🐱</span><span class="nm">Kitten Cottage</span></button>
         <button class="fbtn" data-foot="closet"><span class="ic">🎀</span><span class="nm">Closet</span></button>
       </div>
     </div>
@@ -258,7 +258,7 @@ const SPEED = 1500;           // projectile speed, logical px / s
 const STONE = -1;
 const KITTY = -2;             // a trapped kitten (rescue levels)
 const MAX_LEVEL = 500;
-const BUILD = '11';   // keep in sync with version.txt
+const BUILD = '12';   // keep in sync with version.txt
 
 const PALETTE = [
   { core: '#ffe14d', glow: '#ffd21f', dark: '#d99a00' }, // golden
@@ -495,7 +495,7 @@ const OUTFITS = [
 let outfits = store.get('outfits', {});   // { buddyKey: outfitKey }
 const outfitOf = k => outfits[k] || null;
 
-// Kittens rescued on rescue levels join the Kitten Café. Each has a name and a coat.
+// Kittens rescued on rescue levels join the Kitten Cottage. Each has a name and a coat.
 const KITTEN_NAMES = ['Mochi', 'Biscuit', 'Pumpkin', 'Noodle', 'Pepper', 'Ziggy', 'Luna', 'Clover', 'Pickles', 'Waffles',
   'Sprout', 'Bean', 'Tofu', 'Pudding', 'Marble', 'Ginger', 'Olive', 'Peanut', 'Muffin', 'Socks', 'Button', 'Cocoa', 'Daisy',
   'Hazel', 'Jellybean', 'Kiwi', 'Lemon', 'Maple', 'Nugget', 'Oreo', 'Poppy', 'Quinn', 'Rosie', 'Sushi', 'Toffee', 'Velvet',
@@ -1860,7 +1860,7 @@ function updateFoot() {
   btn.classList.toggle('ready', ready > 0);
   document.getElementById('chestTxt').textContent = ready > 0 ? (ready > 1 ? ready + ' chests!' : 'Open chest!') : `★ ${totalStars() % CHEST_EVERY}/${CHEST_EVERY}`;
   const cafe = mapEl.querySelector('[data-foot=cafe] .nm');
-  cafe.textContent = `Café · ${Math.min(kittensSaved, CAFE_SIZE)}/${CAFE_SIZE}`;
+  cafe.textContent = `Cottage · ${Math.min(kittensSaved, CAFE_SIZE)}/${CAFE_SIZE}`;
 }
 mapEl.querySelector('#mapfoot').addEventListener('click', e => {
   const b = e.target.closest('[data-foot]'); if (!b) return;
@@ -1911,7 +1911,7 @@ function showCafe() {
     else grid += `<div><span class="q">?</span><span style="opacity:.4">???</span></div>`;
   }
   showOverlay(`
-    <h2>🐱 Kitten Café</h2>
+    <h2>🐱 Kitten Cottage</h2>
     <p class="progtxt">${n} of ${CAFE_SIZE} kittens${kittensSaved > CAFE_SIZE ? ` · ${kittensSaved - CAFE_SIZE} more visiting friends` : ''}</p>
     <p style="font-size:14px">Every kitten you rescue on 🐱 levels comes to live here.</p>
     <div class="cafe">${grid}</div>
@@ -2135,7 +2135,7 @@ function levelClear() {
     ${stars < 3 ? `<p class="progtxt">Finish with more balls left for ${stars === 2 ? '★★★' : '★★'}</p>` : ''}
     ${got.length ? `<p>You earned:</p><div class="reward">${got.map(k => `<div><span class="ic">${POWERS[k].icon}</span><span class="nm">${POWERS[k].name}</span></div>`).join('')}</div>`
       : `<p class="progtxt">Beat your best stars to win another power-up.</p>`}
-    ${newKits.length ? `<div class="newkits">${newKits.map(k => buddySVG(k, 44)).join('')}</div><p class="progtxt">${listNames(newKits.map(k => k.name))} joined the Kitten Café!</p>` : ''}
+    ${newKits.length ? `<div class="newkits">${newKits.map(k => buddySVG(k, 44)).join('')}</div><p class="progtxt">${listNames(newKits.map(k => k.name))} joined the Kitten Cottage!</p>` : ''}
     ${newBuds.map(b => `<div class="unlock"><span class="av">${buddySVG(b, 48)}</span><span><b>New buddy: ${b.name}!</b><br>${b.desc}</span></div>`).join('')}
     ${newOutfits.map(o => `<div class="unlock"><span style="font-size:34px">${o.icon}</span><span><b>New outfit: ${o.name}!</b><br>Dress up your cat in the 🎀 Closet on the map.</span></div>`).join('')}
     ${chestNew ? `<div class="unlock"><span style="font-size:34px">🧰</span><span><b>A star chest is ready!</b><br>Open it from the map.</span></div>` : ''}

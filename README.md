@@ -58,7 +58,7 @@ After that, levels mix several twists. Every 25th level is a 🎉 party level (l
 ## The map
 Each world's map has its own scenery: a winding road with rivers, bridges, landmarks and decorations. Buttons along the bottom open:
 - 🧰 **Star chests**: every 30 stars opens a chest with 3 power-ups.
-- 🐱 **Kitten Café**: every kitten you rescue moves in, each with its own name and coat (60 to collect).
+- 🐱 **Kitten Cottage**: every kitten you rescue moves in, each with its own name and coat (60 to collect).
 - 🎀 **Closet**: dress up your cats with outfits unlocked by stars (bow, party hat, flower crown, glasses, wizard hat, crown, top hat, tiara, halo, rainbow crown).
 
 ## Extras

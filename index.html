@@ -144,6 +144,7 @@
   /* world map */
   #map { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; transition: opacity .25s; }
   #map.hidden { opacity: 0; pointer-events: none; }
+  #map.hidden *, #overlay.hidden * { pointer-events: none !important; }   /* a hidden screen must never catch taps meant for the game */
   #mapbar { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 8px 10px;
     background: rgba(10,6,30,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   #mapbar .wt { flex: 1; text-align: center; line-height: 1.15; }
@@ -444,7 +445,7 @@ const STONE = -1;
 const KITTY = -2;             // a trapped kitten (rescue levels)
 const MIRROR = -3;            // a crystal bumper: shots bounce off it
 const MAX_LEVEL = 500;
-const BUILD = '18';   // keep in sync with version.txt
+const BUILD = '19';   // keep in sync with version.txt
 
 const PALETTE = [
   { core: '#ffe14d', glow: '#ffd21f', dark: '#d99a00' }, // golden
@@ -3166,6 +3167,7 @@ const WHATS_NEW = {
   16: [['📖', 'Guide book', 'Everything in the game explained, from the menu.'], ['⚙️', 'Settings', 'Music, sounds, night colors and backup are all in one place now.'],
        ['🐱', 'A living cottage', 'Kittens wander, nap, play with the yarn and groom each other.'], ['🤗', 'Personalities', 'Every kitten is sleepy, playful, shy, hungry, cuddly, curious, chatty or silly.'],
        ['🖼️', 'Story scenes', 'A picture-book scene when you arrive in (and leave) each world.'], ['🐣', 'More holidays', 'Easter, Thanksgiving and a cozy winter theme.']],
+  19: [['🔧', 'Swap fix', 'Tapping the swap ball no longer opens the cottage by mistake. Sorry about that!']],
   18: [['🎒', 'Kitten adventures', 'Send kittens on little trips from the 🎒 Trips tab. They come home with souvenirs and stories!'],
        ['🫙', 'Wish jar', 'Popping orbs fills a wish jar in the cottage. Your first wish is ready now!'],
        ['😽', 'Tap the cats', 'Tap April, Sky and Serie on the menu. They have things to say!']],
@@ -4658,7 +4660,7 @@ window.__bubby = {
   botStep() { botShot(); }, get dropCount() { return dropCount; }, startBonus, bonusEnd, get bonusPopped() { return bonusPopped; }, set bonusTime(v) { bonusTime = v; },
   get kittensSaved() { return kittensSaved; }, showCafe, showCloset, showChest, showStats, get combo() { return comboMeter; }, usePower, get maxLevel() { return maxLevel; }, set maxLevel(v) { maxLevel = v; store.set('maxLevel', v); }, get stars() { return starsMap; }, PATTERNS,
   clearBoard() { for (const row of grid) row.fill(null); grid[0][0] = { c: 0 }; },
-  findBestShot, gridTop, get scrollY() { return scrollY; }, get current() { return current; },
+  findBestShot, gridTop, get scrollY() { return scrollY; }, get current() { return current; }, get nextOrb() { return next; }, get toastText() { return toast && toast.text; },
   startRelax, giveHint, undoShot, canUndo, get hintGuide() { return hintGuide; }, get hintsLeft() { return hintsLeft; },
   get creature() { return creature; }, set creature(v) { creature = v; }, creaturePos, showStickers, showBackup, makeBackup, restoreBackup, get stickers() { return stickers; },
   get stats() { return stats; }, get relaxRound() { return relaxRound; }, get friends() { return friends; }, set friends(v) { friends = v; },

@@ -206,6 +206,9 @@
   .tabs button { border: 0; border-radius: 999px; padding: 2px 10px 2px 2px; font: inherit; font-size: 13px; font-weight: 800; color: #fff; background: rgba(255,255,255,.1); display: flex; align-items: center; gap: 4px; }
   .tabs button svg { display: block; }
   .tabs button.sel { background: rgba(255,214,90,.3); box-shadow: 0 0 0 2px #ffd65a; }
+  .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 16px; }
+  .mgrid .btn { font-size: 15px; margin: 0; }
+  .setlist .btn { margin-top: 8px; font-size: 17px; padding: 13px; }
   .statlist { text-align: left; margin: 12px 0; }
   .statlist div { display: flex; justify-content: space-between; padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 16px; }
   .statlist b { font-weight: 900; }
@@ -222,12 +225,73 @@
   .stickers div.got { background: rgba(255,214,90,.2); box-shadow: inset 0 0 0 2px rgba(255,214,90,.6); }
   .stickers div.no .ic { filter: grayscale(1) brightness(.6); opacity: .45; }
   .stickers div.no { color: rgba(255,255,255,.55); font-weight: 600; }
-  .room { position: relative; height: 150px; margin: 8px 0 4px; border-radius: 18px; overflow: hidden;
+  .room { position: relative; height: 190px; margin: 8px 0 4px; border-radius: 18px; overflow: hidden;
     background: linear-gradient(180deg, #f3c9a8 0 58%, #b9825a 58% 100%); box-shadow: inset 0 -4px 0 rgba(0,0,0,.15); }
   .room::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 58%; background: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 14px, transparent 14px 28px); }
   .room .f { position: absolute; transform: translate(-50%, -50%); line-height: 1; filter: drop-shadow(0 3px 2px rgba(0,0,0,.25)); }
-  .room .rk { position: absolute; transform: translate(-50%, -50%); }
-  .room .rk svg { display: block; }
+  .room .rk { position: absolute; transform: translate(-50%, -50%); z-index: 2; }
+  .room .rk svg { display: block; transition: transform .2s; }
+  .room .rk.left svg { transform: scaleX(-1); }
+  .room .rk .bod { display: block; transform-origin: 50% 90%; }
+  .room .rk.walk .bod { animation: hop .32s ease-in-out infinite; }
+  .room .rk.nap .bod { transform: rotate(-14deg) scaleY(.86) translateY(4px); filter: brightness(.92); }
+  .room .rk.play .bod { animation: pounce .7s ease-in-out infinite; }
+  .room .rk.groom .bod { animation: nuzzle 1.1s ease-in-out infinite; }
+  .room .rk.eat .bod { animation: nuzzle .5s ease-in-out infinite; }
+  .room .rk.shy .bod { transform: scale(.82) translateY(5px); opacity: .85; }
+  .room .rk.spin .bod { animation: spin 1s ease-in-out 2; }
+  .room .rk .bod.pet { animation: petwig .6s ease-in-out; }
+  .room .rk .zz, .room .rk .bub { position: absolute; left: 70%; top: -6px; font-size: 14px; pointer-events: none; }
+  .room .rk .zz { animation: zz 2s ease-in-out infinite; }
+  .room .rk .bub { left: 50%; top: -14px; transform: translateX(-50%); background: #fff; color: #3a1d60; font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 9px;
+    white-space: nowrap; animation: bubin .25s cubic-bezier(.3,1.6,.5,1) both; box-shadow: 0 2px 4px rgba(0,0,0,.2); }
+  .room .f.roll { animation: roll 1.4s ease-in-out; }
+  @keyframes hop { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+  @keyframes pounce { 0%,100% { transform: translateY(0) rotate(0) } 30% { transform: translateY(-9px) rotate(-10deg) } 60% { transform: translateY(0) rotate(6deg) } }
+  @keyframes nuzzle { 0%,100% { transform: rotate(0) } 50% { transform: rotate(9deg) translateX(2px) } }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  @keyframes zz { 0%,100% { transform: translate(0, 0); opacity: .5 } 50% { transform: translate(5px, -7px); opacity: 1 } }
+  @keyframes roll { 0%,100% { transform: translate(-50%, -50%) rotate(0) } 40% { transform: translate(-10%, -50%) rotate(200deg) } 70% { transform: translate(-70%, -50%) rotate(-60deg) } }
+  .cafe .trait { position: absolute; top: 2px; right: 4px; font-style: normal; font-size: 12px; }
+  #kitline b { color: #ffd65a; }
+  #kitline.flash { animation: popin .3s ease-out; }
+  .scene { position: relative; height: 210px; margin: 10px 0 6px; border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 0 2px rgba(255,255,255,.15), 0 6px 18px rgba(0,0,0,.3); }
+  .scene > * { position: absolute; }
+  .scene .sstar { width: 3px; height: 3px; border-radius: 50%; background: #fff; animation: twinkle 2.4s ease-in-out infinite; }
+  .scene .sfar { transform: translate(-50%, -50%); font-size: 40px; opacity: .85; filter: drop-shadow(0 3px 3px rgba(0,0,0,.3)); }
+  .scene .glowy { font-size: 46px; opacity: 1; filter: drop-shadow(0 0 14px #fff) drop-shadow(0 0 4px #ffe680); animation: bob 2.4s ease-in-out infinite; }
+  .scene .shill { left: -25%; right: -25%; top: 56%; height: 120%; border-radius: 50% 50% 0 0; }
+  .scene .sdeco { transform: translate(-50%, -50%); filter: drop-shadow(0 3px 2px rgba(0,0,0,.25)); }
+  .scene .sorb { border-radius: 50%; transform: translate(-50%, -50%); animation: bob 2.2s ease-in-out infinite; }
+  .scene .sprop { transform: translate(-50%, -50%); font-size: 38px; animation: floaty 3.4s ease-in-out infinite; filter: drop-shadow(0 4px 4px rgba(0,0,0,.3)); }
+  .scene .scat { bottom: 8%; transform: translateX(-50%); animation: walkin 1.5s cubic-bezier(.2,.8,.4,1) both; }
+  .scene .scat.outro { animation: popcat .6s cubic-bezier(.3,1.6,.5,1) both; }
+  @keyframes popcat { from { transform: translateX(-50%) scale(0) } to { transform: translateX(-50%) scale(1) } }
+  @keyframes bubin { from { transform: translateX(-50%) scale(0) } to { transform: translateX(-50%) scale(1) } }
+  .scene .scat .b { display: block; position: relative; animation: bob 2.2s ease-in-out infinite; }
+  .scene .scat.outro .b { animation: dance 1.6s ease-in-out infinite; }
+  .scene .scat svg { display: block; filter: drop-shadow(0 5px 4px rgba(0,0,0,.35)); }
+  .scene .shalo { position: absolute; inset: -8px; border-radius: 50%; background: radial-gradient(circle, rgba(255,230,128,.75), rgba(255,230,128,0) 68%); animation: twinkle 1.8s ease-in-out infinite; }
+  @keyframes walkin { from { transform: translateX(-50%) translateX(-190px) } to { transform: translateX(-50%) } }
+  @keyframes floaty { 0%,100% { transform: translate(-50%, -50%) rotate(-6deg) } 50% { transform: translate(-50%, -62%) rotate(6deg) } }
+  @keyframes twinkle { 0%,100% { opacity: .35 } 50% { opacity: 1 } }
+  .gtabs button { padding: 6px 11px; }
+  .guide { text-align: left; margin-top: 6px; }
+  .gitem { display: flex; gap: 12px; align-items: center; padding: 9px 4px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .gitem > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .gitem b { font-size: 16px; }
+  .gitem span { font-size: 13.5px; line-height: 1.35; opacity: .9; }
+  .gitem em { display: inline-block; margin-left: 6px; font-style: normal; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 8px; background: rgba(255,255,255,.15); vertical-align: 2px; }
+  .gitem.soon { opacity: .6; }
+  .gorb { flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; box-shadow: 0 0 12px rgba(255,255,255,.25), inset 0 -4px 8px rgba(0,0,0,.2); opacity: 1 !important; }
+  .gcat { flex: 0 0 46px; opacity: 1 !important; }
+  .gcat svg { display: block; }
+  .storylist { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .spage { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 16px; background: rgba(255,255,255,.1); font-size: 13px; font-weight: 800; }
+  .spage .ic { font-size: 30px; }
+  .spage.locked { opacity: .45; }
+  .spage div { display: flex; gap: 6px; }
+  .spage button { border: 0; border-radius: 999px; padding: 5px 11px; font: inherit; font-size: 12px; font-weight: 900; color: #3a1d00; background: linear-gradient(180deg, #ffe680, #ffb93d); }
   .room .empty { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); color: #6a3c22; font-size: 13px; font-weight: 800; opacity: .7; }
   .pet { animation: petwig .6s ease-in-out; }
   @keyframes petwig { 0%,100% { transform: rotate(0) } 20% { transform: rotate(-10deg) scale(1.08) } 40% { transform: rotate(10deg) scale(1.12) } 60% { transform: rotate(-6deg) scale(1.06) } 80% { transform: rotate(4deg) } }
@@ -346,7 +410,7 @@ const STONE = -1;
 const KITTY = -2;             // a trapped kitten (rescue levels)
 const MIRROR = -3;            // a crystal bumper: shots bounce off it
 const MAX_LEVEL = 500;
-const BUILD = '15';   // keep in sync with version.txt
+const BUILD = '16';   // keep in sync with version.txt
 
 const PALETTE = [
   { core: '#ffe14d', glow: '#ffd21f', dark: '#d99a00' }, // golden
@@ -576,7 +640,22 @@ const HOLIDAYS = {
   halloween: { name: 'Happy Halloween!', event: 'Spooky Event', shapes: ['pumpkin', 'wave', 'pumpkin', 'v', 'pumpkin'], icon: '🎃', fall: ['🍂', '🍁', '🍂'], deco: ['🎃', '👻', '🦇', '🕸️', '🍬'],
     hat: { key: 'witch', name: 'Witch Hat', icon: '🧙', stars: 0, holiday: true,
       svg: `<path d="M19 18 Q30 10 35 0 Q37 9 45 18 Z" fill="#3a2a5a" stroke="#1d1630" stroke-width="1"/><ellipse cx="32" cy="18.5" rx="17" ry="3" fill="#2a1f45"/><rect x="23" y="13.5" width="18" height="3" fill="#ff9c3f"/>` } },
+  easter: { name: 'Happy Easter!', event: 'Egg Hunt', shapes: ['egg', 'full', 'egg', 'arch', 'egg'], icon: '🐣', fall: ['🌸', '🌷', '🌼'], deco: ['🥚', '🐣', '🐰', '🌷', '🌸'],
+    hat: { key: 'bunny', name: 'Bunny Ears', icon: '🐰', stars: 0, holiday: true,
+      svg: `<g stroke="#e8c8d8" stroke-width="1"><ellipse cx="24" cy="7" rx="4.6" ry="9" fill="#fff" transform="rotate(-12 24 14)"/><ellipse cx="40" cy="7" rx="4.6" ry="9" fill="#fff" transform="rotate(12 40 14)"/></g><ellipse cx="24" cy="8" rx="2.2" ry="6" fill="#ffb6d5" transform="rotate(-12 24 14)"/><ellipse cx="40" cy="8" rx="2.2" ry="6" fill="#ffb6d5" transform="rotate(12 40 14)"/><path d="M16 19 Q32 11 48 19" stroke="#ff9fd0" stroke-width="2.6" fill="none"/>` } },
+  thanksgiving: { name: 'Happy Thanksgiving!', event: 'Harvest Event', shapes: ['acorn', 'leaf', 'wave', 'acorn', 'leaf'], icon: '🦃', fall: ['🍂', '🍁', '🍂'], deco: ['🦃', '🌽', '🥧', '🍂', '🍁', '🍎'],
+    hat: { key: 'leaves', name: 'Autumn Crown', icon: '🍁', stars: 0, holiday: true,
+      svg: `<path d="M15 19 Q32 11 49 19" stroke="#8a5a32" stroke-width="2" fill="none"/>${[[19, 15, -30, '#e2572b'], [26, 11, -12, '#ffb02e'], [32, 9.5, 0, '#c8331d'], [38, 11, 12, '#ff8a1f'], [45, 15, 30, '#e2572b']].map(([x, y, r, c]) => `<path d="M${x} ${y + 4} Q${x - 5} ${y} ${x} ${y - 6} Q${x + 5} ${y} ${x} ${y + 4} Z" fill="${c}" stroke="#7a3410" stroke-width=".6" transform="rotate(${r} ${x} ${y + 4})"/>`).join('')}` } },
+  winter: { name: 'Cozy Winter!', event: 'Winter Event', shapes: ['snowflake', 'full', 'v', 'snowflake', 'arch'], icon: '⛄', fall: ['❄️', '❄️', '✨'], snow: true, deco: ['⛄', '❄️', '🧣', '☕', '🏔️', '🧤'],
+    hat: { key: 'beanie', name: 'Knit Beanie', icon: '🧶', stars: 0, holiday: true,
+      svg: `<path d="M17 19 Q17 4 32 4 Q47 4 47 19 Z" fill="#4fb4ff" stroke="#1c5fc4" stroke-width="1"/><path d="M22 8 V18 M27 5.5 V18 M32 5 V18 M37 5.5 V18 M42 8 V18" stroke="#1c5fc4" stroke-width="1.2" opacity=".5"/><rect x="15" y="15" width="34" height="6" rx="3" fill="#fff" stroke="#cfd8e8" stroke-width=".8"/><circle cx="32" cy="3.6" r="4.2" fill="#fff" stroke="#cfd8e8" stroke-width=".8"/>` } },
 };
+function easterDate(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const n = h + l - 7 * m + 114;
+  return new Date(y, Math.floor(n / 31) - 1, (n % 31) + 1);
+}
 function holidayNow() {
   const o = new URLSearchParams(location.search).get('holiday');
   if (o) return o === 'none' ? null : o;
@@ -585,12 +664,17 @@ function holidayNow() {
   if (m === 2 && day >= 7 && day <= 14) return 'valentine';
   if (m === 3 && day >= 14 && day <= 17) return 'patrick';
   if (m === 10 && day >= 20) return 'halloween';
+  const dd = new Date(d.getFullYear(), d.getMonth(), d.getDate()), DAY = 864e5;
+  const ed = (dd - easterDate(d.getFullYear())) / DAY;
+  if (ed >= -6 && ed <= 1) return 'easter';
+  if (m === 11) { const t = 1 + (11 - new Date(d.getFullYear(), 10, 1).getDay() + 7) % 7 + 21; if (day >= t - 6 && day <= t + 3) return 'thanksgiving'; }
+  if ((m === 1 && day >= 3) || (m === 2 && (day < 7 || day > 14))) return 'winter';
   return null;
 }
 const HOLIDAY_KEY = HOLIDAYS[holidayNow()] ? holidayNow() : null;
 const HOLIDAY = HOLIDAYS[HOLIDAY_KEY] || null;
 // each holiday's event is new every year (Christmas on Jan 1-2 still counts for the December before)
-const EVENT_ID = HOLIDAY ? HOLIDAY_KEY + '-' + (new Date().getFullYear() - (new Date().getMonth() === 0 ? 1 : 0)) : null;
+const EVENT_ID = HOLIDAY ? HOLIDAY_KEY + '-' + (new Date().getFullYear() - (HOLIDAY_KEY === 'xmas' && new Date().getMonth() === 0 ? 1 : 0)) : null;
 const EVENT_LEVELS = 10;
 
 // Dress-up items, unlocked by total stars. Drawn on top of the cat's head (64×64 box).
@@ -769,6 +853,9 @@ const STICKERS = [
   { key: 'ev_valentine', icon: '💘', name: 'Sweetheart',       desc: 'Finish a Valentine event (February)',     ok: () => eventsWon.includes('valentine') },
   { key: 'ev_patrick',   icon: '🌈', name: 'Lucky Charm',      desc: 'Finish a St. Patrick\'s event (March)',  ok: () => eventsWon.includes('patrick') },
   { key: 'ev_halloween', icon: '🎃', name: 'Pumpkin King',     desc: 'Finish a Halloween event (October)',      ok: () => eventsWon.includes('halloween') },
+  { key: 'ev_easter',    icon: '🐣', name: 'Egg Hunter',       desc: 'Finish an Easter egg hunt (spring)',      ok: () => eventsWon.includes('easter') },
+  { key: 'ev_thanksgiving', icon: '🦃', name: 'Harvest Helper', desc: 'Finish a Thanksgiving event (November)',  ok: () => eventsWon.includes('thanksgiving') },
+  { key: 'ev_winter',    icon: '⛄', name: 'Snow Buddy',       desc: 'Finish a winter event (January or February)', ok: () => eventsWon.includes('winter') },
 ];
 let eventsProg = store.get('events', {});      // { 'xmas-2026': levels done }
 let eventsWon = store.get('eventsWon', []);    // holiday kinds finished at least once
@@ -1375,6 +1462,10 @@ function inShape(shape, r, c, rows, phase) {
     case 'arch': return r < 2 || Math.abs(X) > 0.35 + 0.0 * Y || Y < 0.35;
     case 'tree': return r < 1 ? Math.abs(X) < 0.15 : Math.abs(X) <= 0.1 + Y * 0.95;
     case 'pumpkin': return r < 1 ? Math.abs(X) < 0.15 : X * X + ((Y - 0.55) / 0.5) ** 2 <= 1.05;
+    case 'egg': return r < 1 ? Math.abs(X) < 0.2 : (X / (0.5 + 0.28 * Y)) ** 2 + ((Y - 0.52) / 0.52) ** 2 <= 1.05;
+    case 'acorn': return Y < 0.3 ? Math.abs(X) <= 0.25 + Y * 2 : (X / 0.6) ** 2 + ((Y - 0.45) / 0.55) ** 2 <= 1;
+    case 'leaf': return r < 1 ? Math.abs(X) < 0.14 : Math.abs(X) <= 0.12 + Math.sin(Math.min(1, Y) * Math.PI) * 0.8;
+    case 'snowflake': { const y = Y - 0.5; return r < 1 || Math.abs(X) < 0.16 || Math.abs(y) < 0.09 || Math.abs(X - y * 1.5) < 0.17 || Math.abs(X + y * 1.5) < 0.17; }
     case 'clover': { const lobes = [[-0.45, 0.3], [0.45, 0.3], [0, 0.62]]; return r < 1 || lobes.some(([cx, cy]) => (X - cx) ** 2 + ((Y - cy) * 1.3) ** 2 < 0.2) || (Math.abs(X) < 0.12); }
     default: return true;
   }
@@ -2205,17 +2296,13 @@ function showMenu() {
       ${buddy ? `<button class="btn alt budbtn" data-act="buddyMenu"><span class="av">${buddySVG(BUD[buddy], 30)}</span> Buddy: ${BUD[buddy].name} · change</button>` : ''}`
     : `<p>Help April, Sky and Serie follow the trail of glowing orbs through 10 magical worlds!</p>
        <button class="btn" data-act="play">Play</button>`}
-    <p class="hint">Match 3 or more orbs to pop them. Drag to aim, let go to shoot.<br>Finish with balls to spare for ★★★<br>${MAX_LEVEL} levels · win power-ups 💣🌈🔥🫧🐾🎨</p>
-    <div style="display:flex;gap:8px">
-      ${started ? `<button class="btn alt" data-act="stats" style="font-size:15px">📊 Stats</button>` : ''}
-      <button class="btn alt" data-act="music" style="font-size:15px">${musicOn ? '🎵 Music: on' : '🎵 Music: off'}</button>
+    ${started ? '' : `<p class="hint">Match 3 or more orbs to pop them. Drag to aim, let go to shoot.<br>Finish with balls to spare for ★★★<br>${MAX_LEVEL} levels · win power-ups 💣🌈🔥🫧🐾🎨</p>`}
+    <div class="mgrid">
+      <button class="btn alt" data-act="guide">📖 Guide</button>
+      <button class="btn alt" data-act="stickers">📒 Stickers</button>
+      ${started ? `<button class="btn alt" data-act="stats">📊 Stats</button>` : ''}
+      <button class="btn alt" data-act="settings">⚙️ Settings</button>
     </div>
-    <button class="btn alt" data-act="nightMode" style="font-size:15px">${nightLabel()}</button>
-    <div style="display:flex;gap:8px">
-      <button class="btn alt" data-act="stickers" style="font-size:15px">📒 Stickers</button>
-      <button class="btn alt" data-act="backup" style="font-size:15px">💾 Backup</button>
-    </div>
-    ${started ? `<button class="btn alt" data-act="reset" style="font-size:13px;padding:8px;margin-top:10px;opacity:.6">Reset progress</button>` : ''}
     <p class="hint" style="font-size:11px !important;opacity:.4 !important">version ${BUILD} · ${screenInfo()}</p>
   `);
 }
@@ -2511,7 +2598,7 @@ function showCafe(roomKey = cottageRoom) {
   let grid = '';
   for (let j = 0; j < size; j++) {
     const i = from + j;
-    if (j < n) { const k = kittenDef(i); grid += `<div data-act="pet" data-i="${i}">${buddySVG(k, 46)}<span>${k.name}</span></div>`; }
+    if (j < n) { const k = kittenDef(i); grid += `<div data-act="pet" data-i="${i}">${buddySVG(k, 46)}<span>${k.name}</span><i class="trait">${traitOf(i).icon}</i></div>`; }
     else grid += `<div><span class="q">?</span><span style="opacity:.4">???</span></div>`;
   }
   const items = garden ? GARDEN_ITEMS : FURNITURE, spots = garden ? GARDEN_SPOTS : KIT_SPOTS;
@@ -2521,7 +2608,7 @@ function showCafe(roomKey = cottageRoom) {
   let room = have.map(f => { const [x, y] = dc.pos[f[1]] || [f[3], f[4]]; return `<span class="f" data-f="${f[1]}" style="left:${x}%;top:${y}%;font-size:${f[5]}px">${f[1]}</span>`; }).join('');
   for (let j = 0; j < Math.min(n, spots.length); j++) {
     const [x, y] = spots[j];
-    room += `<span class="rk" data-act="pet" data-i="${from + j}" style="left:${x}%;top:${y}%">${buddySVG(kittenDef(from + j), 40)}</span>`;
+    room += `<span class="rk" data-act="pet" data-i="${from + j}" style="left:${x}%;top:${y}%"><span class="bod">${buddySVG(kittenDef(from + j), 40)}</span></span>`;
   }
   if (!n) room += `<span class="empty">${garden ? 'The garden is waiting for kittens!' : "It's a little empty… rescue some kittens!"}</span>`;
   const gardenOpen = kittensSaved >= CAFE_SIZE;
@@ -2534,12 +2621,17 @@ function showCafe(roomKey = cottageRoom) {
       <p class="progtxt">Drag the furniture to move it around.</p>` : ''}
     ${have.length ? `<button class="btn alt" data-act="decorate" style="font-size:15px;padding:8px">${decorMode ? '✅ Done decorating' : '🎨 Decorate'}</button>` : ''}
     <p class="progtxt">${n} of ${size} kittens${kittensSaved > HOME_SIZE && garden ? ` · ${kittensSaved - HOME_SIZE} more visiting friends` : ''}${nextF ? ` · ${nextF[1]} ${nextF[2]} at ${nextF[0]}` : ''}</p>
-    <p style="font-size:14px">${n ? 'Tap a kitten to pet it! 💗' : garden ? 'Kittens you rescue from now on play out here.' : 'Every kitten you rescue on 🐱 levels comes to live here.'}</p>
+    <p style="font-size:14px" id="kitline">${n ? 'Tap a kitten to pet it and see what it\'s up to! 💗' : garden ? 'Kittens you rescue from now on play out here.' : 'Every kitten you rescue on 🐱 levels comes to live here.'}</p>
     <div class="cafe">${grid}</div>
     ${backToMapBtn()}`);
+  startRoomLife();
 }
 function petKitten(el) {
-  el.classList.remove('pet'); void el.offsetWidth; el.classList.add('pet');
+  const napping = el.classList.contains('nap');
+  if (napping) { el.classList.remove('nap'); const z = el.querySelector('.zz'); if (z) z.remove(); }
+  kitSay(+el.dataset.i, kitLine(+el.dataset.i, napping));
+  const wig = el.querySelector('.bod') || el;
+  wig.classList.remove('pet'); void wig.offsetWidth; wig.classList.add('pet');
   const h = document.createElement('span');
   h.className = 'heart'; h.textContent = ['💗', '💕', '💖', '😻'][Math.floor(Math.random() * 4)];
   el.appendChild(h); setTimeout(() => h.remove(), 1000);
@@ -2549,6 +2641,243 @@ function petKitten(el) {
   if (fed) { const h2 = document.createElement('span'); h2.className = 'heart'; h2.style.animationDelay = '.2s'; h2.style.marginLeft = '14px'; h2.textContent = '💗'; el.appendChild(h2); setTimeout(() => h2.remove(), 1300); }
   tone(1320, 0.08, 'sine', 0.03, 200, 0.05);
   stats.petted++; saveStats(); checkStickers();
+}
+
+// Kitten personalities: every kitten has a trait, a few things to say, and its own way of spending the day.
+const TRAITS = [
+  { k: 'sleepy',  icon: '😴', name: 'Sleepy',  w: { nap: 7, sit: 3 },
+    lines: ['{n} is dreaming about fish.', '{n} yawns a great big yawn.', '{n} wants five more minutes…', '{n} found the warmest spot in the house.'] },
+  { k: 'playful', icon: '🧶', name: 'Playful', w: { play: 6, wander: 5 },
+    lines: ['{n} wants to play chase!', '{n} pounces on your finger!', '{n} does a zoomie across the room.', '{n} bats at a sunbeam.'] },
+  { k: 'shy',     icon: '🙈', name: 'Shy',     w: { hide: 6, sit: 3 },
+    lines: ['{n} peeks out and gives you a slow blink.', '{n} is a little shy, but likes you.', '{n} gives you a tiny mew.', '{n} hides behind its tail.'] },
+  { k: 'hungry',  icon: '🐟', name: 'Hungry',  w: { eat: 6, wander: 2 },
+    lines: ['{n} is wondering when dinner is.', '{n} smells fish somewhere…', '{n} checks the food bowl again.', '{n} would love a snack, please!'] },
+  { k: 'cuddly',  icon: '🤗', name: 'Cuddly',  w: { groom: 7, sit: 2 },
+    lines: ['{n} wants all the cuddles.', '{n} kneads your lap happily.', '{n} rubs its cheek on your hand.', '{n} purrs like a little engine.'] },
+  { k: 'curious', icon: '🔍', name: 'Curious', w: { look: 5, wander: 5 },
+    lines: ['{n} is watching the birds outside.', '{n} wants to know what is in that box.', '{n} sniffs your sleeve.', '{n} found a new hiding spot!'] },
+  { k: 'chatty',  icon: '💬', name: 'Chatty',  w: { wander: 4, groom: 2, sit: 2 },
+    lines: ['{n} says “mrrrow?”', '{n} tells you all about its day.', '{n} chirps at the window.', '{n} meows hello!'] },
+  { k: 'silly',   icon: '🤪', name: 'Silly',   w: { spin: 5, play: 3, wander: 3 },
+    lines: ['{n} fell off the couch on purpose.', '{n} is chasing its own tail again.', '{n} is sitting in a very tiny box.', '{n} made a funny face at you.'] },
+];
+const traitOf = i => TRAITS[Math.floor(mulberry32(i * 331 + 5)() * TRAITS.length)];
+function kitLine(i, napping) {
+  const k = kittenDef(i), t = traitOf(i);
+  if (napping) return `Shh… ${k.name} was napping. 💤`;
+  if (t.k === 'hungry' && store.get('fedDay', '') === today()) return `${k.name} is full of fish and very happy. 😻`;
+  return t.lines[Math.floor(Math.random() * t.lines.length)].replace('{n}', k.name);
+}
+function kitSay(i, text) {
+  const el = document.getElementById('kitline'); if (!el) return;
+  const t = traitOf(i);
+  el.innerHTML = `<b>${t.icon} ${t.name}</b> · ${text}`;
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+// Living cottage: the kittens wander, nap on the furniture, chase the yarn and groom each other.
+let roomLife = null;
+function stopRoomLife() { if (roomLife) { clearInterval(roomLife.t); roomLife = null; } }
+function startRoomLife() {
+  stopRoomLife();
+  const room = card.querySelector('.room');
+  if (!room || decorMode) return;
+  const garden = room.classList.contains('garden');
+  const floor = garden ? [54, 88] : [68, 88];
+  const kits = [...room.querySelectorAll('.rk')].map(el => ({ el, i: +el.dataset.i, x: parseFloat(el.style.left), y: parseFloat(el.style.top), busy: 1 + Math.floor(Math.random() * 3), mode: 'sit' }));
+  if (!kits.length) return;
+  const furn = () => [...room.querySelectorAll('.f')].map(f => ({ e: f.dataset.f, el: f, x: parseFloat(f.style.left), y: parseFloat(f.style.top) }));
+  const NAP = ['🧺', '🛋️', '🛏️', '🪟', '🌳', '🔥', '🌻', '🛝', '⛲'], LOOK = ['🪟', '🦋', '🪺', '🌈', '🐠', '🌷'];
+  const clearMode = k => { k.el.classList.remove('nap', 'play', 'groom', 'shy', 'spin', 'eat'); const z = k.el.querySelector('.zz'); if (z) z.remove(); k.mode = 'sit'; };
+  const moveTo = (k, x, y) => {
+    x = Math.max(7, Math.min(93, x)); y = Math.max(12, Math.min(90, y));
+    const d = Math.hypot(x - k.x, (y - k.y) * 0.6);
+    if (d < 1) return 0;
+    const secs = Math.min(2.6, 0.6 + d / 30);
+    k.el.classList.toggle('left', x < k.x);
+    k.el.style.transition = `left ${secs}s ease-in-out, top ${secs}s ease-in-out`;
+    k.el.classList.add('walk');
+    k.el.style.left = x + '%'; k.el.style.top = y + '%';
+    k.x = x; k.y = y;
+    clearTimeout(k.wt); k.wt = setTimeout(() => k.el.classList.remove('walk'), secs * 1000);
+    return secs;
+  };
+  const later = (secs, fn) => setTimeout(() => { if (roomLife && roomLife.room === room) fn(); }, secs * 1000 + 50);
+  const bubble = (k, txt) => {
+    const b = document.createElement('span'); b.className = 'bub'; b.textContent = txt;
+    k.el.appendChild(b); setTimeout(() => b.remove(), 1900);
+  };
+  const act = k => {
+    const t = traitOf(k.i);
+    const w = Object.assign({ wander: 3, sit: 2, nap: 1, play: 1, groom: 1, look: 1, eat: 1, hide: 0, spin: 0 }, t.w);
+    const items = furn();
+    const yarn = items.find(f => f.e === '🧶');
+    if (!yarn) w.play = 0;
+    if (!items.some(f => f.e === '🐠')) w.eat = 0;
+    if (kits.length < 2) w.groom = 0;
+    const total = Object.values(w).reduce((a, b) => a + b, 0);
+    let r = Math.random() * total, pick = 'sit';
+    for (const [key, v] of Object.entries(w)) { r -= v; if (r < 0) { pick = key; break; } }
+    clearMode(k);
+    if (pick === 'wander') { moveTo(k, 8 + Math.random() * 84, floor[0] + Math.random() * (floor[1] - floor[0])); k.busy = 2 + Math.floor(Math.random() * 2); }
+    else if (pick === 'sit') { k.busy = 2 + Math.floor(Math.random() * 3); if (t.k === 'chatty' || Math.random() < 0.15) bubble(k, ['mew!', '♪', '💭🐟', 'mrrp?', '💗'][Math.floor(Math.random() * 5)]); }
+    else if (pick === 'nap') {
+      const spots = items.filter(f => NAP.includes(f.e));
+      const s = spots.length && Math.random() < 0.8 ? spots[Math.floor(Math.random() * spots.length)] : null;
+      const secs = s ? moveTo(k, s.x + (Math.random() - 0.5) * 8, s.y - 6) : 0;
+      k.mode = 'nap'; k.busy = 5 + Math.floor(Math.random() * 6);
+      later(secs, () => { if (k.mode !== 'nap') return; k.el.classList.add('nap'); const z = document.createElement('span'); z.className = 'zz'; z.textContent = '💤'; k.el.appendChild(z); });
+    }
+    else if (pick === 'play') {
+      const secs = moveTo(k, yarn.x + (Math.random() < 0.5 ? -9 : 9), Math.max(floor[0], yarn.y - 2));
+      k.mode = 'play'; k.busy = 3;
+      later(secs, () => { if (k.mode !== 'play') return; k.el.classList.add('play'); k.el.classList.toggle('left', yarn.x < k.x); yarn.el.classList.remove('roll'); void yarn.el.offsetWidth; yarn.el.classList.add('roll'); });
+    }
+    else if (pick === 'eat') {
+      const bowl = items.find(f => f.e === '🐠');
+      const secs = moveTo(k, bowl.x - 8, Math.max(floor[0], bowl.y + 10)); k.mode = 'eat'; k.busy = 3;
+      later(secs, () => { if (k.mode === 'eat') { k.el.classList.add('eat'); k.el.classList.remove('left'); bubble(k, '🐟?'); } });
+    }
+    else if (pick === 'look') {
+      const s = items.filter(f => LOOK.includes(f.e));
+      if (!s.length) { moveTo(k, 8 + Math.random() * 84, floor[0] + Math.random() * 10); k.busy = 2; return; }
+      const f = s[Math.floor(Math.random() * s.length)];
+      const secs = moveTo(k, f.x + (Math.random() - 0.5) * 10, Math.max(f.y + 14, floor[0] - 6)); k.busy = 3;
+      later(secs, () => bubble(k, '👀'));
+    }
+    else if (pick === 'groom') {
+      const others = kits.filter(o => o !== k && o.mode !== 'nap');
+      if (!others.length) { k.busy = 2; return; }
+      const o = others[Math.floor(Math.random() * others.length)];
+      clearMode(o); o.busy = 4; k.busy = 4; k.mode = o.mode = 'groom';
+      const side = o.x > 50 ? -9 : 9;
+      const secs = moveTo(k, o.x + side, o.y);
+      later(secs, () => {
+        if (k.mode !== 'groom' || o.mode !== 'groom') return;
+        k.el.classList.toggle('left', side > 0); o.el.classList.toggle('left', side < 0);
+        k.el.classList.add('groom'); o.el.classList.add('groom'); bubble(k, '💕');
+      });
+    }
+    else if (pick === 'hide') {
+      const items2 = items.length ? items : [{ x: 8, y: floor[1] }];
+      const f = items2[Math.floor(Math.random() * items2.length)];
+      const secs = moveTo(k, f.x + (Math.random() < 0.5 ? -7 : 7), Math.max(floor[0], Math.min(floor[1], f.y + 4)));
+      k.mode = 'shy'; k.busy = 4;
+      later(secs, () => { if (k.mode === 'shy') k.el.classList.add('shy'); });
+    }
+    else if (pick === 'spin') { k.el.classList.add('spin'); k.mode = 'spin'; k.busy = 2; bubble(k, '🌀'); }
+  };
+  const tick = () => {
+    if (!document.body.contains(room) || overlay.classList.contains('hidden')) return stopRoomLife();
+    for (const k of kits) if (--k.busy <= 0) act(k);
+  };
+  roomLife = { room, kits, t: setInterval(tick, 1100) };
+  for (const k of kits) if (Math.random() < 0.5) act(k);
+}
+
+// Story scenes: a picture-book page for each world, drawn from the world's own colors and scenery.
+const SCENE_PROPS = ['🦋', '🧊', '🪨', '🌩️', '🦎', '🎁', '🌕', '🌋', '🪐', '🌈'];
+const SCENE_STAR = ['', 'sunny', 'rocky', '', '', 'lucky', '', '', '', ''];
+function sceneHTML(w, kind = 'intro') {
+  const wd = WORLDS[w], art = MAPART[w], rnd = mulberry32(w * 911 + (kind === 'intro' ? 3 : 17));
+  const next = WORLDS[w + 1];
+  let h = '';
+  for (let i = 0; i < 16; i++) h += `<i class="sstar" style="left:${(rnd() * 100).toFixed(1)}%;top:${(rnd() * 42).toFixed(1)}%;animation-delay:-${(rnd() * 3).toFixed(1)}s"></i>`;
+  if (kind === 'outro') h += `<span class="sfar glowy" style="left:84%;top:24%">${next ? next.icon : '🏆'}</span>`;
+  h += `<span class="sfar" style="left:${kind === 'outro' ? 16 : 22}%;top:36%;font-size:34px">${art.marks[0]}</span><span class="sfar" style="left:${kind === 'outro' ? 56 : 70}%;top:40%;font-size:28px">${art.marks[2]}</span>`;
+  h += `<div class="shill" style="background:radial-gradient(ellipse at 50% 30%, ${art.patch}, ${art.ground[1]} 55%, ${art.ground[0]})"></div>`;
+  for (let i = 0; i < 6; i++) {
+    const deco = HOLIDAY && i === 5 ? HOLIDAY.deco[0] : art.deco[Math.floor(rnd() * art.deco.length)];
+    h += `<span class="sdeco" style="left:${(4 + i * 18 + rnd() * 8).toFixed(0)}%;top:${(64 + rnd() * 26).toFixed(0)}%;font-size:${(20 + rnd() * 10).toFixed(0)}px">${deco}</span>`;
+  }
+  // the glowing orb trail leading off into the world
+  for (let i = 0; i < 7; i++) {
+    const t = i / 6, col = wd.blobs[i % wd.blobs.length];
+    const x = kind === 'outro' ? 58 + t * 26 : 50 + t * 44, y = kind === 'outro' ? 60 - t * 32 : 70 - t * 30 - Math.sin(t * 3) * 8;
+    h += `<i class="sorb" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${16 - i}px;height:${16 - i}px;background:radial-gradient(circle at 35% 35%, #fff, ${col} 45%, ${col}00 72%);box-shadow:0 0 14px ${col};animation-delay:-${(i * 0.35).toFixed(2)}s"></i>`;
+  }
+  h += `<span class="sprop" style="left:${kind === 'outro' ? 12 : 78}%;top:${kind === 'outro' ? 20 : 22}%">${SCENE_PROPS[w]}</span>`;
+  const cats = ['sunny', 'lucky', 'rocky'];
+  cats.forEach((k, j) => {
+    const star = SCENE_STAR[w] === k && kind === 'intro';
+    h += `<span class="scat ${kind}" style="left:${(kind === 'outro' ? 20 + j * 18 : 11 + j * 18)}%;animation-delay:${(j * 0.18).toFixed(2)}s"><span class="b" style="animation-delay:${(j * 0.3).toFixed(1)}s">${star ? '<i class="shalo"></i>' : ''}${buddySVG(BUD[k], 58)}</span></span>`;
+  });
+  return `<div class="scene" style="background:linear-gradient(180deg, ${wd.bg[0]}, ${wd.bg[1]} 55%, ${wd.bg[2]})">${h}</div>`;
+}
+function showScene(w, kind = 'intro') {
+  state = 'menu';
+  showOverlay(`
+    <p class="progtxt">World ${w + 1} · ${kind === 'intro' ? 'Arriving' : 'Leaving'}</p>
+    <h2>${WORLDS[w].icon} ${WORLDS[w].name}</h2>
+    ${sceneHTML(w, kind)}
+    <p class="story">${kind === 'intro' ? WORLDS[w].intro : WORLDS[w].outro}</p>
+    <button class="btn alt" data-act="guideTab" data-t="story">← Back to the story</button>`);
+}
+
+// The guide book: everything in the game, explained with pictures.
+const GUIDE_TABS = [['basics', '🎯 Basics'], ['twists', '✨ Orbs'], ['powers', '💣 Power-ups'], ['buddies', '🐱 Buddies'], ['levels', '🗺️ Levels'], ['home', '🏡 Home'], ['story', '📖 Story']];
+let guideTab = 'basics';
+const orbIcon = (icon, col = '#b57bff') => `<span class="gorb" style="background:radial-gradient(circle at 35% 30%, #fff 0, ${col} 40%, ${col}aa 70%)">${icon}</span>`;
+const gItem = (pic, title, desc, extra = '') => `<div class="gitem ${extra}">${pic}<div><b>${title}</b><span>${desc}</span></div></div>`;
+function showGuide(tab = guideTab) {
+  state = 'menu';
+  guideTab = tab;
+  const P = PALETTE.map(p => p.core);
+  let body = '';
+  if (tab === 'basics') body = [
+    gItem(orbIcon('👆', P[1]), 'Aim and shoot', 'Drag your finger to aim, then let go to shoot. Shots bounce off the walls, so try bank shots!'),
+    gItem(orbIcon('🫧', P[3]), 'Match 3', 'Shoot an orb into a group of the same color. Three or more together pop!'),
+    gItem(orbIcon('⬇️', P[5]), 'Drop them', "Orbs that aren't hanging from anything fall down. Dropping big bunches scores lots of points."),
+    gItem(orbIcon('🔄', P[0]), 'Swap', 'Tap your orb (or the little one beside it) to swap which color you shoot next.'),
+    gItem(orbIcon('⭐', P[0]), 'Stars', 'Finish a level with balls to spare for more stars. Every 30 stars opens a star chest.'),
+    gItem(orbIcon('💡', P[0]), 'Hints', 'Tap your buddy at the bottom for a hint. You get 3 hints every level.'),
+    gItem(orbIcon('↩️', P[1]), 'Undo', 'Oops? Tap the undo arrow to take back your last shot, once per level.'),
+    gItem(orbIcon('🐱', P[6]), 'Kitten Rescue', GOALS.rescue.desc),
+    gItem(orbIcon('🎁', P[2]), 'Gift Hunt', GOALS.gifts.desc),
+    gItem(orbIcon('⬇️', P[4]), 'Orb Drop', GOALS.drop.desc),
+  ].join('');
+  else if (tab === 'twists') body = TWISTS.map((t, i) => gItem(orbIcon(t.icon, P[i % P.length]), t.name, t.desc, maxLevel <= t.at ? 'soon' : '')
+    .replace('</b>', `</b>${maxLevel <= t.at ? `<em>shows up at level ${t.at}</em>` : ''}`)).join('');
+  else if (tab === 'powers') body = `<p class="progtxt">Win power-ups from gifts 🎁, star chests 🧰 and big levels. Tap one under the board to load it, then shoot!</p>`
+    + POWER_KEYS.map((k, i) => gItem(orbIcon(POWERS[k].icon, P[i % P.length]), POWERS[k].name, POWERS[k].desc + ` · you have ${inventory[k] || 0}`)).join('');
+  else if (tab === 'buddies') body = `<p class="progtxt">Your buddy helps with a special power. Play together to grow your friendship 💗 (${FRIEND_STEPS.join(', ')} levels).</p>`
+    + BUDDIES.map(b => gItem(`<span class="gcat">${buddySVG(b, 46)}</span>`, `${b.name} · ${b.power}`, `${b.desc} Best for ${b.best.map(k => k === 'party' ? '🎉' : TW[k].icon).join(' ')}.${isUnlocked(b) ? ` ${heartRow(b.key)}` : ` Joins at level ${b.unlock}.`}`, isUnlocked(b) ? '' : 'soon')).join('');
+  else if (tab === 'levels') body = [
+    gItem(orbIcon('👑', P[0]), 'Boss levels', 'Every 50th level. A creature guards the orbs and bounces your shots away. Pop 6 or more at once to make it dizzy!'),
+    gItem(orbIcon('🎉', P[6]), 'Party levels', 'Every 25th level is a heart-shaped party full of gifts.'),
+    gItem(orbIcon('🧩', P[4]), 'Puzzle levels', 'Levels ending in 7 (from level 27). You see the next orbs coming up, so plan ahead!'),
+    gItem(orbIcon('📜', P[5]), 'Treasure maps', 'Each world hides 3 map pieces somewhere in its levels. Find all 3 and an ❌ appears on the map: a secret treasure level!'),
+    gItem(orbIcon('⏱️', P[1]), 'Bonus round', 'Clear a world to play a quick bonus round. Pop as many orbs as you can before time runs out!'),
+    gItem(orbIcon('🌙', P[4]), 'Relax mode', 'Endless boards with no ball limit and no pressure. Perfect for winding down.'),
+    gItem(orbIcon('♾️', P[3]), 'Endless Trail', 'After level 500, the trail keeps going forever.'),
+    gItem(orbIcon('🎄', P[2]), 'Holiday events', 'Around Christmas, Valentine\'s, St. Patrick\'s, Easter, Halloween, Thanksgiving and in winter, the game dresses up with 10 special event levels and a holiday hat.'),
+    gItem(orbIcon('🌦️', P[1]), 'Map weather', 'The map follows the real time of day: sunrise in the morning, fireflies at night, and the odd rainy day.'),
+  ].join('');
+  else if (tab === 'home') body = [
+    gItem(orbIcon('🏡', P[5]), 'Kitten Cottage', 'Kittens you rescue move into the cottage. New furniture arrives as more kittens move in. Tap a kitten to pet it!'),
+    gItem(orbIcon('🌷', P[3]), 'Kitten Garden', 'Once the cottage is full (60 kittens), new kittens play out in the garden.'),
+    gItem(orbIcon('🤗', P[6]), 'Personalities', 'Every kitten has its own personality: ' + TRAITS.map(t => t.icon + ' ' + t.name.toLowerCase()).join(', ') + '. Watch what they get up to!'),
+    gItem(orbIcon('🎨', P[0]), 'Decorating', 'Tap 🎨 Decorate in the cottage to pick wall and floor colors and drag the furniture around.'),
+    gItem(orbIcon('🐾', P[4]), 'Orb pets', 'Eggs turn up on kitten rescue levels and hatch after 3 levels. Your pet pops an orb for you every 10 shots.'),
+    gItem(orbIcon('🐟', P[1]), 'Feeding time', 'Catch fish for the kittens. When they\'re fed, they purr extra loud all day.'),
+    gItem(orbIcon('🎀', P[6]), 'Closet & photos', 'Dress up your cats and kittens with outfits you unlock with stars, then take a photo to save or share.'),
+    gItem(orbIcon('📒', P[0]), 'Stickers', 'Earn stickers for all kinds of things. See them all in the sticker book.'),
+    gItem(orbIcon('📮', P[5]), 'Postcards', 'Clear a world and the cats send you a postcard about it.'),
+  ].join('');
+  else if (tab === 'story') {
+    const seen = WORLDS.map((_, w) => w).filter(w => seenWorlds.includes(w) || maxLevel > w * 50 + 1);
+    body = `<p class="progtxt">Read the story so far. Tap a page to see it again.</p><div class="storylist">` + WORLDS.map((wd, w) => {
+      if (!seen.includes(w)) return `<div class="spage locked"><span class="ic">🔒</span><span>World ${w + 1}</span></div>`;
+      const done = maxLevel > (w + 1) * 50;
+      return `<div class="spage"><span class="ic">${wd.icon}</span><span>${wd.name}</span><div><button data-act="scene" data-w="${w}" data-k="intro">Arrive</button>${done ? `<button data-act="scene" data-w="${w}" data-k="outro">Leave</button>` : ''}</div></div>`;
+    }).join('') + `</div>`;
+  }
+  showOverlay(`
+    <h2>📖 Guide Book</h2>
+    <div class="tabs gtabs">${GUIDE_TABS.map(([k, n]) => `<button class="${k === tab ? 'sel' : ''}" data-act="guideTab" data-t="${k}">${n}</button>`).join('')}</div>
+    <div class="guide">${body}</div>
+    <button class="btn alt" data-act="menu">← Back</button>`);
 }
 
 let closetBuddy = 'sunny';
@@ -2578,6 +2907,22 @@ function showCloset(k = closetBuddy) {
     ${backToMapBtn()}`);
 }
 
+function showSettings() {
+  state = 'menu';
+  const started = maxLevel > 1 || Object.keys(starsMap).length > 0;
+  showOverlay(`
+    <h2>⚙️ Settings</h2>
+    <div class="setlist">
+      <button class="btn alt" data-act="music">${musicOn ? '🎵 Music: on' : '🎵 Music: off'}</button>
+      <button class="btn alt" data-act="sfx">${soundOn ? '🔊 Sounds: on' : '🔇 Sounds: off'}</button>
+      <button class="btn alt" data-act="nightMode">${nightLabel()}</button>
+      <button class="btn alt" data-act="backup">💾 Backup &amp; restore</button>
+    </div>
+    <p class="progtxt">Night colors make the screen warmer and dimmer for bedtime. Backup gives you a code to move your progress to a new phone.</p>
+    ${started ? `<button class="btn alt" data-act="reset" style="font-size:13px;padding:8px;margin-top:10px;opacity:.6">Reset progress</button>` : ''}
+    <button class="btn alt" data-act="menu">← Back</button>
+    <p class="hint" style="font-size:11px !important;opacity:.4 !important">version ${BUILD} · ${screenInfo()}</p>`);
+}
 function showStats() {
   state = 'menu';
   const rows = [
@@ -2706,7 +3051,7 @@ function showBackup() {
     <textarea class="code paste" id="bkIn" placeholder="BUBBY1-…"></textarea>
     <button class="btn alt" data-act="bkRestore">Restore from code</button>
     <p class="progtxt" id="bkMsg"></p>
-    <button class="btn alt" data-act="menu">← Back</button>`);
+    <button class="btn alt" data-act="settings">← Back</button>`);
 }
 let confirmRestore = false;
 
@@ -2825,9 +3170,8 @@ function playLevel(L) {
     state = 'story';
     showOverlay(`
       <p class="progtxt">World ${w + 1} of ${WORLDS.length}</p>
-      <div class="introicon">${WORLDS[w].icon}</div>
-      <h2>${WORLDS[w].name}</h2>
-      ${catsRow()}
+      <h2>${WORLDS[w].icon} ${WORLDS[w].name}</h2>
+      ${sceneHTML(w, 'intro')}
       <p class="story">${WORLDS[w].intro}</p>
       <button class="btn" data-act="storyGo" data-lv="${L}">Let's go!</button>
     `);
@@ -3007,7 +3351,7 @@ function levelClear() {
   const w = worldOf(L);
   const goalLine = goal.type === 'rescue' ? 'All the kittens are free! 🐱' : goal.type === 'gifts' ? 'You found all the gifts! 🎁' : goal.type === 'drop' ? 'Down they go! ⬇️' : '';
   setTimeout(() => showOverlay(`
-    ${worldDone ? `<p class="progtxt">World ${w + 1} complete!</p><div class="introicon">${WORLDS[w].icon}</div><h2>${WORLDS[w].name} cleared!</h2>${catsRow()}<p class="story">${WORLDS[w].outro}</p>`
+    ${worldDone ? `<p class="progtxt">World ${w + 1} complete!</p><h2>${WORLDS[w].icon} ${WORLDS[w].name} cleared!</h2>${sceneHTML(w, 'outro')}<p class="story">${WORLDS[w].outro}</p>`
       : isTreasure ? `<div class="introicon">🏴‍☠️</div><h2>Treasure found!</h2><p class="story">You followed the map all the way to the secret treasure. Arr, what a haul!</p>`
       : isEvent ? `<div class="introicon">${HOLIDAY ? HOLIDAY.icon : '🎉'}</div><h2>${levelName(L)} Clear!</h2>`
       : `<h2>✨ ${levelName(L)} Clear! ✨</h2>`}
@@ -3140,6 +3484,11 @@ card.addEventListener('click', e => {
   else if (act === 'unpause') { state = 'playing'; hideOverlay(); }
   else if (act === 'menu') showMenu();
   else if (act === 'stats') showStats();
+  else if (act === 'settings') showSettings();
+  else if (act === 'guide') showGuide();
+  else if (act === 'guideTab') showGuide(b.dataset.t);
+  else if (act === 'scene') showScene(+b.dataset.w, b.dataset.k);
+  else if (act === 'sfx') { soundBtn.click(); b.textContent = soundOn ? '🔊 Sounds: on' : '🔇 Sounds: off'; }
   else if (act === 'music') {
     musicOn = !musicOn; store.set('music', musicOn);
     if (musicOn) startMusic(); else stopMusic();
@@ -3982,7 +4331,7 @@ window.__bubby = {
   get stats() { return stats; }, get relaxRound() { return relaxRound; }, get friends() { return friends; }, set friends(v) { friends = v; },
   get pets() { return pets; }, showPets, showFish, showPostcard, pieceLevels, get mapPieces() { return mapPieces; }, TREASURE_BASE, skyNow, showMenu2: () => showMenu(),
   get bumpersOn() { return bumpersOn; }, set kitOutfit(v) { kitOutfits[v[0]] = v[1]; store.set('kitOutfits', kitOutfits); },
-  showPhoto, get puzzleQueue() { return puzzleQueue; }, get endlessLevel() { return endlessLevel; }, EVENT_BASE, get eventsProg() { return eventsProg; }, showWin, showMenu, HOLIDAY, set kittensSaved(v) { kittensSaved = v; store.set('kittens', v); },
+  showPhoto, showGuide, showSettings, showScene, sceneHTML, traitOf, startRoomLife, get roomLife() { return roomLife; }, holidayNow, easterDate, playLevel, get seenWorlds() { return seenWorlds; }, set seenWorlds(v) { seenWorlds = v; }, get puzzleQueue() { return puzzleQueue; }, get endlessLevel() { return endlessLevel; }, EVENT_BASE, get eventsProg() { return eventsProg; }, showWin, showMenu, HOLIDAY, set kittensSaved(v) { kittensSaved = v; store.set('kittens', v); },
 };
 })();
 </script>

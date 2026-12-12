@@ -66,6 +66,7 @@ Each world's map has its own scenery: a winding road with rivers, bridges, landm
 - 📒 **Sticker Book**: lots of stickers for things like finishing worlds, rescuing kittens, big combos, perfect levels and more.
 
 ## Extras
+- 🐈 **Full-body cats**: every cat and kitten sits with a whole body: paws, a curled tail and their own markings (April's tabby stripes, Sky's dark seal-point legs and tail, Serie's ringed lynx-point tail, tuxedo bibs and more). Tiny icons still show just the face.
 - ↕️ **Ceiling bounces**: shots bounce off the ceiling as well as the walls (the aim line shows it). A shot that bounces back down without touching an orb is missed.
 - **Combo meter**: the golden ring around the shooter fills as you keep popping. When it's full your next shot is a free 💣.
 - **Big shots** get a "Great!", "Amazing!" or "Incredible!", and your cat buddy chats in a speech bubble.

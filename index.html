@@ -207,8 +207,9 @@
   .tabs button { border: 0; border-radius: 999px; padding: 2px 10px 2px 2px; font: inherit; font-size: 13px; font-weight: 800; color: #fff; background: rgba(255,255,255,.1); display: flex; align-items: center; gap: 4px; }
   .tabs button svg { display: block; }
   .tabs button.sel { background: rgba(255,214,90,.3); box-shadow: 0 0 0 2px #ffd65a; }
-  .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 16px; }
-  .mgrid .btn { font-size: 15px; margin: 0; }
+  .mgrid { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; width: 100%; margin-top: 12px; }
+  .mgrid .btn { font-size: 12px; margin: 0; padding: 7px 2px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .mgrid .btn span { font-size: 22px; line-height: 1.1; }
   .setlist .btn { margin-top: 8px; font-size: 17px; padding: 13px; }
   .statlist { text-align: left; margin: 12px 0; }
   .statlist div { display: flex; justify-content: space-between; padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 16px; }
@@ -445,7 +446,7 @@ const STONE = -1;
 const KITTY = -2;             // a trapped kitten (rescue levels)
 const MIRROR = -3;            // a crystal bumper: shots bounce off it
 const MAX_LEVEL = 500;
-const BUILD = '20';   // keep in sync with version.txt
+const BUILD = '21';   // keep in sync with version.txt
 
 const PALETTE = [
   { core: '#ffe14d', glow: '#ffd21f', dark: '#d99a00' }, // golden
@@ -954,8 +955,8 @@ function restoreBackup(code) {
 }
 
 // Cute cat faces drawn as SVG (used in menus and, as images, on the game board).
-function buddySVG(b, size = 64, outfit = b.kitten ? kitOutfits[b.idx] || null : outfitOf(b.key)) {
-  const id = 'c' + b.key + size + (outfit || '');
+function buddySVG(b, size = 64, outfit = b.kitten ? kitOutfits[b.idx] || null : outfitOf(b.key), body = size >= 36) {
+  const id = 'c' + b.key + size + (outfit || '') + (body ? 'b' : '');
   const ink = '#2a1840';
   const earL = 'M11 30 L15 5 L30 17 Z', earR = 'M53 30 L49 5 L34 17 Z';
   const inL = 'M15 25 L17 11 L26 18 Z', inR = 'M49 25 L47 11 L38 18 Z';
@@ -1006,13 +1007,51 @@ function buddySVG(b, size = 64, outfit = b.kitten ? kitOutfits[b.idx] || null : 
   const O = allOutfits().find(o => o.key === outfit);
   if (O) top += O.svg;
   const pupil = b.key === 'sparky' ? 1.6 : 2.2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">
+  // the sitting body: drawn behind the head, with each cat's own markings
+  let bodySVG = '';
+  if (body) {
+    const m = b.markCol;
+    let stripe = null, bib = 'rgba(255,255,255,.28)', legs = null, paw = null, tail = b.fur, rings = null, patch = '';
+    if (b.key === 'sunny') { stripe = '#2a2018'; bib = '#eadfcc'; paw = '#eadfcc'; rings = '#2a2018'; }
+    else if (b.key === 'lucky') { legs = '#5c4434'; paw = '#4a3326'; tail = '#4a3326'; bib = 'rgba(255,255,255,.45)'; }
+    else if (b.key === 'rocky') { legs = '#e2cfc2'; paw = '#cdb6a8'; tail = '#e6d5c8'; rings = '#b9a090'; bib = 'rgba(255,255,255,.5)'; }
+    else if (b.key === 'sparky') { bib = 'rgba(255,255,255,.08)'; patch = `<path d="M33 62 L28 70 L32 70 L30 76 L37 67 L33 67 L35 62 Z" fill="#ffe14d" opacity=".9"/>`; }
+    else if (b.kitten) {
+      if (b.pattern === 'tabby') { stripe = m; rings = m; }
+      else if (b.pattern === 'tux') { bib = '#fbf7f2'; paw = '#fbf7f2'; }
+      else if (b.pattern === 'point') { legs = m; paw = m; tail = m; }
+      else if (b.pattern === 'spots') patch = `<ellipse cx="45" cy="80" rx="6" ry="5" fill="${b.mark2 || m}"/><ellipse cx="19" cy="70" rx="4.5" ry="4" fill="${m}"/>`;
+      else if (b.pattern === 'patch') patch = `<ellipse cx="18" cy="82" rx="8" ry="9" fill="${m}"/>`;
+    }
+    const tailD = 'M46 88 Q68 90 66 70 Q65 60 59 61';
+    bodySVG = `
+    <path d="${tailD}" stroke="${b.dark}" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="${tailD}" stroke="${tail}" stroke-width="6.6" fill="none" stroke-linecap="round"/>
+    ${rings ? `<path d="M53 88.5 L54 85 M60 87 L58.5 84 M64.5 81 L61.5 80 M65.5 73 L62.5 73.5" stroke="${rings}" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>` : ''}
+    <path d="M17 93 Q11 74 20 57 Q32 50 44 57 Q53 74 47 93 Z" fill="url(#${id})" stroke="${b.dark}" stroke-width=".9"/>
+    <g clip-path="url(#${id}t)">
+      <ellipse cx="32" cy="70" rx="8.5" ry="13" fill="${bib}"/>
+      ${stripe ? `<path d="M15 66 Q20 66 22 69 M13 75 Q19 75 21 78 M49 66 Q44 66 42 69 M51 75 Q45 75 43 78 M14 84 Q18 84 20 87 M50 84 Q46 84 44 87" stroke="${stripe}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85"/>` : ''}
+      ${patch}
+    </g>
+    <ellipse cx="18.5" cy="84" rx="7.5" ry="9" fill="url(#${id})" stroke="${b.dark}" stroke-width=".7"/>
+    <ellipse cx="45.5" cy="84" rx="7.5" ry="9" fill="url(#${id})" stroke="${b.dark}" stroke-width=".7"/>
+    ${stripe ? `<path d="M13 82 Q17 81 19 84 M44 84 Q46 81 50 82" stroke="${stripe}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>` : ''}
+    ${b.kitten && b.pattern === 'patch' ? `<ellipse cx="18.5" cy="84" rx="7.5" ry="9" fill="${m}" opacity=".9"/>` : ''}
+    <path d="M24.5 70 V91 M39.5 70 V91" stroke="${legs || b.dark}" stroke-width="7.4" stroke-linecap="round" opacity="${legs ? 1 : .35}"/>
+    ${legs ? '' : `<path d="M24.5 70 V91 M39.5 70 V91" stroke="${b.fur}" stroke-width="5.8" stroke-linecap="round"/>`}
+    <ellipse cx="24.5" cy="92" rx="5.4" ry="3.6" fill="${paw || legs || b.fur}" stroke="${b.dark}" stroke-width=".8"/>
+    <ellipse cx="39.5" cy="92" rx="5.4" ry="3.6" fill="${paw || legs || b.fur}" stroke="${b.dark}" stroke-width=".8"/>
+    <path d="M23 93.5 V91.5 M26 93.5 V91.5 M38 93.5 V91.5 M41 93.5 V91.5" stroke="${b.dark}" stroke-width=".7" opacity=".7"/>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${body ? Math.round(size * 98 / 72) : size}" viewBox="${body ? '-4 0 72 98' : '0 0 64 64'}">
     <defs>
       <radialGradient id="${id}" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="${b.fur}"/><stop offset="1" stop-color="${b.dark}"/></radialGradient>
       <clipPath id="${id}h"><ellipse cx="32" cy="37" rx="24" ry="20"/></clipPath>
+      <clipPath id="${id}t"><path d="M17 93 Q11 74 20 57 Q32 50 44 57 Q53 74 47 93 Z"/></clipPath>
       ${defs}
     </defs>
-    ${back}
+    ${back}${bodySVG}
     <path d="${earL}" fill="${earFillL}" stroke="${b.dark}" stroke-width="1" stroke-linejoin="round"/>
     <path d="${earR}" fill="${earFillR}" stroke="${b.dark}" stroke-width="1" stroke-linejoin="round"/>
     <path d="${inL}" fill="${innerEar}"/><path d="${inR}" fill="${innerEar}"/>
@@ -2338,23 +2377,23 @@ function showMenu() {
   showOverlay(`
     <h1>Bubby Ball</h1>
     ${HOLIDAY ? `<div class="hol">${HOLIDAY.icon} ${HOLIDAY.name}</div>` : ''}
-    ${catsRow(52, true)}
+    ${catsRow(48, true)}
     ${started ? `
       <div class="prog"><div style="width:${Math.max(2, pct)}%"></div></div>
       <p class="progtxt">${WORLDS[w].icon} ${WORLDS[w].name} · Level ${maxLevel} · ★ ${totalStars()}</p>
       <button class="btn" data-act="play">Play · Level ${maxLevel}</button>
-      ${HOLIDAY && maxLevel >= 6 ? `<button class="btn alt" data-act="event">${HOLIDAY.icon} ${HOLIDAY.event} · ${eventDone() >= EVENT_LEVELS ? '✅ done!' : eventDone() + '/' + EVENT_LEVELS}</button>` : ''}
+      ${HOLIDAY && maxLevel >= 6 ? `<button class="btn alt" data-act="event" style="padding:12px;margin-top:12px">${HOLIDAY.icon} ${HOLIDAY.event} · ${eventDone() >= EVENT_LEVELS ? '✅ done!' : eventDone() + '/' + EVENT_LEVELS}</button>` : ''}
       ${store.get('beaten', false) ? `<button class="btn alt" data-act="endless">♾️ Endless Trail · Level ${endlessLevel}</button>` : ''}
-      <button class="btn alt" data-act="relax">🌙 Relax mode <span style="font-size:13px;opacity:.75">· endless, no limits</span></button>
-      ${buddy ? `<button class="btn alt budbtn" data-act="buddyMenu"><span class="av">${buddySVG(BUD[buddy], 30)}</span> Buddy: ${BUD[buddy].name} · change</button>` : ''}`
+      <button class="btn alt" data-act="relax" style="padding:12px;margin-top:12px">🌙 Relax mode <span style="font-size:13px;opacity:.75">· endless, no limits</span></button>
+      ${buddy ? `<button class="btn alt budbtn" data-act="buddyMenu" style="padding:10px;margin-top:12px"><span class="av">${buddySVG(BUD[buddy], 30)}</span> Buddy: ${BUD[buddy].name} · change</button>` : ''}`
     : `<p>Help April, Sky and Serie follow the trail of glowing orbs through 10 magical worlds!</p>
        <button class="btn" data-act="play">Play</button>`}
     ${started ? '' : `<p class="hint">Match 3 or more orbs to pop them. Drag to aim, let go to shoot.<br>Finish with balls to spare for ★★★<br>${MAX_LEVEL} levels · win power-ups 💣🌈🔥🫧🐾🎨</p>`}
     <div class="mgrid">
-      <button class="btn alt" data-act="guide">📖 Guide</button>
-      <button class="btn alt" data-act="stickers">📒 Stickers</button>
-      ${started ? `<button class="btn alt" data-act="stats">📊 Stats</button>` : ''}
-      <button class="btn alt" data-act="settings">⚙️ Settings</button>
+      <button class="btn alt" data-act="guide"><span>📖</span>Guide</button>
+      <button class="btn alt" data-act="stickers"><span>📒</span>Stickers</button>
+      ${started ? `<button class="btn alt" data-act="stats"><span>📊</span>Stats</button>` : ''}
+      <button class="btn alt" data-act="settings"><span>⚙️</span>Settings</button>
     </div>
     <p class="hint" style="font-size:11px !important;opacity:.4 !important">version ${BUILD} · ${screenInfo()}</p>
   `);
@@ -3169,6 +3208,7 @@ const WHATS_NEW = {
   16: [['📖', 'Guide book', 'Everything in the game explained, from the menu.'], ['⚙️', 'Settings', 'Music, sounds, night colors and backup are all in one place now.'],
        ['🐱', 'A living cottage', 'Kittens wander, nap, play with the yarn and groom each other.'], ['🤗', 'Personalities', 'Every kitten is sleepy, playful, shy, hungry, cuddly, curious, chatty or silly.'],
        ['🖼️', 'Story scenes', 'A picture-book scene when you arrive in (and leave) each world.'], ['🐣', 'More holidays', 'Easter, Thanksgiving and a cozy winter theme.']],
+  21: [['🐈', 'Full-body cats', 'April, Sky, Serie, every buddy and every kitten now have whole bodies, with paws, tails and their own markings!']],
   20: [['↕️', 'Ceiling bounces', 'Shots now bounce off the ceiling too, just like the walls. Great for sneaky trick shots! The aim line shows the bounce.']],
   19: [['🔧', 'Swap fix', 'Tapping the swap ball no longer opens the cottage by mistake. Sorry about that!']],
   18: [['🎒', 'Kitten adventures', 'Send kittens on little trips from the 🎒 Trips tab. They come home with souvenirs and stories!'],
@@ -3292,8 +3332,9 @@ async function renderPhoto() {
     const im = await svgImage(buddySVG(defOf(keys[i]), size));
     if (!im) continue;
     const x = keys.length === 1 ? Wp / 2 : Wp / 2 + (i - (keys.length - 1) / 2) * 185, y = Hp - 250 - (keys.length > 1 && i === 0 ? 30 : 0);
-    g.fillStyle = 'rgba(0,0,0,.2)'; g.beginPath(); g.ellipse(x, y + size * 0.43, size * 0.3, 16, 0, 0, 7); g.fill();
-    g.drawImage(im, x - size / 2, y - size / 2, size, size);
+    const hgt = size * 98 / 72;
+    g.fillStyle = 'rgba(0,0,0,.2)'; g.beginPath(); g.ellipse(x, y + size * 0.47, size * 0.3, 16, 0, 0, 7); g.fill();
+    g.drawImage(im, x - size / 2, y + size / 2 - hgt, size, hgt);
   }
   g.fillStyle = 'rgba(30,15,70,.75)';
   g.beginPath(); g.roundRect ? g.roundRect(Wp / 2 - 190, 34, 380, 74, 37) : g.rect(Wp / 2 - 190, 34, 380, 74); g.fill();
@@ -3953,7 +3994,7 @@ canvas.addEventListener('pointerdown', e => {
   audio();
   const p = toLogical(e);
   const sp = swapPos(), bp = buddyPos(), up = undoPos();
-  if (buddy && Math.hypot(p.x - bp.x, p.y - bp.y) < 34) { giveHint(); return; }
+  if (buddy && Math.abs(p.x - bp.x) < 32 && p.y > bp.y - 48 && p.y < bp.y + 34) { giveHint(); return; }
   if (canUndo() && Math.hypot(p.x - up.x, p.y - up.y) < 24) { undoShot(); return; }
   if (Math.hypot(p.x - sp.x, p.y - sp.y) < R * 2 || Math.hypot(p.x - shooterX, p.y - shooterY) < R * 1.4) {
     doSwap();
@@ -4257,10 +4298,10 @@ function draw() {
       const bx = shooterX + 98, by = shooterY + 2;
       const jump = Math.sin(buddyJump * Math.PI) * 14;
       const breathe = 1 + Math.sin(time * 2.5) * 0.03;
-      const sz = 62;
+      const sz = 62, bw = 54, bh = bw * 98 / 72, feet = by + 29;   // full-body buddy, standing on the same spot
       ctx.fillStyle = 'rgba(0,0,0,.18)';
-      ctx.beginPath(); ctx.ellipse(bx, by + sz * 0.42, 20 - jump * 0.4, 5, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.drawImage(buddyImg[buddy], bx - sz / 2, by - sz / 2 - jump, sz * breathe, sz / breathe);
+      ctx.beginPath(); ctx.ellipse(bx, feet - 1, 20 - jump * 0.4, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.drawImage(buddyImg[buddy], bx - bw * breathe / 2, feet - bh / breathe - jump, bw * breathe, bh / breathe);
       const fh = heartsOf(buddy);
       ctx.fillStyle = fh >= 4 ? '#ffd84a' : 'rgba(255,255,255,.8)';
       ctx.font = '800 11px -apple-system, system-ui, sans-serif'; ctx.textAlign = 'center';
@@ -4669,7 +4710,7 @@ window.__bubby = {
   get stats() { return stats; }, get relaxRound() { return relaxRound; }, get friends() { return friends; }, set friends(v) { friends = v; },
   get pets() { return pets; }, showPets, showFish, showPostcard, pieceLevels, get mapPieces() { return mapPieces; }, TREASURE_BASE, skyNow, showMenu2: () => showMenu(),
   get bumpersOn() { return bumpersOn; }, set kitOutfit(v) { kitOutfits[v[0]] = v[1]; store.set('kitOutfits', kitOutfits); },
-  showPhoto, seasonNow, showTrips, showWish, wishesReady, get trips() { return trips; }, get wishes() { return wishes; }, catTap, showRename, showWhatsNew, whatsNewPending, get kitNames() { return kitNames; }, showGuide, showSettings, showScene, sceneHTML, traitOf, startRoomLife, get roomLife() { return roomLife; }, holidayNow, easterDate, playLevel, get seenWorlds() { return seenWorlds; }, set seenWorlds(v) { seenWorlds = v; }, get puzzleQueue() { return puzzleQueue; }, get endlessLevel() { return endlessLevel; }, EVENT_BASE, get eventsProg() { return eventsProg; }, showWin, showMenu, HOLIDAY, set kittensSaved(v) { kittensSaved = v; store.set('kittens', v); },
+  showPhoto, seasonNow, buddySVG, kittenDef, BUDDIES, showTrips, showWish, wishesReady, get trips() { return trips; }, get wishes() { return wishes; }, catTap, showRename, showWhatsNew, whatsNewPending, get kitNames() { return kitNames; }, showGuide, showSettings, showScene, sceneHTML, traitOf, startRoomLife, get roomLife() { return roomLife; }, holidayNow, easterDate, playLevel, get seenWorlds() { return seenWorlds; }, set seenWorlds(v) { seenWorlds = v; }, get puzzleQueue() { return puzzleQueue; }, get endlessLevel() { return endlessLevel; }, EVENT_BASE, get eventsProg() { return eventsProg; }, showWin, showMenu, HOLIDAY, set kittensSaved(v) { kittensSaved = v; store.set('kittens', v); },
 };
 })();
 </script>

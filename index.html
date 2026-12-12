@@ -242,6 +242,51 @@
   @keyframes fall { from { transform: translate(0, 0) rotate(0) } to { transform: translate(30px, calc(100vh + 80px)) rotate(200deg) } }
   .hol { display: inline-block; margin: 2px 0 6px; padding: 4px 14px; border-radius: 999px; background: rgba(255,255,255,.14); font-weight: 900; }
   .closet .lim { font-size: 9px; font-weight: 900; color: #ffd65a; }
+  #mapbar { position: relative; z-index: 5; }
+  #mapfoot { z-index: 5; }
+  #mapsky { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+  #mapsky.morning { background: linear-gradient(160deg, rgba(255,236,170,.28), rgba(255,236,170,0) 55%); }
+  #mapsky.evening { background: linear-gradient(180deg, rgba(255,140,70,.26), rgba(150,60,140,.18)); }
+  #mapsky.night { background: rgba(8,8,40,.42); }
+  #mapsky.rain { background-color: rgba(60,80,110,.22); }
+  #mapsky .beams { position: absolute; inset: -20%; background: repeating-linear-gradient(115deg, rgba(255,250,210,.13) 0 40px, transparent 40px 110px); animation: beams 6s ease-in-out infinite alternate; }
+  @keyframes beams { from { opacity: .4 } to { opacity: 1 } }
+  #mapsky .ff { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff7a0; box-shadow: 0 0 10px 3px rgba(255,240,120,.7); animation: ff ease-in-out infinite alternate; }
+  @keyframes ff { 0% { transform: translate(0, 0); opacity: .15 } 50% { opacity: 1 } 100% { transform: translate(26px, -30px); opacity: .3 } }
+  #mapsky .drop { position: absolute; top: -30px; width: 2px; height: 22px; background: linear-gradient(rgba(200,225,255,0), rgba(200,225,255,.7)); animation: rain linear infinite; }
+  @keyframes rain { to { transform: translate(-30px, calc(100vh + 60px)) } }
+  .node.treasure { width: 56px; height: 56px; font-size: 28px; background: radial-gradient(circle at 35% 30%, #fff3b0, #e0a020); box-shadow: 0 0 0 3px #7a4a10, 0 0 18px rgba(255,200,60,.7); animation: pulse 1.6s infinite; }
+  .kitstrip { display: flex; gap: 4px; overflow-x: auto; padding: 4px 2px 8px; -webkit-overflow-scrolling: touch; touch-action: pan-x; }
+  .kitstrip button { flex: 0 0 auto; border: 0; border-radius: 12px; padding: 2px; background: rgba(255,255,255,.08); }
+  .kitstrip button.sel { background: rgba(255,214,90,.3); box-shadow: 0 0 0 2px #ffd65a; }
+  .kitstrip svg { display: block; }
+  .swatches { display: flex; align-items: center; gap: 6px; justify-content: center; margin: 6px 0; font-size: 13px; }
+  .swatches b { width: 46px; text-align: right; }
+  .swatches button { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); }
+  .swatches button.sel { box-shadow: 0 0 0 3px #ffd65a; }
+  .room.decor { touch-action: none; }
+  .room.decor .rk { pointer-events: none; opacity: .45; }
+  .room.decor .f { pointer-events: auto; cursor: grab; outline: 2px dashed rgba(255,255,255,.8); outline-offset: 2px; border-radius: 8px; }
+  .room.decor .f.drag { transform: translate(-50%, -50%) scale(1.15); }
+  .wobble { display: inline-block; animation: wiggle 1.2s ease-in-out infinite; }
+  .pond { position: relative; height: 240px; margin: 8px 0; border-radius: 20px; overflow: hidden; touch-action: none;
+    background: radial-gradient(ellipse at 50% 30%, #6fd0ff, #2a7ac0 70%, #1a5a9a); box-shadow: inset 0 0 0 6px #8a6a4a, inset 0 0 30px rgba(0,0,0,.3); }
+  .pond .fish { position: absolute; left: 0; top: 0; font-size: 34px; line-height: 1; margin: -17px 0 0 -17px; padding: 6px; }
+  .pond .fish.caught { animation: heartup .35s ease-out forwards; }
+  .pond .pondmsg { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: 22px; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.4); }
+  .postcard { display: flex; gap: 0; margin: 8px 0; border-radius: 10px; overflow: hidden; background: #fffaf0; color: #4a3a2a; box-shadow: 0 8px 22px rgba(0,0,0,.4); text-align: left; transform: rotate(-1.2deg); }
+  .pc-pic { flex: 0 0 40%; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 4px; }
+  .pc-pic svg { display: block; }
+  .pc-world { position: absolute; top: 6px; left: 8px; font-size: 26px; }
+  .pc-place { font-size: 11px; font-weight: 900; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5); text-align: center; }
+  .pc-text { flex: 1; position: relative; padding: 12px 12px 10px; font: 15px/1.35 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive; border-left: 2px dashed #d8c8b0; }
+  .pc-text p { margin: 0 0 6px; }
+  .pc-text .sig { text-align: right; font-weight: 700; }
+  .stamp { float: right; margin: 0 0 4px 6px; width: 38px; height: 44px; display: grid; place-items: center; font-size: 22px; border: 2px dashed #c8a878; background: #fff2d8; }
+  body.night #c { filter: brightness(.78) saturate(.82); }
+  body.night #map { filter: brightness(.82) saturate(.85); }
+  body.night .card { filter: brightness(.9); }
+  body.night #powerbar, body.night #hud { filter: brightness(.85); }
   .bh { display: block; font-size: 11px; letter-spacing: 1px; }
   .dance { display: inline-block; animation: dance 1s ease-in-out infinite; margin: 2px 0; }
   .dance svg { display: block; }
@@ -278,6 +323,7 @@
         <button class="fbtn" data-foot="stickers"><span class="ic">📒</span><span class="nm" id="stickTxt">Stickers</span></button>
       </div>
       <div id="mapfall"></div>
+      <div id="mapsky"></div>
     </div>
     <div id="overlay"><div class="card" id="card"></div></div>
   </div>
@@ -298,8 +344,9 @@ const TOP = 6;
 const SPEED = 1500;           // projectile speed, logical px / s
 const STONE = -1;
 const KITTY = -2;             // a trapped kitten (rescue levels)
+const MIRROR = -3;            // a crystal bumper: shots bounce off it
 const MAX_LEVEL = 500;
-const BUILD = '14';   // keep in sync with version.txt
+const BUILD = '15';   // keep in sync with version.txt
 
 const PALETTE = [
   { core: '#ffe14d', glow: '#ffd21f', dark: '#d99a00' }, // golden
@@ -322,6 +369,8 @@ const TWISTS = [
   { key: 'rush',    at: 30, icon: '⏩', name: 'Rush Levels',    desc: 'New rows drop in every few shots. Keep popping!' },
   { key: 'mystery', at: 38, icon: '❓', name: 'Mystery Orbs',   desc: 'Their color is hidden until something next to them pops.' },
   { key: 'wind',    at: 55, icon: '🍃', name: 'Windy Levels',   desc: 'A breeze pushes your shots sideways. The aim line shows where they will go.' },
+  { key: 'chain',   at: 63, icon: '💥', name: 'Bubble Bombs',   desc: 'Pop a bubble bomb and it pops everything around it. Bubble bombs next to each other set off big chain reactions!' },
+  { key: 'mirror',  at: 72, icon: '💎', name: 'Crystal Bumpers', desc: "Shots bounce off crystal bumpers like a pinball. Use them for trick shots! They're not orbs, so you don't need to clear them." },
 ];
 const TW = Object.fromEntries(TWISTS.map(t => [t.key, t]));
 const SHAPES = ['heart', 'v', 'columns', 'wave', 'split', 'arch'];
@@ -359,8 +408,9 @@ const WORLDS = [
     intro: 'The Cloud Kingdom is where the orb trail ends. Every twist is here. Let\'s finish this together!',
     outro: 'They did it! The whole orb trail is cleared.' },
 ];
-const worldOf = L => L > MAX_LEVEL ? Math.floor((L - MAX_LEVEL - 1) / 10) % WORLDS.length : Math.min(WORLDS.length - 1, Math.floor((Math.max(1, L) - 1) / 50));
-const EVENT_BASE = 9000;    // event levels use level numbers 9001-9010 behind the scenes
+const worldOf = L => L > TREASURE_BASE && L <= TREASURE_BASE + 10 ? L - TREASURE_BASE - 1 : L > MAX_LEVEL ? Math.floor((L - MAX_LEVEL - 1) / 10) % WORLDS.length : Math.min(WORLDS.length - 1, Math.floor((Math.max(1, L) - 1) / 50));
+const EVENT_BASE = 9000;
+const TREASURE_BASE = 8000; // secret treasure levels: 8001-8010, one per world    // event levels use level numbers 9001-9010 behind the scenes
 
 // Level goals. Plain levels: clear every orb. Others mix things up.
 const GOALS = {
@@ -414,15 +464,15 @@ const PATTERNS = [
       '****cc****',
       '**dd*c*dd**',
       '***dddd***'] },
-  { name: 'Fortress', needs: ['stone', 'gift'], art: [
+  { name: 'Fortress', needs: ['stone', 'gift'], balls: 1.4, art: [
       '***********',
       '**********',
-      '*SSSSSSSSS*',
+      '*SSSS*SSSS*',
       '*S******S*',
       '*S**GaG**S*',
       '*S*aaaa*S*',
       '*S**aaa**S*',
-      '*SSSSSSSS*',
+      '*SSS**SSS*',
       'bbbbbbbbbbb',
       '**********'] },
   { name: 'Ice Prison', needs: ['ice'], art: [
@@ -496,11 +546,11 @@ const BUDDIES = [
     power: 'Sunshine', desc: 'Your shots melt ice and reveal mystery orbs they land next to.' },
   { key: 'lucky',  name: 'Sky',    fur: '#f7efe4', dark: '#cdbba6', eye: '#8fb8ec', collar: '#9d5cff', unlock: 1,  best: ['gift', 'party'],
     power: 'Lucky Charm', desc: 'Gift orbs give you 2 power-ups instead of 1.' },
-  { key: 'rocky',  name: 'Serie',  fur: '#faf3ec', dark: '#d2c3b6', eye: '#9cc6f2', collar: '#ff6fae', unlock: 1,  best: ['stone'],
+  { key: 'rocky',  name: 'Serie',  fur: '#faf3ec', dark: '#d2c3b6', eye: '#9cc6f2', collar: '#ff6fae', unlock: 1,  best: ['stone', 'mirror'],
     power: 'Rock Smash', desc: 'Your shots smash any stones they touch.' },
   { key: 'zippy',  name: 'Zippy',  fur: '#ffffff', dark: '#b9c7e0', eye: '#4fb4ff', unlock: 15, best: ['rush'],
     power: 'Extra Pocket', desc: '5 extra balls every level, and new rows drop in slower.' },
-  { key: 'sparky', name: 'Sparky', fur: '#4a4060', dark: '#1d1630', eye: '#ffe14d', unlock: 20, best: ['bolt'],
+  { key: 'sparky', name: 'Sparky', fur: '#4a4060', dark: '#1d1630', eye: '#ffe14d', unlock: 20, best: ['bolt', 'chain'],
     power: 'Super Zap', desc: 'Lightning orbs zap 3 rows instead of 1.' },
   { key: 'breezy', name: 'Breezy', fur: '#b3b9c6', dark: '#5f6676', eye: '#7ed957', unlock: 45, best: ['wind', 'cham'],
     power: 'Calm Air', desc: 'Wind can\'t push your shots, and chameleons hold still.' },
@@ -567,6 +617,7 @@ const OUTFITS = [
     svg: `${['#ff5a5f', '#ff9c3f', '#ffe14d', '#5ff07a', '#4fb4ff', '#b57bff'].map((c, i) => `<path d="M${18 + i * 1.5} 19 Q32 ${2 + i * 2.2} ${46 - i * 1.5} 19" stroke="${c}" stroke-width="1.8" fill="none"/>`).join('')}` },
 ];
 let outfits = store.get('outfits', {});   // { buddyKey: outfitKey or 'none' }
+let kitOutfits = store.get('kitOutfits', {});   // { kittenIndex: outfitKey }
 const allOutfits = () => HOLIDAY ? [HOLIDAY.hat, ...OUTFITS] : OUTFITS;
 function outfitOf(k) {
   const v = outfits[k];
@@ -597,7 +648,7 @@ function kittenDef(i) {
   const rnd = mulberry32(i * 7907 + 11);
   const coat = COATS[(i * 3 + Math.floor(rnd() * 2)) % COATS.length];
   const pattern = ['solid', 'tabby', 'tux', 'spots', 'point', 'patch'][(i * 5 + Math.floor(rnd() * 2)) % 6];
-  return { key: 'kit' + i, kitten: true, name: i < KITTEN_NAMES.length ? KITTEN_NAMES[i] : i < KITTEN_NAMES.length + GARDEN_NAMES.length ? GARDEN_NAMES[i - KITTEN_NAMES.length] : KITTEN_NAMES[i % KITTEN_NAMES.length] + ' ' + (Math.floor(i / KITTEN_NAMES.length) + 1),
+  return { key: 'kit' + i, idx: i, kitten: true, name: i < KITTEN_NAMES.length ? KITTEN_NAMES[i] : i < KITTEN_NAMES.length + GARDEN_NAMES.length ? GARDEN_NAMES[i - KITTEN_NAMES.length] : KITTEN_NAMES[i % KITTEN_NAMES.length] + ' ' + (Math.floor(i / KITTEN_NAMES.length) + 1),
     ...coat, pattern, eye: KITTEN_EYES[Math.floor(rnd() * KITTEN_EYES.length)],
     collar: rnd() < 0.5 ? ['#ff6fae', '#4fb4ff', '#ffe14d', '#5ff07a', '#b57bff'][Math.floor(rnd() * 5)] : null };
 }
@@ -607,10 +658,56 @@ let kittensSaved = store.get('kittens', 0);
 // Lifetime stats for the stats page
 let stats = Object.assign({ popped: 0, dropped: 0, shots: 0, bestCombo: 0, powers: 0, levels: 0, bonus: 0, gifts: 0, hints: 0, undos: 0,
   bigDrop: 0, kinds: [], relax: 0, perfect: 0, closeCall: 0, sharp: 0, dressed: 0, petted: 0,
-  puzzles: 0, photos: 0, dazed: 0, endless: 0, events: 0 }, store.get('stats', {}));
+  puzzles: 0, photos: 0, dazed: 0, endless: 0, events: 0, petPops: 0, chains: 0, bumps: 0, treasures: 0, fish: 0, kitDressed: 0, decorated: 0 }, store.get('stats', {}));
 const saveStats = () => store.set('stats', stats);
 let chestsOpened = store.get('chests', 0);
 const CHEST_EVERY = 30;   // stars per star chest
+
+// Orb pets: eggs turn up on kitten rescue levels and hatch after 3 more levels. A pet pops an orb every 10 shots.
+const PETS = [
+  { key: 'bunny', icon: '🐰', name: 'Bun Bun' }, { key: 'fox', icon: '🦊', name: 'Foxy' }, { key: 'chick', icon: '🐥', name: 'Peep' },
+  { key: 'turtle', icon: '🐢', name: 'Shelly' }, { key: 'panda', icon: '🐼', name: 'Bamboo' }, { key: 'butterfly', icon: '🦋', name: 'Flutter' },
+];
+const PET_EVERY = 10;
+let pets = Object.assign({ owned: [], active: null, egg: null }, store.get('pets', {}));
+const savePets = () => store.set('pets', pets);
+const activePet = () => PETS.find(x => x.key === pets.active) || null;
+
+// Treasure maps: each world hides 3 map pieces in its levels. All 3 open a secret treasure level.
+let mapPieces = store.get('mapPieces', {});      // { world: [levels found] }
+let treasureDone = store.get('treasureDone', []);
+const pieceCache = {};
+function pieceLevels(w) {
+  if (pieceCache[w]) return pieceCache[w];
+  const rnd = mulberry32(w * 3119 + 77), cand = [];
+  for (let L = w * 50 + 2; L <= w * 50 + 48; L++) { const c = levelConfig(L); if (c.kind === 'normal' && !c.intro && !c.goalIntro) cand.push(L); }
+  const out = [];
+  while (out.length < 3 && cand.length) out.push(cand.splice(Math.floor(rnd() * cand.length), 1)[0]);
+  return (pieceCache[w] = out.sort((a, b) => a - b));
+}
+const piecesFound = w => (mapPieces[w] || []).length;
+
+// Postcards from the cats, one for each world she finishes
+const POSTCARDS = [
+  { from: 'sunny', text: "Dear friend,<br>The meadow smells like flowers and sunshine! I chased a butterfly and it chased me back. Thank you for helping us find the first glowing orbs." },
+  { from: 'lucky', text: "Hello from the Crystal Caves!<br>Everything sparkles down here. I saw my reflection in a giant crystal and said hi. It said hi back! Bring a sweater next time." },
+  { from: 'rocky', text: "Greetings from the top of the mountains!<br>The view goes on forever. I sat on a big warm rock and watched the clouds float by. Best nap ever." },
+  { from: 'sunny', text: "Dear friend,<br>We made it through the storm! My fur was so puffy from the wind that I looked like a dandelion. Sky laughed for an hour." },
+  { from: 'lucky', text: "Hi from the jungle!<br>A parrot taught me a new word today. It was 'meow'. I think I taught him that, actually. The bananas here are huge!" },
+  { from: 'rocky', text: "Sweet greetings from Candy Castle!<br>I found a cushion made of marshmallow. I may never leave. Please send napkins, my paws are sticky." },
+  { from: 'sunny', text: "Dear friend,<br>The lake glows at night and the fireflies dance on the water. We sat on the dock and counted stars. I counted 47 before I fell asleep." },
+  { from: 'lucky', text: "Hello from Volcano Valley!<br>It's toasty here, like sitting in a sunbeam all day. We roasted marshmallows on a lava rock. Don't tell Serie, they were hers." },
+  { from: 'rocky', text: "Greetings from space!<br>Floating is so fun! April tried to catch a star and did a somersault instead. The Earth looks like a big blue ball of yarn." },
+  { from: 'sunny', text: "Dear best friend,<br>We made it to the Cloud Kingdom, and we couldn't have done it without you. Every orb you popped lit our way. We love you! 💗<br>— April, Sky &amp; Serie" },
+];
+const worldsDone = () => WORLDS.filter((_, w) => maxLevel > (w + 1) * 50 || (w === WORLDS.length - 1 && store.get('beaten', false))).length;
+
+// Cottage decorating: wall and floor colors, and where the furniture sits
+let decor = Object.assign({ cottage: { wall: '#f3c9a8', floor: '#b9825a', pos: {} }, garden: { wall: '#9fd8ff', floor: '#7cc66a', pos: {} } }, store.get('decor', {}));
+const WALLS = { cottage: ['#f3c9a8', '#ffd6e8', '#cfe8ff', '#e2f5d0', '#fff1b8', '#e3d4ff'], garden: ['#9fd8ff', '#ffd3a8', '#c6b8ff', '#2a3a6a', '#bff0ff', '#ffe6f2'] };
+const FLOORS = { cottage: ['#b9825a', '#8a5a3c', '#d9b38c', '#9fb6c8', '#c98fa8', '#7a8a5a'], garden: ['#7cc66a', '#5aa04a', '#a8d86a', '#e8d9a0', '#6ab8a0', '#f2f2f2'] };
+let fishBest = store.get('fishBest', 0);
+const today = () => new Date().toDateString();
 
 // Buddy friendship: the more levels you play with a cat, the closer you get (up to 5 hearts).
 let friends = store.get('friends', {});
@@ -659,6 +756,15 @@ const STICKERS = [
   { key: 'friend3', icon: '💞', name: 'Good Friends',     desc: 'Reach 3 hearts with a buddy',        ok: () => bestHearts() >= 3 },
   { key: 'friend5', icon: '💖', name: 'Best Friends',     desc: 'Reach 5 hearts with a buddy',        ok: () => bestHearts() >= 5 },
   { key: 'endless', icon: '♾️', name: 'Beyond the Trail', desc: 'Clear 10 Endless Trail levels',      ok: () => stats.endless >= 10 },
+  { key: 'hatch',   icon: '🐣', name: 'Pet Pal',          desc: 'Hatch an orb pet from an egg',       ok: () => pets.owned.length >= 1 },
+  { key: 'pets3',   icon: '🐾', name: 'Pet Parade',       desc: 'Collect 3 orb pets',                 ok: () => pets.owned.length >= 3 },
+  { key: 'chain10', icon: '💥', name: 'Kaboom!',          desc: 'Set off 10 bubble bombs',            ok: () => stats.chains >= 10 },
+  { key: 'bump',    icon: '💎', name: 'Pinball Wizard',   desc: 'Bounce 25 shots off crystal bumpers', ok: () => stats.bumps >= 25 },
+  { key: 'pirate',  icon: '🏴‍☠️', name: 'Pirate Kitty',    desc: 'Beat a secret treasure level',       ok: () => stats.treasures >= 1 },
+  { key: 'postcards', icon: '📮', name: 'Pen Pals',       desc: 'Collect all 10 postcards',           ok: () => worldsDone() >= 10 },
+  { key: 'kitdress', icon: '👒', name: 'Tiny Fashion',    desc: 'Dress up a kitten',                  ok: () => stats.kitDressed >= 1 },
+  { key: 'decor',   icon: '🖼️', name: 'Home Designer',    desc: 'Decorate the cottage',               ok: () => stats.decorated >= 1 },
+  { key: 'fish25',  icon: '🐟', name: 'Fish Feast',       desc: 'Catch 25 fish in one game',          ok: () => fishBest >= 25 },
   { key: 'ev_xmas',      icon: '🎅', name: 'Christmas Champ',  desc: 'Finish a Christmas event (December)',     ok: () => eventsWon.includes('xmas') },
   { key: 'ev_valentine', icon: '💘', name: 'Sweetheart',       desc: 'Finish a Valentine event (February)',     ok: () => eventsWon.includes('valentine') },
   { key: 'ev_patrick',   icon: '🌈', name: 'Lucky Charm',      desc: 'Finish a St. Patrick\'s event (March)',  ok: () => eventsWon.includes('patrick') },
@@ -693,7 +799,7 @@ function makeBackup() {
   for (let L = 1; L <= MAX_LEVEL; L++) st += starsMap[L] || 0;
   const data = { v: 1, m: maxLevel, s: st.replace(/0+$/, ''), p: inventory, k: kittensSaved, o: outfits, b: buddy, w: seenWorlds,
     c: chestsOpened, t: stats, bd: bonusDone, sk: stickers, bb: store.get('bestBonus', 0), x: store.get('beaten', false),
-    f: friends, e: endlessLevel, ev: eventsProg, ew: eventsWon };
+    f: friends, e: endlessLevel, ev: eventsProg, ew: eventsWon, pt: pets, ko: kitOutfits, dc: decor, mp: mapPieces, td: treasureDone, fb: fishBest };
   return 'BUBBY1-' + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
 }
 function restoreBackup(code) {
@@ -706,11 +812,13 @@ function restoreBackup(code) {
   store.set('outfits', d.o || {}); store.set('buddy', d.b || null); store.set('seenWorlds', d.w || []); store.set('chests', d.c || 0);
   store.set('stats', d.t || {}); store.set('bonusDone', d.bd || []); store.set('stickers', d.sk || []); store.set('bestBonus', d.bb || 0);
   store.set('beaten', !!d.x); store.set('save', null);
+  store.set('pets', d.pt || {}); store.set('kitOutfits', d.ko || {}); store.set('decor', d.dc || {}); store.set('mapPieces', d.mp || {});
+  store.set('treasureDone', d.td || []); store.set('fishBest', d.fb || 0);
   store.set('friends', d.f || {}); store.set('endless', d.e || MAX_LEVEL + 1); store.set('events', d.ev || {}); store.set('eventsWon', d.ew || []);
 }
 
 // Cute cat faces drawn as SVG (used in menus and, as images, on the game board).
-function buddySVG(b, size = 64, outfit = b.kitten ? null : outfitOf(b.key)) {
+function buddySVG(b, size = 64, outfit = b.kitten ? kitOutfits[b.idx] || null : outfitOf(b.key)) {
   const id = 'c' + b.key + size + (outfit || '');
   const ink = '#2a1840';
   const earL = 'M11 30 L15 5 L30 17 Z', earR = 'M53 30 L49 5 L34 17 Z';
@@ -1102,6 +1210,7 @@ let relaxMode = false, relaxRound = 0;
 let hintsLeft = 3, hintGuide = null, undoSnap = null, undoUsed = false;
 let creature = null;
 let puzzleQueue = null, puzzleIdx = 0;
+let petShots = 0, petFx = null;
 const peekQueue = n => { const cs = colorsOnBoard(), out = []; for (let i = 0; i < n; i++) { const c = puzzleQueue[(puzzleIdx + i) % puzzleQueue.length]; out.push(!cs.length || cs.includes(c) ? c : cs[c % cs.length]); } return out; };
 const HINTS_PER_LEVEL = 3;
 // boss levels: a little creature drifts back and forth and bounces shots away
@@ -1160,6 +1269,8 @@ function twistAmount(key, L, intro, rng) {
     case 'bolt':    return intro ? 3 : 1 + Math.floor(rng() * 2);
     case 'cham':    return intro ? 3 : Math.min(6, 2 + Math.floor(L / 80));
     case 'mystery': return intro ? 5 : Math.min(10, 3 + Math.floor(L / 40));
+    case 'chain':   return intro ? 5 : 2 + Math.floor(rng() * 3);
+    case 'mirror':  return intro ? 4 : Math.min(6, 2 + Math.floor(L / 120));
     default:        return 1;
   }
 }
@@ -1228,6 +1339,8 @@ function levelConfig(L) {
       const ok = PATTERNS.filter(p => p.needs.every(k => unlocked.includes(k)) && (!p.goal || p.goal === c.goal) && !(c.t.rush && p.needs.includes('stone')) && !(c.goal === 'drop' && p.name === 'Stone Grid'));
       const kit = ok.filter(p => p.goal === 'rescue');
       c.pattern = c.goal === 'rescue' && kit.length && rng() < 0.6 ? pick(kit) : pick(ok.filter(p => !p.goal));
+      // Fortress boards turned out too hard to clear, so those levels use another design
+      if (c.pattern.name === 'Fortress') { const alt = ok.filter(p => !p.goal && p.name !== 'Fortress'); c.pattern = alt[L % alt.length]; }
       for (const k of c.pattern.needs) if (k !== 'gift') delete c.t[k];   // the design already has them
     }
   }
@@ -1280,6 +1393,12 @@ function relaxConfig(L) {
   else if (r < 0.7) c.shape = SHAPES[Math.floor(rng() * SHAPES.length)];
   return c;
 }
+function treasureConfig(L) {
+  const w = L - TREASURE_BASE - 1;
+  const rng = mulberry32(L * 7717 + 3);
+  return { L, rng, colors: w < 3 ? 4 : 5, rows: 9 + Math.min(4, w >> 1), shots: 8, shape: ['heart', 'arch', 'wave', 'v'][w % 4], t: { gift: 10, chain: 3 },
+    intro: null, kind: 'treasure', wind: 0, reward: 3, world: w, goal: 'clear', goalIntro: null, pattern: null };
+}
 function eventConfig(L) {
   const i = L - EVENT_BASE - 1;
   const rng = mulberry32(L * 613 + (HOLIDAY_KEY || '').length * 7919);
@@ -1292,7 +1411,7 @@ function eventConfig(L) {
     kind: 'event', wind: 0, reward: i === EVENT_LEVELS - 1 ? 3 : 1, world: worldOf(maxLevel), goal: i % 4 === 3 ? 'gifts' : 'clear', goalIntro: null, pattern: null };
 }
 function buildLevel(L) {
-  cfg = bonusMode ? bonusConfig(L) : relaxMode ? relaxConfig(L) : L > EVENT_BASE ? eventConfig(L) : levelConfig(L);
+  cfg = bonusMode ? bonusConfig(L) : relaxMode ? relaxConfig(L) : L > EVENT_BASE ? eventConfig(L) : L > TREASURE_BASE ? treasureConfig(L) : levelConfig(L);
   const rng = cfg.rng;
   const randC = () => Math.floor(rng() * numColors);
   numColors = cfg.colors;
@@ -1348,7 +1467,7 @@ function buildLevel(L) {
   forEachCell((cell, r, c) => cells.push([r, c]));
   for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
   let idx = 0;
-  const plain = (r, c) => { const x = grid[r][c]; return x.c >= 0 && !x.ice && !x.mystery && !x.gift && !x.bolt && !x.cham; };
+  const plain = (r, c) => { const x = grid[r][c]; return x.c >= 0 && !x.ice && !x.mystery && !x.gift && !x.bolt && !x.cham && !x.chain; };
   const take = (n, fn, filter = () => true) => {
     for (let k = 0; k < n && idx < cells.length; ) {
       const [r, c] = cells[idx++];
@@ -1365,14 +1484,17 @@ function buildLevel(L) {
   }
   const t = cfg.t;
   const k = Math.max(1, cfg.rows / 10) * (pat ? 0.6 : 1);
-  for (const key of ['stone', 'ice', 'mystery', 'cham', 'bolt']) if (t[key]) t[key] = Math.round(t[key] * k);
+  for (const key of ['stone', 'ice', 'mystery', 'cham', 'bolt', 'chain', 'mirror']) if (t[key]) t[key] = Math.round(t[key] * k);
   if (t.stone) take(t.stone, cell => { cell.c = STONE; }, r => r > 0);
   if (t.ice) take(t.ice, cell => { cell.ice = true; });
   if (t.mystery) take(t.mystery, cell => { cell.mystery = true; });
   if (t.bolt) take(t.bolt, cell => { cell.bolt = true; });
   if (t.cham) take(t.cham, cell => { cell.cham = true; });
   if (t.gift) take(t.gift, cell => { cell.gift = true; });
+  if (t.chain) take(t.chain, cell => { cell.chain = true; });
+  if (t.mirror) take(t.mirror, cell => { cell.c = MIRROR; }, r => r > 1);
   removeUnattached();
+  bumpersOn = false; forEachCell(cell => { if (cell.c === MIRROR) bumpersOn = true; });
   // goal targets
   let kits = 0, gifts = 0, colored0 = 0;
   forEachCell(cell => { if (cell.c === KITTY) kits++; if (cell.gift) gifts++; if (cell.c >= 0) colored0++; });
@@ -1387,14 +1509,16 @@ function buildLevel(L) {
   initBottom = bottomRowY();
   // limited balls: based on how many colored orbs there are to clear, tighter as levels go up
   let colored = 0, tricky = 0, stones = 0;
-  forEachCell(cell => { if (cell.c >= 0) colored++; if (cell.c === STONE) stones++; if (cell.ice || cell.mystery) tricky++; if (cell.cham) tricky += 2; });
+  forEachCell(cell => { if (cell.c >= 0) colored++; if (cell.c === STONE || cell.c === MIRROR) stones++; if (cell.ice || cell.mystery) tricky++; if (cell.cham) tricky += 2; });
   // tall boards drop big chunks at once, so they need relatively fewer balls
   const f = Math.max(0.5, 0.68 - L * 0.0006) * Math.pow(10 / Math.max(10, cfg.rows), 0.3);
-  startBalls = Math.ceil((colored * f + 7 + tricky + stones + (cfg.t.wind ? 3 : 0) + (cfg.t.rush ? 6 : 0) + (cfg.kind === 'boss' ? 6 : 0)) * (pat && pat.art ? 1.1 : 1));
+  startBalls = Math.ceil((colored * f + 7 + tricky + stones + (cfg.t.wind ? 3 : 0) + (cfg.t.rush ? 6 : 0) + (cfg.kind === 'boss' ? 6 : 0)) * (pat && pat.art ? 1.1 : 1) * (pat && pat.balls || 1));
   if (has('zippy')) startBalls += 5;
   creature = cfg.kind === 'boss' ? { icon: BOSS_PETS[cfg.world] || '🦔', hit: 0, phase: 0, sleep: 0 } : null;
   if (creature) startBalls += 4;
   if (cfg.kind === 'event') startBalls += 6;
+  if (cfg.kind === 'treasure') startBalls += 8;
+  petShots = 0; petFx = null;
   puzzleQueue = null; puzzleIdx = 0;
   if (cfg.kind === 'puzzle') {
     startBalls = Math.ceil(colored / 3.4) + 6 + (has('zippy') ? 3 : 0);
@@ -1473,7 +1597,7 @@ function shoot() {
   if (!simulating && !bonusMode) undoSnap = {
     grid: grid.map(r => r.map(c => c && { ...c })), parity, gridOffsetY: 0, balls, current, next, armed, freeArmed, misses, frozenShots,
     score, giftsGot, dropCount, combo, comboMeter, levelKittens, inventory: { ...inventory }, scrollY: scrollTarget(),
-    puzzleIdx, sleep: creature ? creature.sleep : 0,
+    puzzleIdx, sleep: creature ? creature.sleep : 0, petShots,
   };
   hintGuide = null;
   projectile = {
@@ -1494,7 +1618,7 @@ function hitTest(x, y) {
   for (let r = Math.max(0, rGuess - 2); r <= Math.min(grid.length - 1, rGuess + 2); r++) {
     const cy = cellY(r);
     for (let c = 0; c < rowLen(r); c++) {
-      if (!grid[r][c]) continue;
+      if (!grid[r][c] || grid[r][c].c === MIRROR) continue;
       const dx = cellX(r, c) - x, dy = cy - y;
       if (dx * dx + dy * dy < (D * 0.86) ** 2) return true;
     }
@@ -1516,7 +1640,20 @@ function stepBall(b, h) {
       b.x = c.x + nx * min; b.y = c.y + ny * min;
     }
   }
+  if (bumpersOn && b.power !== 'fire') {
+    const rg = Math.round((b.y - gridTop() - R) / ROW_H);
+    for (let r = Math.max(0, rg - 1); r <= Math.min(grid.length - 1, rg + 1); r++) for (let c = 0; c < rowLen(r); c++) {
+      const cell = grid[r][c]; if (!cell || cell.c !== MIRROR) continue;
+      const dx = b.x - cellX(r, c), dy = b.y - cellY(r), d = Math.hypot(dx, dy), min = D * 0.9;
+      if (d < min && d > 0) {
+        const nx = dx / d, ny = dy / d, dot = b.vx * nx + b.vy * ny;
+        if (dot < 0) { b.vx -= 2 * dot * nx; b.vy -= 2 * dot * ny; b.bumped = (b.bumped || 0) + 1; }
+        b.x = cellX(r, c) + nx * min; b.y = cellY(r) + ny * min;
+      }
+    }
+  }
 }
+let bumpersOn = false;
 const CREATURE_R = 22;
 function creaturePos() {
   const bob = creature.sleep > 0 ? 0 : Math.sin(time * 2.1) * 6;
@@ -1534,6 +1671,7 @@ function updateProjectile(dt) {
       burnAround(p);
       continue;
     }
+    if (p.bumped && p.bumped !== p.bumpSeen) { p.bumpSeen = p.bumped; stats.bumps++; tone(900 + p.bumped * 120, 0.08, 'sine', 0.07, 300); rings.push({ x: p.x, y: p.y, t: 0, color: '#bff4ff', small: true }); }
     if (p.bounced && !p.said) {
       p.said = true; creature.hit = 0.5;
       tone(320, 0.14, 'triangle', 0.08, 260);
@@ -1661,6 +1799,11 @@ function popCells(list) {
       }
     }
     if (cell.c === KITTY) freeKitten(cellX(r, c), cellY(r));
+    if (cell.chain) {
+      // a bubble bomb pops everything around it, and sets off any bubble bombs next to it
+      for (const nb of neighbors(r, c)) if (get(nb[0], nb[1])) queue.push(nb);
+      if (!simulating) { stats.chains++; rings.push({ x: cellX(r, c), y: cellY(r), t: 0, color: '#ffb0e0' }); tone(160 + Math.random() * 60, 0.25, 'sawtooth', 0.06, -80); shake = Math.max(shake, 7); }
+    }
     touched.push(...neighbors(r, c));
   }
   crackAround(touched);
@@ -1781,6 +1924,7 @@ function finishShot(hadPop, x, y, gained) {
     }
   }
 
+  petTick();
   while (grid.length && grid[grid.length - 1].every(v => !v)) grid.pop();
 
   // chameleons change color after every shot
@@ -1837,6 +1981,29 @@ function finishShot(hadPop, x, y, gained) {
     else if (balls === 5) say('Only 5 balls left!', true);
   }
 }
+
+// the orb pet pops one orb every PET_EVERY shots
+function petTick() {
+  const pet = activePet();
+  if (!pet || simulating) return;
+  if (++petShots < PET_EVERY) return;
+  petShots = 0;
+  const cand = [];
+  forEachCell((cell, r, c) => { if (cell.c >= 0) cand.push([r, c]); });
+  if (!cand.length) return;
+  // likes the lower half of the board best
+  cand.sort((a, b) => b[0] - a[0]);
+  const [r, c] = cand[Math.floor(Math.random() * Math.min(cand.length, Math.max(3, cand.length >> 1)))];
+  const tx = cellX(r, c), ty = cellY(r), pp = petPos();
+  petFx = { x0: pp.x, y0: pp.y, x1: tx, y1: ty, t: 0 };
+  const n = popCells([[r, c]]);
+  const dropped = dropFloating();
+  dropCount += dropped; stats.petPops++; stats.popped += n; stats.dropped += dropped;
+  addScore(n * 10 + dropped * 20, tx, ty);
+  [1319, 1760].forEach((f, i) => tone(f, 0.09, 'sine', 0.06, 0, i * 0.06));
+  if (Math.random() < 0.4) say('Go, ' + pet.name + '!');
+}
+const petPos = () => ({ x: 30, y: shooterY - 100 + Math.sin(time * 2.4) * 5 });
 
 // the buddy says something in a little speech bubble (not too often)
 function say(text, force = false) {
@@ -1992,7 +2159,7 @@ function grantRewards(n) {
 
 // ---------- hud / overlays ----------
 function updateHud() {
-  $level.textContent = relaxMode ? '🌙' : level > EVENT_BASE ? (HOLIDAY ? HOLIDAY.icon : '🎉') + (level - EVENT_BASE) : level;
+  $level.textContent = relaxMode ? '🌙' : level > TREASURE_BASE && level < EVENT_BASE ? '🗺️' : level > EVENT_BASE ? (HOLIDAY ? HOLIDAY.icon : '🎉') + (level - EVENT_BASE) : level;
   $best.textContent = '★' + totalStars();
   if (goal.type === 'clear') { $goalLbl.textContent = 'Score'; $score.textContent = displayScore.toLocaleString(); }
   else {
@@ -2043,6 +2210,7 @@ function showMenu() {
       ${started ? `<button class="btn alt" data-act="stats" style="font-size:15px">📊 Stats</button>` : ''}
       <button class="btn alt" data-act="music" style="font-size:15px">${musicOn ? '🎵 Music: on' : '🎵 Music: off'}</button>
     </div>
+    <button class="btn alt" data-act="nightMode" style="font-size:15px">${nightLabel()}</button>
     <div style="display:flex;gap:8px">
       <button class="btn alt" data-act="stickers" style="font-size:15px">📒 Stickers</button>
       <button class="btn alt" data-act="backup" style="font-size:15px">💾 Backup</button>
@@ -2083,10 +2251,11 @@ function showMap(w = worldOf(maxLevel), focus = null) {
   setMusic(mapWorld);
   const wd = WORLDS[mapWorld], art = MAPART[mapWorld], first = mapWorld * 50 + 1;
   mapEl.style.background = `linear-gradient(180deg, ${art.ground[0]}, ${art.ground[1]})`;
-  mapTitle.innerHTML = `<b>${wd.icon} ${wd.name}</b><span>World ${mapWorld + 1} · ★ ${totalStars(first, first + 49)} / 150</span>`;
+  mapTitle.innerHTML = `<b>${wd.icon} ${wd.name}</b><span>World ${mapWorld + 1} · ★ ${totalStars(first, first + 49)} / 150 · 📜 ${piecesFound(mapWorld)}/3 · ${skyNow().icon}</span>`;
   mapPrev.disabled = mapWorld === 0;
   mapNext.disabled = mapWorld === WORLDS.length - 1 || (mapWorld + 1) * 50 + 1 > maxLevel;
   mapEl.classList.remove('hidden');
+  renderSky();
   const MW = Math.min(420, mapScroll.clientWidth || window.innerWidth);
   const topPad = 150, botPad = 170;
   const height = topPad + 49 * NODE_GAP + botPad;
@@ -2138,6 +2307,10 @@ function showMap(w = worldOf(maxLevel), focus = null) {
     html += `<span class="deco" style="left:${Math.max(30, Math.min(MW - 30, p.x + side * 100))}px;top:${p.y}px;font-size:46px">${art.marks[k]}</span>`;
   }
   html += `<span class="deco" style="left:30px;top:${topPad - 100}px;font-size:34px;opacity:.85">🧭</span>`;
+  if (piecesFound(mapWorld) >= 3) {
+    const tp = pos(25), side = tp.x < MW / 2 ? 1 : -1, done = treasureDone.includes(mapWorld);
+    html += `<button class="node special treasure" data-treasure="${mapWorld}" style="left:${Math.max(36, Math.min(MW - 36, tp.x + side * 110))}px;top:${tp.y + 40}px">${done ? '💰' : '❌'}<span class="st">${done ? 'Found!' : 'Treasure!'}</span></button>`;
+  }
   const lastW = mapWorld === WORLDS.length - 1, beaten = store.get('beaten', false);
   html += lastW && beaten ? `<button class="sign" data-endless="1" style="top:6px;font:inherit;font-weight:900;font-size:14px;pointer-events:auto"><span class="big">♾️</span>Endless Trail · Level ${endlessLevel} →</button>`
     : `<div class="sign" style="top:6px"><span class="big">${lastW ? '🏆' : WORLDS[mapWorld + 1].icon}</span>${lastW ? 'The end of the trail' : 'To ' + WORLDS[mapWorld + 1].name}</div>`;
@@ -2148,7 +2321,7 @@ function showMap(w = worldOf(maxLevel), focus = null) {
     const st = starsMap[L] || 0;
     const locked = L > maxLevel, cur = L === maxLevel;
     const special = c.kind === 'boss' ? '👑' : c.kind === 'party' ? '🎉' : c.kind === 'final' ? '🏆' : c.kind === 'puzzle' ? '🧩' : '';
-    const gl = c.kind === 'normal' && c.goal !== 'clear' ? GOALS[c.goal].icon : '';
+    const gl = (mapPieces[mapWorld] || []).includes(L) ? '📜' : c.kind === 'normal' && c.goal !== 'clear' ? GOALS[c.goal].icon : '';
     const cls = ['node', locked ? 'locked' : st ? 'done' : '', cur ? 'cur' : '', special ? 'special' : ''].join(' ');
     html += `<button class="${cls}" data-lv="${L}" style="left:${p.x.toFixed(1)}px;top:${p.y}px">${locked ? '🔒' : special || L}
       ${gl && !locked ? `<span class="gl">${gl}</span>` : ''}
@@ -2162,6 +2335,24 @@ function showMap(w = worldOf(maxLevel), focus = null) {
   const target = focus || (maxLevel >= first && maxLevel <= first + 49 ? maxLevel : first);
   const ty = pos(target - first).y;
   requestAnimationFrame(() => { mapScroll.scrollTop = ty - mapScroll.clientHeight * 0.55; });
+}
+// weather on the map follows her real time of day, with the odd rainy day
+function skyNow() {
+  const h = new Date().getHours();
+  const d = new Date(); const seed = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
+  const rain = !(HOLIDAY && HOLIDAY.snow) && mulberry32(seed)() < 0.18;
+  const tod = h >= 6 && h < 11 ? 'morning' : h < 17 && h >= 11 ? 'afternoon' : h >= 17 && h < 20 ? 'evening' : 'night';
+  const icon = rain ? '🌧️' : { morning: '🌅', afternoon: '☀️', evening: '🌇', night: '🌙' }[tod];
+  return { tod, rain, icon };
+}
+function renderSky() {
+  const el = document.getElementById('mapsky'), sk = skyNow();
+  el.className = sk.tod + (sk.rain ? ' rain' : '');
+  let h = '';
+  if (sk.tod === 'night') for (let i = 0; i < 18; i++) h += `<i class="ff" style="left:${(Math.random() * 100).toFixed(1)}%;top:${(10 + Math.random() * 80).toFixed(1)}%;animation-delay:-${(Math.random() * 6).toFixed(1)}s;animation-duration:${(4 + Math.random() * 4).toFixed(1)}s"></i>`;
+  if (sk.tod === 'morning') h += `<i class="beams"></i>`;
+  if (sk.rain) for (let i = 0; i < 40; i++) h += `<i class="drop" style="left:${(Math.random() * 100).toFixed(1)}%;animation-delay:-${(Math.random() * 1.2).toFixed(2)}s;animation-duration:${(0.7 + Math.random() * 0.5).toFixed(2)}s"></i>`;
+  el.innerHTML = h;
 }
 const chestsReady = () => Math.floor(totalStars() / CHEST_EVERY) - chestsOpened;
 function updateFoot() {
@@ -2227,7 +2418,90 @@ const GARDEN_ITEMS = [
   [90, '⛲', 'fountain', 54, 62, 46], [100, '🌻', 'sunflowers', 88, 44, 40], [110, '🛝', 'slide', 80, 78, 40], [120, '🌈', 'rainbow', 64, 14, 54],
 ];
 const GARDEN_SPOTS = [[30, 60], [70, 84], [44, 86], [88, 70], [22, 88], [62, 44]];
-let cottageRoom = 'cottage';
+let cottageRoom = 'cottage', decorMode = false;
+function homeTabs(sel) {
+  const gardenOpen = kittensSaved >= CAFE_SIZE;
+  const t = [['cottage', '🏡 Cottage'], ['garden', gardenOpen ? '🌷 Garden' : '🔒 Garden'], ['pets', '🐾 Pets'], ['fish', '🐟 Feed']];
+  return `<div class="tabs">${t.map(([k, n]) => `<button class="${k === sel ? 'sel' : ''}" data-act="room" data-r="${k}" style="padding:6px 11px">${n}</button>`).join('')}</div>`;
+}
+function showPets() {
+  state = 'mapcard';
+  const act = activePet();
+  showOverlay(`
+    <h2>🐾 Orb Pets</h2>
+    ${homeTabs('pets')}
+    <p style="font-size:14px">Your pet rides along and pops an orb for you every ${PET_EVERY} shots. Eggs turn up on 🐱 kitten rescue levels.</p>
+    ${pets.egg ? `<div class="unlock"><span style="font-size:34px" class="wobble">🥚</span><span><b>An egg is keeping warm!</b><br>It hatches after ${pets.egg.left} more level${pets.egg.left === 1 ? '' : 's'}.</span></div>` : ''}
+    <div class="closet">
+      <button class="${!act ? 'sel' : ''}" data-act="petPick" data-p=""><span class="ic">🚫</span><span class="nm">No pet</span></button>
+      ${PETS.map(x => pets.owned.includes(x.key)
+        ? `<button class="${pets.active === x.key ? 'sel' : ''}" data-act="petPick" data-p="${x.key}"><span class="ic">${x.icon}</span><span class="nm">${x.name}</span></button>`
+        : `<button disabled><span class="ic">🥚</span><span class="nm">???</span></button>`).join('')}
+    </div>
+    <p class="progtxt">${pets.owned.length} of ${PETS.length} pets · ${stats.petPops} orbs popped by pets</p>
+    ${backToMapBtn()}`);
+}
+// a quick, optional fishing game: tap the fish to feed the kittens
+let fishGame = null;
+function showFish() {
+  state = 'mapcard';
+  if (fishGame) { cancelAnimationFrame(fishGame.raf); fishGame = null; }
+  const fed = store.get('fedDay', '') === today();
+  showOverlay(`
+    <h2>🐟 Feeding Time</h2>
+    ${homeTabs('fish')}
+    <p style="font-size:14px">Tap as many fish as you can in 20 seconds to feed the kittens.${fed ? ' The kittens are full today, so they purr extra loud! 😻' : ''}</p>
+    <div class="pond" id="pond"><span class="pondmsg">🎣</span></div>
+    <p class="progtxt" id="fishTxt">Best: ${fishBest} fish</p>
+    <button class="btn" data-act="fishGo">Start fishing!</button>
+    ${backToMapBtn()}`);
+}
+function startFish() {
+  const pond = document.getElementById('pond'); if (!pond) return;
+  const btn = card.querySelector('[data-act=fishGo]'); if (btn) btn.style.visibility = 'hidden';
+  pond.innerHTML = '';
+  const g = fishGame = { t: 0, n: 0, fish: [], spawn: 0, last: performance.now(), raf: 0 };
+  const txt = document.getElementById('fishTxt');
+  pond.onpointerdown = e => {
+    const el = e.target.closest('.fish'); if (!el || !fishGame) return;
+    const f = g.fish.find(x => x.el === el); if (!f || f.caught) return;
+    f.caught = true; g.n += f.gold ? 3 : 1;
+    el.textContent = '💦'; el.classList.add('caught');
+    tone(f.gold ? 1400 : 900 + Math.random() * 200, 0.08, 'sine', 0.07, 300);
+    setTimeout(() => el.remove(), 350);
+  };
+  const W2 = pond.clientWidth, H2 = pond.clientHeight;
+  const loop = now => {
+    if (fishGame !== g || !document.body.contains(pond)) return;
+    const dt = Math.min(0.05, (now - g.last) / 1000); g.last = now; g.t += dt; g.spawn -= dt;
+    if (g.spawn <= 0 && g.t < 19.3) {
+      g.spawn = 0.35 + Math.random() * 0.4;
+      const dir = Math.random() < 0.5 ? 1 : -1, gold = Math.random() < 0.08;
+      const el = document.createElement('span'); el.className = 'fish' + (dir > 0 ? ' flip' : '');
+      el.textContent = gold ? '🐠' : ['🐟', '🐟', '🐡'][Math.floor(Math.random() * 3)];
+      pond.appendChild(el);
+      g.fish.push({ el, x: dir > 0 ? -30 : W2 + 30, y: 24 + Math.random() * (H2 - 48), vx: dir * (70 + Math.random() * 90 + g.t * 4), ph: Math.random() * 6, gold });
+    }
+    for (const f of g.fish) { if (f.caught) continue; f.x += f.vx * dt; f.el.style.transform = `translate(${f.x}px, ${f.y + Math.sin(g.t * 3 + f.ph) * 8}px)${f.vx > 0 ? ' scaleX(-1)' : ''}`; }
+    g.fish = g.fish.filter(f => { const off = f.x < -40 || f.x > W2 + 40; if (off && !f.caught) f.el.remove(); return !off && !f.caught || (f.caught && f.el.isConnected); });
+    txt.textContent = `🐟 ${g.n} · ⏱ ${Math.max(0, Math.ceil(20 - g.t))}s`;
+    if (g.t >= 20) return endFish(g);
+    g.raf = requestAnimationFrame(loop);
+  };
+  g.raf = requestAnimationFrame(loop);
+}
+function endFish(g) {
+  fishGame = null;
+  const best = g.n > fishBest;
+  fishBest = Math.max(fishBest, g.n); store.set('fishBest', fishBest);
+  stats.fish += g.n; saveStats();
+  if (g.n > 0) store.set('fedDay', today());
+  sfx.win(); checkStickers();
+  const pond = document.getElementById('pond');
+  if (pond) pond.innerHTML = `<span class="pondmsg">${g.n >= 15 ? '😻' : '😺'}<br><b>${g.n} fish!</b>${best ? '<br>New best!' : ''}</span>`;
+  document.getElementById('fishTxt').textContent = g.n ? 'The kittens are full and happy! They purr extra loud today.' : 'The fish got away this time!';
+  const btn = card.querySelector('[data-act=fishGo]'); if (btn) { btn.style.visibility = ''; btn.textContent = 'Fish again'; }
+}
 function showCafe(roomKey = cottageRoom) {
   state = 'mapcard';
   const garden = roomKey === 'garden' && kittensSaved >= CAFE_SIZE;
@@ -2243,7 +2517,8 @@ function showCafe(roomKey = cottageRoom) {
   const items = garden ? GARDEN_ITEMS : FURNITURE, spots = garden ? GARDEN_SPOTS : KIT_SPOTS;
   const total = Math.min(kittensSaved, HOME_SIZE);
   const have = items.filter(f => total >= f[0]), nextF = items.find(f => total < f[0]);
-  let room = have.map(f => `<span class="f" style="left:${f[3]}%;top:${f[4]}%;font-size:${f[5]}px">${f[1]}</span>`).join('');
+  const dk = garden ? 'garden' : 'cottage', dc = decor[dk];
+  let room = have.map(f => { const [x, y] = dc.pos[f[1]] || [f[3], f[4]]; return `<span class="f" data-f="${f[1]}" style="left:${x}%;top:${y}%;font-size:${f[5]}px">${f[1]}</span>`; }).join('');
   for (let j = 0; j < Math.min(n, spots.length); j++) {
     const [x, y] = spots[j];
     room += `<span class="rk" data-act="pet" data-i="${from + j}" style="left:${x}%;top:${y}%">${buddySVG(kittenDef(from + j), 40)}</span>`;
@@ -2252,11 +2527,12 @@ function showCafe(roomKey = cottageRoom) {
   const gardenOpen = kittensSaved >= CAFE_SIZE;
   showOverlay(`
     <h2>${garden ? '🌷 Kitten Garden' : '🏡 Kitten Cottage'}</h2>
-    <div class="tabs">
-      <button class="${garden ? '' : 'sel'}" data-act="room" data-r="cottage" style="padding:6px 12px">🏡 Cottage</button>
-      <button class="${garden ? 'sel' : ''}" data-act="room" data-r="garden" style="padding:6px 12px">${gardenOpen ? '🌷 Garden' : '🔒 Garden · opens at 60'}</button>
-    </div>
-    <div class="room ${garden ? 'garden' : ''}">${room}</div>
+    ${homeTabs(garden ? 'garden' : 'cottage')}
+    <div class="room ${garden ? 'garden' : ''} ${decorMode ? 'decor' : ''}" data-room="${dk}" style="background:linear-gradient(180deg, ${dc.wall} 0 ${garden ? 45 : 58}%, ${dc.floor} ${garden ? 45 : 58}% 100%)">${room}</div>
+    ${decorMode ? `<div class="swatches"><b>${garden ? 'Sky' : 'Walls'}</b>${WALLS[dk].map(c => `<button data-act="decorColor" data-k="wall" data-c="${c}" style="background:${c}" class="${c === dc.wall ? 'sel' : ''}"></button>`).join('')}</div>
+      <div class="swatches"><b>${garden ? 'Grass' : 'Floor'}</b>${FLOORS[dk].map(c => `<button data-act="decorColor" data-k="floor" data-c="${c}" style="background:${c}" class="${c === dc.floor ? 'sel' : ''}"></button>`).join('')}</div>
+      <p class="progtxt">Drag the furniture to move it around.</p>` : ''}
+    ${have.length ? `<button class="btn alt" data-act="decorate" style="font-size:15px;padding:8px">${decorMode ? '✅ Done decorating' : '🎨 Decorate'}</button>` : ''}
     <p class="progtxt">${n} of ${size} kittens${kittensSaved > HOME_SIZE && garden ? ` · ${kittensSaved - HOME_SIZE} more visiting friends` : ''}${nextF ? ` · ${nextF[1]} ${nextF[2]} at ${nextF[0]}` : ''}</p>
     <p style="font-size:14px">${n ? 'Tap a kitten to pet it! 💗' : garden ? 'Kittens you rescue from now on play out here.' : 'Every kitten you rescue on 🐱 levels comes to live here.'}</p>
     <div class="cafe">${grid}</div>
@@ -2268,28 +2544,36 @@ function petKitten(el) {
   h.className = 'heart'; h.textContent = ['💗', '💕', '💖', '😻'][Math.floor(Math.random() * 4)];
   el.appendChild(h); setTimeout(() => h.remove(), 1000);
   // a soft little purr
-  for (let i = 0; i < 7; i++) tone(55 + (i % 2) * 6, 0.09, 'triangle', 0.09, 0, i * 0.085);
+  const fed = store.get('fedDay', '') === today();
+  for (let i = 0; i < (fed ? 11 : 7); i++) tone(55 + (i % 2) * 6, 0.09, 'triangle', fed ? 0.15 : 0.09, 0, i * 0.085);
+  if (fed) { const h2 = document.createElement('span'); h2.className = 'heart'; h2.style.animationDelay = '.2s'; h2.style.marginLeft = '14px'; h2.textContent = '💗'; el.appendChild(h2); setTimeout(() => h2.remove(), 1300); }
   tone(1320, 0.08, 'sine', 0.03, 200, 0.05);
   stats.petted++; saveStats(); checkStickers();
 }
 
 let closetBuddy = 'sunny';
+const defOf = k => String(k).startsWith('kit:') ? kittenDef(+k.slice(4)) : BUD[k];
 function showCloset(k = closetBuddy) {
   state = 'mapcard';
   closetBuddy = k;
   const ts = totalStars();
-  const cur = outfitOf(k);
+  const isKit = String(k).startsWith('kit:'), d = defOf(k);
+  const cur = isKit ? kitOutfits[d.idx] || null : outfitOf(k);
+  const nKits = Math.min(kittensSaved, HOME_SIZE);
   showOverlay(`
     <h2>🎀 Closet</h2>
-    <div class="tabs">${BUDDIES.filter(isUnlocked).map(b => `<button class="${b.key === k ? 'sel' : ''}" data-act="closetBuddy" data-b="${b.key}">${buddySVG(b, 28)}${b.name}</button>`).join('')}</div>
-    <div class="introicon">${buddySVG(BUD[k], 110)}</div>
+    <div class="tabs">${BUDDIES.filter(isUnlocked).map(b => `<button class="${b.key === k ? 'sel' : ''}" data-act="closetBuddy" data-b="${b.key}">${buddySVG(b, 28)}${b.name}</button>`).join('')}
+      ${nKits ? `<button class="${isKit ? 'sel' : ''}" data-act="closetBuddy" data-b="kit:${isKit ? d.idx : 0}" style="padding:6px 12px">🐱 Kittens</button>` : ''}</div>
+    ${isKit ? `<div class="kitstrip">${Array.from({ length: nKits }, (_, i) => `<button class="${i === d.idx ? 'sel' : ''}" data-act="closetBuddy" data-b="kit:${i}">${buddySVG(kittenDef(i), 40)}</button>`).join('')}</div>` : ''}
+    <div class="introicon">${buddySVG(d, 110, cur)}</div>
+    ${isKit ? `<p class="progtxt" style="margin-top:-4px"><b>${d.name}</b></p>` : ''}
     <div class="closet">
       <button class="${!cur ? 'sel' : ''}" data-act="dress" data-o=""><span class="ic">🚫</span><span class="nm">Nothing</span></button>
       ${allOutfits().map(o => ts >= o.stars
         ? `<button class="${cur === o.key ? 'sel' : ''}" data-act="dress" data-o="${o.key}"><span class="ic">${o.icon}</span><span class="nm">${o.name}</span>${o.holiday ? '<span class="lim">HOLIDAY ONLY</span>' : ''}</button>`
         : `<button disabled><span class="ic">🔒</span><span class="nm">★ ${o.stars}</span></button>`).join('')}
     </div>
-    <p class="progtxt">Earn stars to unlock more outfits.</p>
+    <p class="progtxt">${isKit ? 'Kittens wear their outfits in the cottage too!' : 'Earn stars to unlock more outfits.'}</p>
     <button class="btn" data-act="photo">📸 Take a photo</button>
     ${backToMapBtn()}`);
 }
@@ -2303,7 +2587,8 @@ function showStats() {
     ['🧰 Chests opened', chestsOpened], ['🎁 Bonus orbs', stats.bonus.toLocaleString()],
     ['🌙 Relax boards', stats.relax], ['💡 Hints used', stats.hints], ['↩️ Undos', stats.undos], ['💗 Kitten pets', stats.petted],
     ['🧩 Puzzles solved', stats.puzzles], ['💫 Dizzy bosses', stats.dazed], ['♾️ Endless levels', stats.endless], ['🎉 Event levels', stats.events],
-    ['📸 Photos', stats.photos], ['📒 Stickers', stickers.length + ' / ' + STICKERS.length],
+    ['📸 Photos', stats.photos], ['🐾 Orbs popped by pets', stats.petPops], ['💥 Bubble bombs', stats.chains], ['💎 Bumper bounces', stats.bumps],
+    ['🏴‍☠️ Treasures found', stats.treasures], ['🐟 Fish caught', stats.fish], ['📒 Stickers', stickers.length + ' / ' + STICKERS.length],
   ];
   showOverlay(`
     <h2>📊 Stats</h2>
@@ -2335,7 +2620,7 @@ async function renderPhoto() {
   const keys = photoGroup ? [...new Set([closetBuddy, 'sunny', 'lucky', 'rocky'])].slice(0, 3) : [closetBuddy];
   const size = photoGroup ? 220 : 330;
   for (let i = 0; i < keys.length; i++) {
-    const im = await svgImage(buddySVG(BUD[keys[i]], size));
+    const im = await svgImage(buddySVG(defOf(keys[i]), size));
     if (!im) continue;
     const x = keys.length === 1 ? Wp / 2 : Wp / 2 + (i - (keys.length - 1) / 2) * 185, y = Hp - 250 - (keys.length > 1 && i === 0 ? 30 : 0);
     g.fillStyle = 'rgba(0,0,0,.2)'; g.beginPath(); g.ellipse(x, y + size * 0.43, size * 0.3, 16, 0, 0, 7); g.fill();
@@ -2344,7 +2629,7 @@ async function renderPhoto() {
   g.fillStyle = 'rgba(30,15,70,.75)';
   g.beginPath(); g.roundRect ? g.roundRect(Wp / 2 - 190, 34, 380, 74, 37) : g.rect(Wp / 2 - 190, 34, 380, 74); g.fill();
   g.fillStyle = '#fff'; g.font = '900 40px -apple-system, system-ui, sans-serif';
-  g.fillText(keys.map(k => BUD[k].name).join(', ').replace(/, ([^,]*)$/, ' & $1'), Wp / 2, 72);
+  g.fillText(keys.map(k => defOf(k).name).join(', ').replace(/, ([^,]*)$/, ' & $1'), Wp / 2, 72);
   g.font = '800 20px -apple-system, system-ui, sans-serif'; g.fillStyle = 'rgba(255,255,255,.8)';
   g.fillText(`${wd.icon} ${wd.name} · Bubby Ball`, Wp / 2, Hp - 28);
   return cv;
@@ -2370,13 +2655,37 @@ async function showPhoto() {
 }
 const unlockedWorlds = () => Math.max(1, Math.min(WORLDS.length, worldOf(maxLevel) + 1));
 
-function showStickers(fromMap) {
+let stickFromMap = true;
+function showPostcard(w, from) {
+  const pc = POSTCARDS[w], cat = BUD[pc.from], wd = WORLDS[w];
+  if (from !== 'clear') state = 'mapcard';
+  tone(1047, 0.1, 'sine', 0.06); tone(1319, 0.12, 'sine', 0.05, 0, 0.08);
+  showOverlay(`
+    <h2>📮 Postcard</h2>
+    <div class="postcard">
+      <div class="pc-pic" style="background:linear-gradient(160deg, ${wd.bg[1]}, ${wd.bg[2]})"><span class="pc-world">${wd.icon}</span>${buddySVG(cat, 96)}<span class="pc-place">${wd.name}</span></div>
+      <div class="pc-text"><span class="stamp">${wd.icon}</span><p>${pc.text}</p>${w < WORLDS.length - 1 ? `<p class="sig">Love, ${cat.name} 🐾</p>` : ''}</div>
+    </div>
+    ${from === 'clear' ? `<button class="btn" data-act="next">${WORLDS[w + 1] ? WORLDS[w + 1].icon + ' On to ' + WORLDS[w + 1].name : 'Continue'}</button><button class="btn alt" data-act="map">🗺️ Map</button>`
+      : `<button class="btn alt" data-act="album">← All postcards</button>`}`);
+}
+function showStickers(fromMap, tab = 'stickers') {
+  stickFromMap = fromMap;
   state = fromMap ? 'mapcard' : 'menu';
+  const tabs = `<div class="tabs"><button class="${tab === 'stickers' ? 'sel' : ''}" data-act="stickTab" data-t="stickers" style="padding:6px 12px">📒 Stickers</button><button class="${tab === 'postcards' ? 'sel' : ''}" data-act="stickTab" data-t="postcards" style="padding:6px 12px">📮 Postcards · ${worldsDone()}/10</button></div>`;
+  if (tab === 'postcards') {
+    const n = worldsDone();
+    return showOverlay(`
+      <h2>📮 Postcards</h2>${tabs}
+      <p style="font-size:14px">April, Sky and Serie send a postcard from every world you finish.</p>
+      <div class="stickers">${WORLDS.map((wd, w) => w < n ? `<div class="got" data-act="postcard" data-w="${w}" data-from="album"><span class="ic">${wd.icon}</span>${wd.name}</div>` : `<div class="no"><span class="ic">✉️</span>Finish world ${w + 1}</div>`).join('')}</div>
+      ${fromMap ? backToMapBtn() : `<button class="btn alt" data-act="menu">← Back</button>`}`);
+  }
   const cells = STICKERS.map(st => stickers.includes(st.key)
     ? `<div class="got"><span class="ic">${st.icon}</span>${st.name}</div>`
     : `<div class="no"><span class="ic">${st.icon}</span>${st.desc}</div>`).join('');
   showOverlay(`
-    <h2>📒 Sticker Book</h2>
+    <h2>📒 Sticker Book</h2>${tabs}
     <p class="progtxt">${stickers.length} of ${STICKERS.length} stickers collected</p>
     <div class="stickers">${cells}</div>
     ${fromMap ? backToMapBtn() : `<button class="btn alt" data-act="menu">← Back</button>`}`);
@@ -2438,7 +2747,7 @@ function undoShot() {
   balls = u.balls; current = u.current; next = u.next; armed = u.armed; freeArmed = u.freeArmed; misses = u.misses; frozenShots = u.frozenShots;
   score = u.score; displayScore = Math.min(displayScore, score); giftsGot = u.giftsGot; dropCount = u.dropCount; combo = u.combo; comboMeter = u.comboMeter;
   levelKittens = u.levelKittens; inventory = { ...u.inventory }; store.set('powers', inventory);
-  puzzleIdx = u.puzzleIdx; if (creature) creature.sleep = u.sleep;
+  puzzleIdx = u.puzzleIdx; if (creature) creature.sleep = u.sleep; petShots = u.petShots;
   scrollY = u.scrollY;
   effects = []; fallers = []; particles = []; popups = []; rings = []; bolts = []; streaksFx = []; cheer = null; hintGuide = null;
   undoSnap = null; undoUsed = true;
@@ -2493,6 +2802,8 @@ function bonusEnd() {
 }
 mapPath.addEventListener('click', e => {
   if (e.target.closest('[data-endless]')) { audio(); withBuddy(() => startLevel(endlessLevel)); return; }
+  const tb = e.target.closest('[data-treasure]');
+  if (tb) { audio(); withBuddy(() => startLevel(TREASURE_BASE + 1 + +tb.dataset.treasure)); return; }
   const b = e.target.closest('[data-lv]'); if (!b) return;
   audio();
   const L = +b.dataset.lv;
@@ -2571,6 +2882,10 @@ function startLevel(L) {
   renderPowerbar();
   const rec = bestBuddyFor(cfg);
   let intro = cfg.goalIntro || cfg.intro;
+  for (const k of ['chain', 'mirror']) {
+    if (intro === TW[k]) store.set('seen_' + k, true);
+    else if (!intro && cfg.t[k] && !store.get('seen_' + k, false)) { store.set('seen_' + k, true); intro = TW[k]; }
+  }
   if (!intro && cfg.kind === 'puzzle' && !store.get('seenPuzzle', false)) {
     store.set('seenPuzzle', true);
     intro = { icon: '🧩', name: 'Puzzle Level', desc: `A little brain teaser! You only get ${balls} balls, and you can see which orbs are coming up next. Plan your shots and clear the board.` };
@@ -2591,7 +2906,7 @@ function startLevel(L) {
     state = 'playing';
     hideOverlay();
     const icons = Object.keys(cfg.t).filter(k => TW[k] && k !== 'gift').map(k => TW[k].icon).join(' ');
-    const title = cfg.kind === 'event' ? (HOLIDAY ? HOLIDAY.icon : '🎉') + ' ' + levelName(level)
+    const title = cfg.kind === 'treasure' ? '🗺️ Secret Treasure!' : cfg.kind === 'event' ? (HOLIDAY ? HOLIDAY.icon : '🎉') + ' ' + levelName(level)
       : cfg.kind === 'boss' ? '👑 Boss Level ' + level : cfg.kind === 'party' ? '🎉 Party Level ' + level
       : cfg.kind === 'puzzle' ? '🧩 Puzzle Level ' + level : cfg.kind === 'final' ? '🏆 Final Level!' : level > MAX_LEVEL ? '♾️ Level ' + level : 'Level ' + level;
     let sub = goal.type !== 'clear' ? goalText(goal) : cfg.kind === 'puzzle' ? 'Plan ahead!' : cfg.kind === 'boss' ? 'Watch out for the ' + creature.icon + '!' : cfg.pattern ? '“' + cfg.pattern.name + '”' : (wind ? (wind < 0 ? '🍃 ← wind' : 'wind → 🍃') : icons);
@@ -2606,7 +2921,7 @@ function startLevel(L) {
   }
 }
 
-const levelName = L => L > EVENT_BASE ? (HOLIDAY ? HOLIDAY.event : 'Event') + ' ' + (L - EVENT_BASE) + '/' + EVENT_LEVELS : L > MAX_LEVEL ? 'Endless Level ' + L : 'Level ' + L;
+const levelName = L => L > TREASURE_BASE && L < EVENT_BASE ? 'Secret Treasure Level' : L > EVENT_BASE ? (HOLIDAY ? HOLIDAY.event : 'Event') + ' ' + (L - EVENT_BASE) + '/' + EVENT_LEVELS : L > MAX_LEVEL ? 'Endless Level ' + L : 'Level ' + L;
 const eventDone = () => (EVENT_ID && eventsProg[EVENT_ID]) || 0;
 function listNames(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
 function starsFor(left, start) {
@@ -2624,7 +2939,7 @@ function levelClear() {
   sfx.win();
   burst();
   const L = level;
-  const special = L > MAX_LEVEL, isEvent = L > EVENT_BASE, evI = L - EVENT_BASE;
+  const special = L > MAX_LEVEL, isEvent = L > EVENT_BASE, evI = L - EVENT_BASE, isTreasure = L > TREASURE_BASE && L < EVENT_BASE;
   const stars = starsFor(leftover, startBalls);
   const prev = special ? 0 : starsMap[L] || 0;
   const starsBefore = totalStars(), chestsBefore = chestsReady();
@@ -2642,7 +2957,30 @@ function levelClear() {
   if (buddy) { friends[buddy] = (friends[buddy] || 0) + 1; store.set('friends', friends); }
   const hNow = buddy ? heartsOf(buddy) : 0;
   let evFinished = false, evGot = [];
-  if (special && !isEvent) { stats.endless++; endlessLevel = Math.max(endlessLevel, L + 1); store.set('endless', endlessLevel); }
+  // orb pet eggs: found on kitten rescue levels, hatch after 3 more levels
+  let eggFound = false, hatched = null;
+  if (pets.egg) {
+    pets.egg.left--;
+    if (pets.egg.left <= 0) {
+      const left = PETS.filter(x => !pets.owned.includes(x.key));
+      hatched = left[Math.floor(Math.random() * left.length)] || null;
+      if (hatched) { pets.owned.push(hatched.key); if (!pets.active) pets.active = hatched.key; }
+      pets.egg = null;
+    }
+    savePets();
+  } else if (goal.type === 'rescue' && pets.owned.length < PETS.length && (pets.owned.length === 0 || Math.random() < 0.4)) {
+    pets.egg = { left: 3 }; eggFound = true; savePets();
+  }
+  // treasure map pieces
+  let pieceNew = 0;
+  if (!special) {
+    const pw = worldOf(L);
+    if (pieceLevels(pw).includes(L) && !(mapPieces[pw] || []).includes(L)) {
+      (mapPieces[pw] = mapPieces[pw] || []).push(L); store.set('mapPieces', mapPieces); pieceNew = piecesFound(pw);
+    }
+  }
+  if (isTreasure) { stats.treasures++; const tw = L - TREASURE_BASE - 1; if (!treasureDone.includes(tw)) { treasureDone.push(tw); store.set('treasureDone', treasureDone); } }
+  if (special && !isEvent && !isTreasure) { stats.endless++; endlessLevel = Math.max(endlessLevel, L + 1); store.set('endless', endlessLevel); }
   if (isEvent && EVENT_ID) {
     const was = eventDone();
     eventsProg[EVENT_ID] = Math.max(was, evI); store.set('events', eventsProg);
@@ -2670,12 +3008,17 @@ function levelClear() {
   const goalLine = goal.type === 'rescue' ? 'All the kittens are free! 🐱' : goal.type === 'gifts' ? 'You found all the gifts! 🎁' : goal.type === 'drop' ? 'Down they go! ⬇️' : '';
   setTimeout(() => showOverlay(`
     ${worldDone ? `<p class="progtxt">World ${w + 1} complete!</p><div class="introicon">${WORLDS[w].icon}</div><h2>${WORLDS[w].name} cleared!</h2>${catsRow()}<p class="story">${WORLDS[w].outro}</p>`
+      : isTreasure ? `<div class="introicon">🏴‍☠️</div><h2>Treasure found!</h2><p class="story">You followed the map all the way to the secret treasure. Arr, what a haul!</p>`
       : isEvent ? `<div class="introicon">${HOLIDAY ? HOLIDAY.icon : '🎉'}</div><h2>${levelName(L)} Clear!</h2>`
       : `<h2>✨ ${levelName(L)} Clear! ✨</h2>`}
     ${buddy && hNow >= 3 ? `<div class="dance">${buddySVG(BUD[buddy], 64)}</div>` : ''}
     ${starHtml(stars)}
     <p>${goalLine ? goalLine + '<br>' : ''}🫧 ${leftover} ball${leftover === 1 ? '' : 's'} left · Score ${score.toLocaleString()}</p>
     ${stars < 3 && !special ? `<p class="progtxt">Finish with more balls left for ${stars === 2 ? '★★★' : '★★'}</p>` : ''}
+    ${eggFound ? `<div class="unlock"><span style="font-size:34px">🥚</span><span><b>You found an egg!</b><br>A rescued kitten was keeping it warm. It will hatch after 3 more levels.</span></div>` : ''}
+    ${hatched ? `<div class="unlock"><span style="font-size:34px">${hatched.icon}</span><span><b>Your egg hatched! Meet ${hatched.name}!</b><br>${hatched.name} pops an orb for you every ${PET_EVERY} shots. Choose your pet in the 🏡 Cottage.</span></div>` : ''}
+    ${pieceNew ? `<div class="unlock"><span style="font-size:34px">📜</span><span><b>You found a treasure map piece! (${pieceNew}/3)</b><br>${pieceNew >= 3 ? 'The map is complete! Look for the ❌ on the map to find the secret treasure level.' : 'Find all 3 in this world to open a secret level.'}</span></div>` : ''}
+    ${worldDone ? `<button class="btn alt" data-act="postcard" data-w="${w}" data-from="clear">📮 You got a postcard!</button>` : ''}
     ${evFinished ? `<div class="unlock"><span style="font-size:34px">🏆</span><span><b>You finished the ${HOLIDAY.event}!</b><br>Bonus prize: ${evGot.map(k => POWERS[k].icon).join(' ')}</span></div>` : ''}
     ${hNow > hBefore ? `<div class="unlock"><span class="av">${buddySVG(BUD[buddy], 48)}</span><span><b>${BUD[buddy].name}'s friendship grew!</b> ${'💗'.repeat(hNow)}<br>Now ${BUD[buddy].name} ${FRIEND_PERKS[hNow]}.</span></div>` : ''}
     ${got.length ? `<p>You earned:</p><div class="reward">${got.map(k => `<div><span class="ic">${POWERS[k].icon}</span><span class="nm">${POWERS[k].name}</span></div>`).join('')}</div>`
@@ -2686,9 +3029,9 @@ function levelClear() {
     ${newStickers.map(st => `<div class="unlock"><span style="font-size:34px">${st.icon}</span><span><b>New sticker: ${st.name}!</b><br>${st.desc}. See it in your 📒 Sticker Book.</span></div>`).join('')}
     ${chestNew ? `<div class="unlock"><span style="font-size:34px">🧰</span><span><b>A star chest is ready!</b><br>Open it from the map.</span></div>` : ''}
     ${worldDone && !bonusDone.includes(w) ? `<button class="btn" data-act="bonus">⏱️ Bonus Round!</button>` : ''}
-    ${isEvent && evI >= EVENT_LEVELS ? '' : `<button class="btn ${worldDone && !bonusDone.includes(w) ? 'alt' : ''}" data-act="next">${worldDone ? WORLDS[w + 1].icon + ' On to ' + WORLDS[w + 1].name : levelName(L + 1) + ' →'}</button>`}
+    ${(isEvent && evI >= EVENT_LEVELS) || isTreasure ? '' : `<button class="btn ${worldDone && !bonusDone.includes(w) ? 'alt' : ''}" data-act="next">${worldDone ? WORLDS[w + 1].icon + ' On to ' + WORLDS[w + 1].name : levelName(L + 1) + ' →'}</button>`}
     <button class="btn alt" data-act="${isEvent ? 'menu' : 'map'}">${isEvent ? '🏠 Menu' : '🗺️ Map'}</button>
-    ${isEvent && evI >= EVENT_LEVELS ? '' : `<button class="btn alt" data-act="buddyNext">Change buddy</button>`}
+    ${(isEvent && evI >= EVENT_LEVELS) || isTreasure ? '' : `<button class="btn alt" data-act="buddyNext">Change buddy</button>`}
   `), 900);
 }
 
@@ -2778,7 +3121,7 @@ card.addEventListener('click', e => {
   else if (act === 'next') playLevel(level >= MAX_LEVEL ? level + 1 : Math.min(MAX_LEVEL, level + 1));
   else if (act === 'retry') startLevel(level);
   else if (act === 'go' && bonusMode) { state = 'playing'; hideOverlay(); banner = { title: '⏱️ Bonus Round!', sub: 'Pop pop pop!', life: 1.6 }; }
-  else if (act === 'map') level > MAX_LEVEL ? showMap() : showMap(worldOf(level), level);
+  else if (act === 'map') level > TREASURE_BASE && level < EVENT_BASE ? showMap(level - TREASURE_BASE - 1) : level > MAX_LEVEL ? showMap() : showMap(worldOf(level), level);
   else if (act === 'event') withBuddy(() => startLevel(EVENT_BASE + Math.min(EVENT_LEVELS, eventDone() >= EVENT_LEVELS ? 1 : eventDone() + 1)));
   else if (act === 'endless') withBuddy(() => startLevel(endlessLevel));
   else if (act === 'pick') {
@@ -2806,6 +3149,11 @@ card.addEventListener('click', e => {
   else if (act === 'openChest') openChest();
   else if (act === 'closetBuddy') showCloset(b.dataset.b);
   else if (act === 'dress') {
+    if (String(closetBuddy).startsWith('kit:')) {
+      const i = +closetBuddy.slice(4);
+      if (b.dataset.o) { kitOutfits[i] = b.dataset.o; stats.kitDressed++; saveStats(); checkStickers(); } else delete kitOutfits[i];
+      store.set('kitOutfits', kitOutfits); tone(880, 0.08, 'sine', 0.07, 200); showCloset(closetBuddy); return;
+    }
     outfits[closetBuddy] = b.dataset.o || 'none'; store.set('outfits', outfits);
     if (b.dataset.o) { stats.dressed++; saveStats(); checkStickers(); }
     makeBuddyImg(closetBuddy);
@@ -2817,7 +3165,21 @@ card.addEventListener('click', e => {
   else if (act === 'relaxNew') { relaxRound++; buildLevel(level); scrollY = scrollTarget(); state = 'playing'; hideOverlay(); }
   else if (act === 'undo') undoShot();
   else if (act === 'pet') petKitten(b);
-  else if (act === 'room') { if (b.dataset.r === 'garden' && kittensSaved < CAFE_SIZE) { showToast('Rescue 60 kittens to open the garden'); tone(200, 0.12, 'triangle', 0.06, -40); } else showCafe(b.dataset.r); }
+  else if (act === 'room') {
+    const r = b.dataset.r;
+    if (fishGame) { cancelAnimationFrame(fishGame.raf); fishGame = null; }
+    if (r === 'pets') showPets(); else if (r === 'fish') showFish();
+    else if (r === 'garden' && kittensSaved < CAFE_SIZE) { b.textContent = 'Opens at 60 kittens'; tone(200, 0.12, 'triangle', 0.06, -40); }
+    else { decorMode = false; showCafe(r); }
+  }
+  else if (act === 'petPick') { pets.active = b.dataset.p || null; savePets(); tone(880, 0.08, 'sine', 0.07, 200); showPets(); }
+  else if (act === 'fishGo') startFish();
+  else if (act === 'decorate') { decorMode = !decorMode; if (!decorMode) { stats.decorated++; saveStats(); checkStickers(); } showCafe(cottageRoom); }
+  else if (act === 'decorColor') { decor[cottageRoom][b.dataset.k] = b.dataset.c; store.set('decor', decor); showCafe(cottageRoom); }
+  else if (act === 'postcard') showPostcard(+b.dataset.w, b.dataset.from);
+  else if (act === 'album') showStickers(true, 'postcards');
+  else if (act === 'stickTab') showStickers(stickFromMap, b.dataset.t);
+  else if (act === 'nightMode') { nightMode = { auto: 'on', on: 'off', off: 'auto' }[nightMode]; store.set('night', nightMode); applyNight(); b.textContent = nightLabel(); }
   else if (act === 'photo') { photoScene = Math.min(worldOf(maxLevel), WORLDS.length - 1); photoSeed = 1; showPhoto(); }
   else if (act === 'photoScene') { photoScene = (photoScene + 1) % unlockedWorlds(); photoSeed++; showPhoto(); }
   else if (act === 'photoGroup') { photoGroup = !photoGroup; showPhoto(); }
@@ -2853,6 +3215,25 @@ card.addEventListener('click', e => {
   else if (act === 'bonusQuit') bonusEnd();
   if (act !== 'reset') confirmReset = false;
 });
+
+let dragF = null;
+card.addEventListener('pointerdown', e => {
+  const f = e.target.closest('.room.decor .f'); if (!f) return;
+  dragF = { el: f, room: f.closest('.room') }; f.setPointerCapture(e.pointerId); f.classList.add('drag'); e.preventDefault();
+});
+card.addEventListener('pointermove', e => {
+  if (!dragF) return;
+  const r = dragF.room.getBoundingClientRect();
+  const x = Math.max(4, Math.min(96, (e.clientX - r.left) / r.width * 100)), y = Math.max(6, Math.min(94, (e.clientY - r.top) / r.height * 100));
+  dragF.el.style.left = x + '%'; dragF.el.style.top = y + '%';
+});
+const endDrag = () => {
+  if (!dragF) return;
+  const k = dragF.room.dataset.room;
+  decor[k].pos[dragF.el.dataset.f] = [parseFloat(dragF.el.style.left), parseFloat(dragF.el.style.top)];
+  store.set('decor', decor); dragF.el.classList.remove('drag'); dragF = null;
+};
+card.addEventListener('pointerup', endDrag); card.addEventListener('pointercancel', endDrag);
 
 soundBtn.addEventListener('click', () => {
   soundOn = !soundOn; store.set('sound', soundOn);
@@ -2910,7 +3291,7 @@ function endAim(e, cancelled) {
 canvas.addEventListener('pointerup', e => endAim(e, false));
 canvas.addEventListener('pointercancel', e => endAim(e, true));
 document.addEventListener('gesturestart', e => e.preventDefault());
-document.addEventListener('touchmove', e => { if (!e.target.closest || !e.target.closest('.card, #mapscroll')) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchmove', e => { if (dragF) { e.preventDefault(); return; } if (!e.target.closest || !e.target.closest('.card, #mapscroll')) e.preventDefault(); }, { passive: false });
 
 // ---------- aim guide ----------
 function guidePoints(angle = aimAngle) {
@@ -2944,6 +3325,16 @@ function drawEmoji(ch, x, y, size, alpha = 1) {
 }
 
 function drawCell(x, y, cell, s = 1, a = 1) {
+  if (cell.c === MIRROR) {
+    ctx.globalAlpha = a;
+    const g = ctx.createRadialGradient(x - 6 * s, y - 7 * s, 2, x, y, R * s);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.45, '#bff4ff'); g.addColorStop(1, 'rgba(90,170,255,.55)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, (R - 1) * s, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.globalAlpha = 1;
+    drawEmoji('💎', x, y + 1, 18 * s, a);
+    return;
+  }
   if (cell.c === KITTY) { drawSprite(kittySprite, x, y, s, a); drawEmoji('🐱', x, y + 1, 20 * s, a); return; }
   if (cell.c === STONE) drawSprite(stoneSprite, x, y, s, a);
   else if (cell.mystery) drawSprite(mysterySprite, x, y, s, a);
@@ -2951,6 +3342,13 @@ function drawCell(x, y, cell, s = 1, a = 1) {
   if (cell.ice) drawSprite(iceSprite, x, y, s, a);
   if (cell.gift) drawEmoji('🎁', x, y + 1, 18 * s, a);
   if (cell.bolt) drawEmoji('⚡', x, y + 1, 18 * s, a);
+  if (cell.chain) {
+    ctx.globalAlpha = a * (0.6 + 0.4 * Math.sin(time * 6 + x));
+    ctx.strokeStyle = '#ffd0ef'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(x, y, (R + 1) * s, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = 1;
+    drawEmoji('💥', x, y + 1, 17 * s, a);
+  }
   if (cell.cham) {
     ctx.globalAlpha = a;
     ctx.strokeStyle = `hsl(${(time * 220) % 360}, 100%, 75%)`;
@@ -3216,6 +3614,24 @@ function draw() {
     const ballTxt = bonusMode ? '⏱ ' + Math.max(0, Math.ceil(bonusTime)) + 's' : relaxMode ? '∞ balls' : balls + (balls === 1 ? ' ball' : ' balls');
     const low = bonusMode ? bonusTime <= 5 : !relaxMode && balls <= 5;
 
+    // orb pet with its shot counter
+    const pet = activePet();
+    if (pet) {
+      const pp = petPos();
+      ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(pp.x, pp.y, 18, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#9ff0c4'; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(pp.x, pp.y, 18, -Math.PI / 2, -Math.PI / 2 + (petShots / PET_EVERY) * Math.PI * 2); ctx.stroke();
+      drawEmoji(pet.icon, pp.x, pp.y, 22);
+    }
+    if (petFx) {
+      const k2 = Math.min(1, petFx.t / 0.3);
+      ctx.globalAlpha = 1 - Math.max(0, (petFx.t - 0.3) / 0.3);
+      ctx.strokeStyle = '#c8ffe0'; ctx.lineWidth = 3; ctx.setLineDash([4, 6]);
+      ctx.beginPath(); ctx.moveTo(petFx.x0, petFx.y0); ctx.lineTo(petFx.x0 + (petFx.x1 - petFx.x0) * k2, petFx.y0 + (petFx.y1 - petFx.y0) * k2); ctx.stroke();
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+    }
+
     // undo button (one per level)
     if (canUndo() && state === 'playing') {
       const u = undoPos();
@@ -3379,6 +3795,7 @@ function update(dt) {
   if (speech) { speech.life -= dt; if (speech.life <= 0) speech = null; }
   if (cheer) { cheer.life -= dt; if (cheer.life <= 0) cheer = null; }
   for (const st of streaksFx) st.t += dt;
+  if (petFx) { petFx.t += dt; if (petFx.t > 0.6) petFx = null; }
   if (hintGuide) { hintGuide.life -= dt; if (hintGuide.life <= 0) hintGuide = null; }
   if (creature && creature.hit > 0) creature.hit = Math.max(0, creature.hit - dt);
   if (creature && creature.sleep <= 0) creature.phase += dt * 0.8;
@@ -3411,6 +3828,17 @@ function frame(now) {
   draw();
   requestAnimationFrame(frame);
 }
+
+// ---------- night colors: softer and darker late in the evening ----------
+let nightMode = store.get('night', 'auto');
+const nightLabel = () => '🌗 Night colors: ' + { auto: 'auto', on: 'on', off: 'off' }[nightMode];
+function applyNight() {
+  const h = new Date().getHours();
+  document.body.classList.toggle('night', nightMode === 'on' || (nightMode === 'auto' && (h >= 21 || h < 6)));
+}
+applyNight();
+setInterval(applyNight, 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) applyNight(); });
 
 // ---------- boot ----------
 for (let i = 0; i < 40; i++) sparkles.push({ x: Math.random() * W, y: Math.random(), r: 0.6 + Math.random() * 1.4, sp: 1 + Math.random() * 2, ph: Math.random() * 6 });
@@ -3552,6 +3980,8 @@ window.__bubby = {
   startRelax, giveHint, undoShot, canUndo, get hintGuide() { return hintGuide; }, get hintsLeft() { return hintsLeft; },
   get creature() { return creature; }, set creature(v) { creature = v; }, creaturePos, showStickers, showBackup, makeBackup, restoreBackup, get stickers() { return stickers; },
   get stats() { return stats; }, get relaxRound() { return relaxRound; }, get friends() { return friends; }, set friends(v) { friends = v; },
+  get pets() { return pets; }, showPets, showFish, showPostcard, pieceLevels, get mapPieces() { return mapPieces; }, TREASURE_BASE, skyNow, showMenu2: () => showMenu(),
+  get bumpersOn() { return bumpersOn; }, set kitOutfit(v) { kitOutfits[v[0]] = v[1]; store.set('kitOutfits', kitOutfits); },
   showPhoto, get puzzleQueue() { return puzzleQueue; }, get endlessLevel() { return endlessLevel; }, EVENT_BASE, get eventsProg() { return eventsProg; }, showWin, showMenu, HOLIDAY, set kittensSaved(v) { kittensSaved = v; store.set('kittens', v); },
 };
 })();

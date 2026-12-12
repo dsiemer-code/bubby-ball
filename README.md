@@ -58,10 +58,12 @@ After that, levels mix several twists. Every 25th level is a 🎉 party level (l
 ## The map
 Each world's map has its own scenery: a winding road with rivers, bridges, landmarks and decorations. Buttons along the bottom open:
 - 🧰 **Star chests**: every 30 stars opens a chest with 3 power-ups.
-- 🐱 **Kitten Cottage**: every kitten you rescue moves in, each with its own name and coat (60 to collect). Tap a kitten to pet it. Furniture arrives as the cottage fills up (couch, yarn, cat tree, sunny window, fish bowl, fireplace, big bed). Once 60 kittens live there, the 🌷 Garden opens for 60 more, with its own tree, flowers, fountain, slide and rainbow.
+- 🐱 **Kitten Cottage**: every kitten you rescue moves in, each with its own name and coat (60 to collect). Tap a kitten to pet it. Furniture arrives as the cottage fills up (couch, yarn, cat tree, sunny window, fish bowl, fireplace, big bed). Once 60 kittens live there, the 🌷 Garden opens for 60 more, with its own tree, flowers, fountain, slide and rainbow. Tap 🎨 Decorate to pick wall and floor colors and drag the furniture around. The 🐾 Pets tab picks your orb pet, and 🐟 Feed is a 20-second fishing game (fed kittens purr extra loud).
 - 🎀 **Closet**: dress up your cats with outfits unlocked by stars (bow, party hat, flower crown, glasses, wizard hat, crown, top hat, tiara, halo, rainbow crown).
+- 👒 **Kitten outfits**: the Closet's 🐱 Kittens tab dresses up rescued kittens, and they wear their outfits in the cottage.
 - 📸 **Photo mode** (in the Closet): a picture of your cat, or all three, in its outfit and a world's scenery. Press and hold to save, or share it.
-- 📒 **Sticker Book**: 37 stickers for things like finishing worlds, rescuing kittens, big combos, perfect levels and more.
+- 📮 **Postcards**: April, Sky and Serie send a postcard from every world you finish (see them in the Sticker Book).
+- 📒 **Sticker Book**: lots of stickers for things like finishing worlds, rescuing kittens, big combos, perfect levels and more.
 
 ## Extras
 - **Combo meter**: the golden ring around the shooter fills as you keep popping. When it's full your next shot is a free 💣.
@@ -72,6 +74,12 @@ Each world's map has its own scenery: a winding road with rivers, bridges, landm
 - ↩️ **Undo**: take back one shot per level (button on the left, or from the pause and game-over screens).
 - 🌙 **Relax mode**: endless boards with unlimited balls, and you can't lose. Start it from the menu.
 - 👑 **Boss creatures**: on boss levels a little creature drifts back and forth and bounces your shots away. Pop 6 or more at once and it gets dizzy and naps for 2 shots.
+- 🐣 **Orb pets**: eggs turn up on kitten rescue levels and hatch after 3 more levels. Your pet rides along and pops an orb every 10 shots.
+- 💥 **Bubble bombs** (from level 63): pop one and it pops everything around it, setting off any bubble bombs next to it.
+- 💎 **Crystal bumpers** (from level 72): shots bounce off them like a pinball.
+- 📜 **Treasure maps**: each world hides 3 map pieces in its levels. Find all 3 and a ❌ appears on the map: a secret treasure level full of gifts.
+- 🌦️ **Map weather**: the map follows the real time of day (morning sun, evening glow, fireflies at night) with the odd rainy day.
+- 🌗 **Night colors**: softer, darker colors after 9pm (auto, on or off in the menu).
 - 🧩 **Puzzle levels**: about one level in ten is a small brain teaser with a set number of balls, and you can see which orbs are coming up.
 - 💗 **Buddy friendship**: the more levels you finish with a cat, the closer you get (up to 5 hearts). Each heart adds something: sweet new lines, cheers at the start, a happy dance when you win, a golden name tag, and Best Friend status.
 - 🎉 **Holiday events**: during each holiday, 10 special themed levels (a Christmas tree board, hearts, clovers, pumpkins) from the menu, with a prize and a unique sticker for finishing. New every year.

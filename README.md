@@ -71,6 +71,9 @@ Each world's map has its own scenery: a winding road with rivers, bridges, landm
 - **Bonus rounds**: after each world's boss level, 30 seconds of popping with unlimited balls for extra power-ups.
 - **Music**: a soft tune for each world (toggle in ⚙️ Settings or the pause screen).
 - 📖 **Guide book**: explains every orb, power-up, buddy, level type and cottage feature with pictures (from the menu).
+- 🎒 **Kitten adventures**: in the cottage's Trips tab, send up to 3 kittens on a little trip. They come home after 3 levels with a souvenir for the shelf (12 to find) and a short travel story.
+- 🫙 **Wish jar**: every orb popped adds a sparkle. A full jar (600 orbs) grants a wish: a new piece of furniture (piano, teddy bear, clock, play tent, ducks…), a sparkly golden, pink, lavender or mint coat for a kitten, or a bag of power-ups.
+- 😽 **Tap the cats**: April, Sky and Serie on the menu wiggle, purr and say something sweet when tapped.
 - ✨ **What's new**: after each update a short card shows what changed (see it again in ⚙️ Settings).
 - ⚙️ **Settings**: music, sounds, night colors, backup and reset live in one page.
 - 💡 **Hints**: tap your buddy cat for a hint (3 per level). She shows a glowing path to a good shot.

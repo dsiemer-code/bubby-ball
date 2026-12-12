@@ -445,7 +445,7 @@ const STONE = -1;
 const KITTY = -2;             // a trapped kitten (rescue levels)
 const MIRROR = -3;            // a crystal bumper: shots bounce off it
 const MAX_LEVEL = 500;
-const BUILD = '19';   // keep in sync with version.txt
+const BUILD = '20';   // keep in sync with version.txt
 
 const PALETTE = [
   { core: '#ffe14d', glow: '#ffd21f', dark: '#d99a00' }, // golden
@@ -1753,7 +1753,6 @@ function shoot() {
 }
 
 function hitTest(x, y) {
-  if (y - R <= gridTop()) return true;
   const rGuess = Math.round((y - gridTop() - R) / ROW_H);
   for (let r = Math.max(0, rGuess - 2); r <= Math.min(grid.length - 1, rGuess + 2); r++) {
     const cy = cellY(r);
@@ -1772,6 +1771,8 @@ function stepBall(b, h) {
   b.x += b.vx * h; b.y += b.vy * h;
   if (b.x < R) { b.x = 2 * R - b.x; b.vx = Math.abs(b.vx); }
   else if (b.x > W - R) { b.x = 2 * (W - R) - b.x; b.vx = -Math.abs(b.vx); }
+  // the ceiling is a wall too: shots bounce off it (fire still burns all the way up)
+  if (b.power !== 'fire') { const top = gridTop(); if (b.y - R < top && b.vy < 0) { b.y = 2 * (top + R) - b.y; b.vy = Math.abs(b.vy); b.ceil = (b.ceil || 0) + 1; } }
   if (creature && b.power !== 'fire' && creature.sleep <= 0) {
     const c = creaturePos(), dx = b.x - c.x, dy = b.y - c.y, d = Math.hypot(dx, dy), min = R + CREATURE_R;
     if (d < min && d > 0) {
@@ -1817,7 +1818,8 @@ function updateProjectile(dt) {
       tone(320, 0.14, 'triangle', 0.08, 260);
       if (Math.random() < 0.5) say(['Hey!', 'Move it!', 'Shoo!', 'Boing!'][Math.floor(Math.random() * 4)], true);
     }
-    if (p.y > shooterY + R * 2 && p.vy > 0) { projectile = null; showToast('Bounced away!'); finishShot(false, p.x, shooterY, 0); return; }
+    if (p.ceil && p.ceil !== p.ceilSeen) { p.ceilSeen = p.ceil; tone(620, 0.06, 'sine', 0.05, 120); }
+    if (p.y > shooterY + R * 2 && p.vy > 0) { projectile = null; showToast(p.bounced ? 'Bounced away!' : 'Missed!'); finishShot(false, p.x, shooterY, 0); return; }
     if (hitTest(p.x, p.y)) { place(p); projectile = null; return; }
   }
 }
@@ -2923,7 +2925,7 @@ function showGuide(tab = guideTab) {
   const P = PALETTE.map(p => p.core);
   let body = '';
   if (tab === 'basics') body = [
-    gItem(orbIcon('👆', P[1]), 'Aim and shoot', 'Drag your finger to aim, then let go to shoot. Shots bounce off the walls, so try bank shots!'),
+    gItem(orbIcon('👆', P[1]), 'Aim and shoot', 'Drag your finger to aim, then let go to shoot. Shots bounce off the walls and the ceiling, so try bank shots!'),
     gItem(orbIcon('🫧', P[3]), 'Match 3', 'Shoot an orb into a group of the same color. Three or more together pop!'),
     gItem(orbIcon('⬇️', P[5]), 'Drop them', "Orbs that aren't hanging from anything fall down. Dropping big bunches scores lots of points."),
     gItem(orbIcon('🔄', P[0]), 'Swap', 'Tap your orb (or the little one beside it) to swap which color you shoot next.'),
@@ -3167,6 +3169,7 @@ const WHATS_NEW = {
   16: [['📖', 'Guide book', 'Everything in the game explained, from the menu.'], ['⚙️', 'Settings', 'Music, sounds, night colors and backup are all in one place now.'],
        ['🐱', 'A living cottage', 'Kittens wander, nap, play with the yarn and groom each other.'], ['🤗', 'Personalities', 'Every kitten is sleepy, playful, shy, hungry, cuddly, curious, chatty or silly.'],
        ['🖼️', 'Story scenes', 'A picture-book scene when you arrive in (and leave) each world.'], ['🐣', 'More holidays', 'Easter, Thanksgiving and a cozy winter theme.']],
+  20: [['↕️', 'Ceiling bounces', 'Shots now bounce off the ceiling too, just like the walls. Great for sneaky trick shots! The aim line shows the bounce.']],
   19: [['🔧', 'Swap fix', 'Tapping the swap ball no longer opens the cottage by mistake. Sorry about that!']],
   18: [['🎒', 'Kitten adventures', 'Send kittens on little trips from the 🎒 Trips tab. They come home with souvenirs and stories!'],
        ['🫙', 'Wish jar', 'Popping orbs fills a wish jar in the cottage. Your first wish is ready now!'],

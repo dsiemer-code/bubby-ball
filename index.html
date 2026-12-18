@@ -455,7 +455,7 @@ const STONE = -1;
 const KITTY = -2;             // a trapped kitten (rescue levels)
 const MIRROR = -3;            // a crystal bumper: shots bounce off it
 const MAX_LEVEL = 500;
-const BUILD = '22';   // keep in sync with version.txt
+const BUILD = '23';   // keep in sync with version.txt
 
 const PALETTE = [
   { core: '#ffe14d', glow: '#ffd21f', dark: '#d99a00' }, // golden
@@ -3220,6 +3220,7 @@ const WHATS_NEW = {
   16: [['📖', 'Guide book', 'Everything in the game explained, from the menu.'], ['⚙️', 'Settings', 'Music, sounds, night colors and backup are all in one place now.'],
        ['🐱', 'A living cottage', 'Kittens wander, nap, play with the yarn and groom each other.'], ['🤗', 'Personalities', 'Every kitten is sleepy, playful, shy, hungry, cuddly, curious, chatty or silly.'],
        ['🖼️', 'Story scenes', 'A picture-book scene when you arrive in (and leave) each world.'], ['🐣', 'More holidays', 'Easter, Thanksgiving and a cozy winter theme.']],
+  23: [['🎯', 'Easier-to-see aim line', 'The aim line is bigger and brighter with a glowing trail, and a dashed circle shows exactly where your orb will land.']],
   22: [['🐾', 'Walking kittens', 'Kittens in the cottage and garden really walk now: little steps, a waddle and a swishing tail!']],
   21: [['🐈', 'Full-body cats', 'April, Sky, Serie, every buddy and every kitten now have whole bodies, with paws, tails and their own markings!']],
   20: [['↕️', 'Ceiling bounces', 'Shots now bounce off the ceiling too, just like the walls. Great for sneaky trick shots! The aim line shows the bounce.']],
@@ -4043,7 +4044,7 @@ function guidePoints(angle = aimAngle) {
   for (let i = 0; i < 600; i++) {
     stepBall(b, h);
     if (b.y > shooterY + R * 2) break;
-    if (fire ? b.y - R <= Math.max(gridTop(), 0) : hitTest(b.x, b.y)) break;
+    if (fire ? b.y - R <= Math.max(gridTop(), 0) : hitTest(b.x, b.y)) { pts.end = [b.x, b.y]; break; }
     if (i % 4 === 0) pts.push([b.x, b.y]);
   }
   return pts;
@@ -4235,11 +4236,26 @@ function draw() {
   if (state === 'playing' && aiming === true && !projectile) {
     const pts = guidePoints();
     const col = armed === 'fire' ? '#ff9a1f' : armed === 'bomb' ? '#ffcf5a' : armed === 'rainbow' ? '#ffffff' : armed === 'paw' ? '#ffc4e6' : PALETTE[current].core;
+    // a soft light trail under the dots so the line shows up on any background
+    if (pts.length > 1) {
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(shooterX, shooterY); pts.forEach(([x, y]) => ctx.lineTo(x, y)); if (pts.end) ctx.lineTo(pts.end[0], pts.end[1]);
+      ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 11; ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.restore();
+    }
     pts.forEach(([x, y], i) => {
-      ctx.globalAlpha = Math.max(0.15, 1 - i / pts.length * 0.8);
-      ctx.fillStyle = col;
-      ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = Math.max(0.7, 1 - i / pts.length * 0.3);
+      ctx.fillStyle = col; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(x, y, 5.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     });
+    // where the orb will land
+    if (pts.end) {
+      const [ex, ey] = pts.end;
+      ctx.globalAlpha = 0.3; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(ex, ey, R - 1, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.95; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.arc(ex, ey, R - 1, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    }
     ctx.globalAlpha = 1;
   }
 

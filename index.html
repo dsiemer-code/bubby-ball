@@ -400,6 +400,8 @@
   .dance { display: inline-block; animation: dance 1s ease-in-out infinite; margin: 2px 0; }
   .dance svg { display: block; }
   @keyframes dance { 0%,100% { transform: translateY(0) rotate(0) } 25% { transform: translateY(-12px) rotate(-12deg) } 50% { transform: translateY(0) rotate(0) scaleX(-1) } 75% { transform: translateY(-12px) rotate(12deg) scaleX(-1) } }
+  .room.big { height: 380px; }
+  .room.big::before { height: 34%; }
   .room.garden { background: linear-gradient(180deg, #9fd8ff 0 45%, #7cc66a 45% 100%); }
   .room.garden::before { background: none; }
   .room.garden .empty { color: #2f6a2a; }
@@ -455,7 +457,7 @@ const STONE = -1;
 const KITTY = -2;             // a trapped kitten (rescue levels)
 const MIRROR = -3;            // a crystal bumper: shots bounce off it
 const MAX_LEVEL = 500;
-const BUILD = '23';   // keep in sync with version.txt
+const BUILD = '24';   // keep in sync with version.txt
 
 const PALETTE = [
   { core: '#ffe14d', glow: '#ffd21f', dark: '#d99a00' }, // golden
@@ -2602,6 +2604,10 @@ const FURNITURE = [
   [30, '🪟', 'sunny window', 30, 26, 46], [40, '🐠', 'fish bowl', 62, 52, 28], [50, '🔥', 'cozy fireplace', 8, 52, 34], [60, '🛏️', 'big comfy bed', 72, 76, 44],
 ];
 const KIT_SPOTS = [[18, 70], [42, 62], [60, 80], [86, 30], [32, 44], [76, 70]];
+// at 30 kittens the cottage grows to twice its size: a taller room with a much bigger floor and room for more kittens
+const BIG_AT = 30, BIG_WALL = 34;
+const bigY = y => y < 58 ? y * BIG_WALL / 58 : BIG_WALL + (y - 58) * (100 - BIG_WALL) / 42;
+const BIG_SPOTS = [[18, 62], [42, 56], [60, 74], [86, 22], [30, 84], [76, 60], [12, 90], [50, 88], [88, 84], [34, 46], [66, 44], [22, 74], [80, 72], [56, 62]];
 // the garden opens once the cottage is full: 60 more kittens, counted from the total
 const GARDEN_ITEMS = [
   [60, '🌳', 'big tree', 12, 30, 60], [65, '🌷', 'tulips', 30, 82, 26], [70, '🦋', 'butterflies', 52, 22, 22], [80, '🪺', 'bird nest', 14, 14, 22],
@@ -2627,21 +2633,22 @@ function seasonNow() {
   const m = new Date().getMonth() + 1;
   return m >= 3 && m <= 5 ? 'spring' : m <= 8 && m >= 6 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter';
 }
-function seasonLayer(garden, have, dc) {
+function seasonLayer(garden, have, dc, Y = y => y, posOf = null) {
   const S = SEASONS[seasonNow()];
   let h = '';
   if (garden && S.tint) h += `<i class="sground" style="top:45%;background:linear-gradient(180deg, ${S.tint}, ${S.tint.replace(/[\d.]+\)$/, m => (parseFloat(m) * 0.6) + ')')})"></i>`;
   if (garden && S.sky) h += `<i class="sground" style="top:0;height:45%;background:${S.sky}"></i>`;
-  for (const [e, x, y, sz] of S[garden ? 'garden' : 'cottage']) h += `<span class="sitem" style="left:${x}%;top:${y}%;font-size:${sz}px">${e}</span>`;
-  if (HOLIDAY) h += `<span class="sitem" style="left:${garden ? 28 : 46}%;top:${garden ? 62 : 32}%;font-size:24px">${HOLIDAY.deco[0]}</span>`;
+  for (const [e, x, y, sz] of S[garden ? 'garden' : 'cottage']) h += `<span class="sitem" style="left:${x}%;top:${Y(y)}%;font-size:${sz}px">${e}</span>`;
+  if (HOLIDAY) h += `<span class="sitem" style="left:${garden ? 28 : 46}%;top:${garden ? 62 : Y(32)}%;font-size:24px">${HOLIDAY.deco[0]}</span>`;
   const drift = (n, big) => Array.from({ length: n }, (_, i) => `<i class="sflake" style="left:${(Math.random() * 100).toFixed(0)}%;font-size:${big ? 10 + Math.random() * 7 : 6 + Math.random() * 3}px;animation-duration:${(big ? 5 + Math.random() * 5 : 2.5 + Math.random() * 2).toFixed(1)}s;animation-delay:-${(Math.random() * 9).toFixed(1)}s">${S.fall[i % S.fall.length]}</i>`).join('');
   if (S.fall.length) {
     if (garden) h += `<div class="sfall">${drift(12, true)}</div>`;
     else if (have.some(f => f[1] === '🪟')) {
       // the weather shows through the window, and winter frosts its corners
-      const [x, y] = dc.pos['🪟'] || [30, 26];
+      const [x, y] = posOf ? posOf('🪟', 30, 26) : dc.pos['🪟'] || [30, 26];
       h += `<div class="sfall win" style="left:${x}%;top:${y}%">${drift(5, false)}</div>`;
-      if (seasonNow() === 'winter') h += `<span class="sitem" style="left:${x - 5}%;top:${y - 9}%;font-size:12px">❄️</span><span class="sitem" style="left:${x + 5}%;top:${y + 8}%;font-size:10px">❄️</span>`;
+      const fy = posOf ? 0.5 : 1;
+      if (seasonNow() === 'winter') h += `<span class="sitem" style="left:${x - 5}%;top:${y - 9 * fy}%;font-size:12px">❄️</span><span class="sitem" style="left:${x + 5}%;top:${y + 8 * fy}%;font-size:10px">❄️</span>`;
     }
   }
   return h;
@@ -2741,31 +2748,34 @@ function showCafe(roomKey = cottageRoom) {
     if (j < n) { const k = kittenDef(i); grid += `<div data-act="pet" data-i="${i}">${buddySVG(k, 46)}<span>${k.name}</span><i class="trait">${onTrip(i) ? '🎒' : traitOf(i).icon}</i></div>`; }
     else grid += `<div><span class="q">?</span><span style="opacity:.4">???</span></div>`;
   }
-  const items = garden ? GARDEN_ITEMS : FURNITURE, spots = garden ? GARDEN_SPOTS : KIT_SPOTS;
+  const big = !garden && kittensSaved >= BIG_AT;
+  const items = garden ? GARDEN_ITEMS : FURNITURE, spots = garden ? GARDEN_SPOTS : big ? BIG_SPOTS : KIT_SPOTS;
   const total = Math.min(kittensSaved, HOME_SIZE);
   const have = items.filter(f => total >= f[0]), nextF = items.find(f => total < f[0]);
   const dk = garden ? 'garden' : 'cottage', dc = decor[dk];
   const wishHave = WISH_ITEMS.filter(x => x.room === dk && wishes.items.includes(x.e)).map(x => [0, x.e, x.name, x.x, x.y, x.s]);
   have.push(...wishHave);
-  let room = have.map(f => { const [x, y] = dc.pos[f[1]] || [f[3], f[4]]; return `<span class="f" data-f="${f[1]}" style="left:${x}%;top:${y}%;font-size:${f[5]}px">${f[1]}</span>`; }).join('');
+  // the big cottage keeps its own furniture spots; until moved there, things spread out from where they sat in the small room
+  const posOf = (e, x0, y0) => { if (!big) return dc.pos[e] || [x0, y0]; if (dc.posBig && dc.posBig[e]) return dc.posBig[e]; const [x, y] = dc.pos[e] || [x0, y0]; return [x, +bigY(y).toFixed(1)]; };
+  let room = have.map(f => { const [x, y] = posOf(f[1], f[3], f[4]); return `<span class="f" data-f="${f[1]}" style="left:${x}%;top:${y}%;font-size:${Math.round(f[5] * (big ? 1.2 : 1))}px">${f[1]}</span>`; }).join('');
   const homeKits = Array.from({ length: n }, (_, j) => from + j).filter(i => !onTrip(i));
   for (let j = 0; j < Math.min(homeKits.length, spots.length); j++) {
     const [x, y] = spots[j], i = homeKits[j];
     room += `<span class="rk" data-act="pet" data-i="${i}" style="left:${x}%;top:${y}%;z-index:${2 + y}"><span class="bod">${buddySVG(kittenDef(i), 40)}</span></span>`;
   }
-  room = seasonLayer(garden, have, dc) + room;
+  room = seasonLayer(garden, have, dc, big ? bigY : undefined, big ? posOf : null) + room;
   if (!n) room += `<span class="empty">${garden ? 'The garden is waiting for kittens!' : "It's a little empty… rescue some kittens!"}</span>`;
   const gardenOpen = kittensSaved >= CAFE_SIZE;
   showOverlay(`
     <h2>${garden ? '🌷 Kitten Garden' : '🏡 Kitten Cottage'}</h2>
     ${homeTabs(garden ? 'garden' : 'cottage')}
-    <div class="room ${garden ? 'garden' : ''} ${decorMode ? 'decor' : ''}" data-room="${dk}" style="background:linear-gradient(180deg, ${dc.wall} 0 ${garden ? 45 : 58}%, ${dc.floor} ${garden ? 45 : 58}% 100%)">${room}</div>
+    <div class="room ${garden ? 'garden' : ''} ${big ? 'big' : ''} ${decorMode ? 'decor' : ''}" data-room="${dk}" style="background:linear-gradient(180deg, ${dc.wall} 0 ${garden ? 45 : big ? BIG_WALL : 58}%, ${dc.floor} ${garden ? 45 : big ? BIG_WALL : 58}% 100%)">${room}</div>
     ${decorMode ? `<div class="swatches"><b>${garden ? 'Sky' : 'Walls'}</b>${WALLS[dk].map(c => `<button data-act="decorColor" data-k="wall" data-c="${c}" style="background:${c}" class="${c === dc.wall ? 'sel' : ''}"></button>`).join('')}</div>
       <div class="swatches"><b>${garden ? 'Grass' : 'Floor'}</b>${FLOORS[dk].map(c => `<button data-act="decorColor" data-k="floor" data-c="${c}" style="background:${c}" class="${c === dc.floor ? 'sel' : ''}"></button>`).join('')}</div>
       <p class="progtxt">Drag the furniture to move it around.</p>` : ''}
     ${decorMode ? '' : jarHTML()}
     ${have.length ? `<button class="btn alt" data-act="decorate" style="font-size:15px;padding:8px">${decorMode ? '✅ Done decorating' : '🎨 Decorate'}</button>` : ''}
-    <p class="progtxt">${SEASONS[seasonNow()].icon} ${SEASONS[seasonNow()].name} · ${n} of ${size} kittens${kittensSaved > HOME_SIZE && garden ? ` · ${kittensSaved - HOME_SIZE} more visiting friends` : ''}${nextF ? ` · ${nextF[1]} ${nextF[2]} at ${nextF[0]}` : ''}</p>
+    <p class="progtxt">${SEASONS[seasonNow()].icon} ${SEASONS[seasonNow()].name} · ${n} of ${size} kittens${kittensSaved > HOME_SIZE && garden ? ` · ${kittensSaved - HOME_SIZE} more visiting friends` : ''}${nextF ? ` · ${nextF[1]} ${nextF[2]} at ${nextF[0]}` : ''}${!garden && !big ? ` · 🏡 the cottage doubles in size at ${BIG_AT}` : ''}</p>
     <p style="font-size:14px" id="kitline">${n ? 'Tap a kitten to pet it and see what it\'s up to! 💗' : garden ? 'Kittens you rescue from now on play out here.' : 'Every kitten you rescue on 🐱 levels comes to live here.'}</p>
     <div class="cafe">${grid}</div>
     ${backToMapBtn()}`);
@@ -2830,7 +2840,8 @@ function startRoomLife() {
   const room = card.querySelector('.room');
   if (!room || decorMode) return;
   const garden = room.classList.contains('garden');
-  const floor = garden ? [54, 88] : [68, 88];
+  const big = room.classList.contains('big');
+  const floor = garden ? [54, 88] : big ? [42, 92] : [68, 88];
   const kits = [...room.querySelectorAll('.rk')].map(el => ({ el, i: +el.dataset.i, x: parseFloat(el.style.left), y: parseFloat(el.style.top), busy: 1 + Math.floor(Math.random() * 3), mode: 'sit' }));
   if (!kits.length) return;
   const furn = () => [...room.querySelectorAll('.f')].map(f => ({ e: f.dataset.f, el: f, x: parseFloat(f.style.left), y: parseFloat(f.style.top) }));
@@ -2875,7 +2886,7 @@ function startRoomLife() {
       const spots = items.filter(f => NAP.includes(f.e));
       const fire = seasonNow() === 'winter' && spots.find(f => f.e === '🔥');
       const s = fire && Math.random() < 0.6 ? fire : spots.length && Math.random() < 0.8 ? spots[Math.floor(Math.random() * spots.length)] : null;
-      const secs = s ? moveTo(k, s.x + (Math.random() - 0.5) * 8, s.y - 6) : 0;
+      const secs = s ? moveTo(k, s.x + (Math.random() - 0.5) * 8, s.y - (big ? 3 : 6)) : 0;
       k.mode = 'nap'; k.busy = 5 + Math.floor(Math.random() * 6);
       later(secs, () => { if (k.mode !== 'nap') return; k.el.classList.add('nap'); const z = document.createElement('span'); z.className = 'zz'; z.textContent = '💤'; k.el.appendChild(z); });
     }
@@ -3005,7 +3016,7 @@ function showGuide(tab = guideTab) {
     gItem(orbIcon('🌦️', P[1]), 'Map weather', 'The map follows the real time of day: sunrise in the morning, fireflies at night, and the odd rainy day.'),
   ].join('');
   else if (tab === 'home') body = [
-    gItem(orbIcon('🏡', P[5]), 'Kitten Cottage', 'Kittens you rescue move into the cottage. New furniture arrives as more kittens move in. Tap a kitten to pet it!'),
+    gItem(orbIcon('🏡', P[5]), 'Kitten Cottage', 'Kittens you rescue move into the cottage. New furniture arrives as more kittens move in, and at 30 kittens the cottage grows to twice its size. Tap a kitten to pet it!'),
     gItem(orbIcon('🌷', P[3]), 'Kitten Garden', 'Once the cottage is full (60 kittens), new kittens play out in the garden.'),
     gItem(orbIcon('🤗', P[6]), 'Personalities', 'Every kitten has its own personality: ' + TRAITS.map(t => t.icon + ' ' + t.name.toLowerCase()).join(', ') + '. Watch what they get up to!'),
     gItem(orbIcon('🍂', P[5]), 'Seasons', 'The cottage and garden follow the real seasons: blossoms in spring, sunshine in summer, falling leaves in autumn and snow in winter. In winter the kittens love to nap by the fire.'),
@@ -3220,6 +3231,7 @@ const WHATS_NEW = {
   16: [['📖', 'Guide book', 'Everything in the game explained, from the menu.'], ['⚙️', 'Settings', 'Music, sounds, night colors and backup are all in one place now.'],
        ['🐱', 'A living cottage', 'Kittens wander, nap, play with the yarn and groom each other.'], ['🤗', 'Personalities', 'Every kitten is sleepy, playful, shy, hungry, cuddly, curious, chatty or silly.'],
        ['🖼️', 'Story scenes', 'A picture-book scene when you arrive in (and leave) each world.'], ['🐣', 'More holidays', 'Easter, Thanksgiving and a cozy winter theme.']],
+  24: [['🏡', 'A bigger cottage', 'Once you rescue 30 kittens, the Kitten Cottage doubles in size, with a big floor and room for up to 14 kittens to play at once.']],
   23: [['🎯', 'Easier-to-see aim line', 'The aim line is bigger and brighter with a glowing trail, and a dashed circle shows exactly where your orb will land.']],
   22: [['🐾', 'Walking kittens', 'Kittens in the cottage and garden really walk now: little steps, a waddle and a swishing tail!']],
   21: [['🐈', 'Full-body cats', 'April, Sky, Serie, every buddy and every kitten now have whole bodies, with paws, tails and their own markings!']],
@@ -3752,6 +3764,7 @@ function levelClear() {
     ${got.length ? `<p>You earned:</p><div class="reward">${got.map(k => `<div><span class="ic">${POWERS[k].icon}</span><span class="nm">${POWERS[k].name}</span></div>`).join('')}</div>`
       : special ? '' : `<p class="progtxt">Beat your best stars to win another power-up.</p>`}
     ${newKits.length ? `<div class="newkits">${newKits.map(k => buddySVG(k, 44)).join('')}</div><p class="progtxt">${listNames(newKits.map(k => k.name))} ${newKits[0] && kitsFrom >= CAFE_SIZE ? 'moved into the Garden!' : 'joined the Kitten Cottage!'}</p>` : ''}
+    ${kitsFrom < BIG_AT && kittensSaved >= BIG_AT ? `<div class="unlock"><span style="font-size:34px">🏡</span><span><b>The Kitten Cottage grew!</b><br>It's twice as big now, with room for more kittens to play.</span></div>` : ''}
     ${newBuds.map(b => `<div class="unlock"><span class="av">${buddySVG(b, 48)}</span><span><b>New buddy: ${b.name}!</b><br>${b.desc}</span></div>`).join('')}
     ${newOutfits.map(o => `<div class="unlock"><span style="font-size:34px">${o.icon}</span><span><b>New outfit: ${o.name}!</b><br>Dress up your cat in the 🎀 Closet on the map.</span></div>`).join('')}
     ${newStickers.map(st => `<div class="unlock"><span style="font-size:34px">${st.icon}</span><span><b>New sticker: ${st.name}!</b><br>${st.desc}. See it in your 📒 Sticker Book.</span></div>`).join('')}
@@ -3972,7 +3985,8 @@ card.addEventListener('pointermove', e => {
 const endDrag = () => {
   if (!dragF) return;
   const k = dragF.room.dataset.room;
-  decor[k].pos[dragF.el.dataset.f] = [parseFloat(dragF.el.style.left), parseFloat(dragF.el.style.top)];
+  const slot = dragF.room.classList.contains('big') ? (decor[k].posBig = decor[k].posBig || {}) : decor[k].pos;
+  slot[dragF.el.dataset.f] = [parseFloat(dragF.el.style.left), parseFloat(dragF.el.style.top)];
   store.set('decor', decor); dragF.el.classList.remove('drag'); dragF = null;
 };
 card.addEventListener('pointerup', endDrag); card.addEventListener('pointercancel', endDrag);

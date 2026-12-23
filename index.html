@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Bubby Ball">
-<meta name="theme-color" content="#1b1240">
+<meta name="theme-color" content="#5a48c8">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -20,7 +20,7 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; height: 100%; overflow: hidden;
-    background: #140c33;
+    background: #5a48c8;
     font-family: -apple-system, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
     color: #fff;
     -webkit-user-select: none; user-select: none;
@@ -33,7 +33,7 @@
     flex: 0 0 auto;
     padding: calc(var(--sat) + 8px) 14px 8px;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    background: linear-gradient(180deg, rgba(20,12,51,.95), rgba(20,12,51,.6));
+    background: linear-gradient(180deg, #6a52d8, #7d66e6);
     z-index: 2;
   }
   .stat { display: flex; flex-direction: column; align-items: center; min-width: 64px; }
@@ -49,7 +49,7 @@
   #overlay {
     position: absolute; inset: 0; z-index: 5;
     display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(ellipse at 50% 40%, rgba(60,30,120,.75), rgba(10,6,30,.92));
+    background: radial-gradient(ellipse at 50% 40%, rgba(120,90,220,.72), rgba(60,40,150,.88));
     backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
     transition: opacity .25s;
   }
@@ -91,7 +91,7 @@
   #powerbar {
     flex: 0 0 auto; display: flex; justify-content: center; gap: 6px;
     padding: 8px 10px var(--padb, calc(var(--sab) + 10px));
-    background: linear-gradient(0deg, rgba(20,12,51,.95), rgba(20,12,51,.6));
+    background: linear-gradient(0deg, #6a52d8, #7d66e6);
     z-index: 2;
   }
   .pw {
@@ -146,7 +146,7 @@
   #map.hidden { opacity: 0; pointer-events: none; }
   #map.hidden *, #overlay.hidden * { pointer-events: none !important; }   /* a hidden screen must never catch taps meant for the game */
   #mapbar { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 8px 10px;
-    background: rgba(10,6,30,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    background: rgba(90,72,200,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   #mapbar .wt { flex: 1; text-align: center; line-height: 1.15; }
   #mapbar .wt b { display: block; font-size: 18px; font-weight: 900; }
   #mapbar .wt span { font-size: 12px; opacity: .75; }
@@ -184,7 +184,7 @@
     box-shadow: 0 4px 0 rgba(0,0,0,.25); text-shadow: 0 1px 0 rgba(0,0,0,.4); }
   .sign .big { display: block; font-size: 40px; text-align: center; margin: -2px 0 2px; }
   #mapfoot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 8px; padding: 18px 10px 10px;
-    background: linear-gradient(0deg, rgba(10,6,30,.85), rgba(10,6,30,0)); pointer-events: none; }
+    background: linear-gradient(0deg, rgba(90,72,200,.85), rgba(90,72,200,0)); pointer-events: none; }
   .fbtn { pointer-events: auto; position: relative; flex: 0 1 100px; min-width: 0; border: 0; border-radius: 18px; padding: 8px 6px; font: inherit; color: #fff;
     background: rgba(255,255,255,.16); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; flex-direction: column; align-items: center; }
   .fbtn .ic { font-size: 24px; line-height: 1.1; }
@@ -356,8 +356,8 @@
   #mapsky { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
   #mapsky.morning { background: linear-gradient(160deg, rgba(255,236,170,.28), rgba(255,236,170,0) 55%); }
   #mapsky.evening { background: linear-gradient(180deg, rgba(255,140,70,.26), rgba(150,60,140,.18)); }
-  #mapsky.night { background: rgba(8,8,40,.42); }
-  #mapsky.rain { background-color: rgba(60,80,110,.22); }
+  #mapsky.night { background: linear-gradient(180deg, rgba(120,90,220,.2), rgba(255,150,200,.1)); }
+  #mapsky.rain { background-color: rgba(120,150,200,.12); }
   #mapsky .beams { position: absolute; inset: -20%; background: repeating-linear-gradient(115deg, rgba(255,250,210,.13) 0 40px, transparent 40px 110px); animation: beams 6s ease-in-out infinite alternate; }
   @keyframes beams { from { opacity: .4 } to { opacity: 1 } }
   #mapsky .ff { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff7a0; box-shadow: 0 0 10px 3px rgba(255,240,120,.7); animation: ff ease-in-out infinite alternate; }
@@ -457,7 +457,7 @@ const STONE = -1;
 const KITTY = -2;             // a trapped kitten (rescue levels)
 const MIRROR = -3;            // a crystal bumper: shots bounce off it
 const MAX_LEVEL = 500;
-const BUILD = '24';   // keep in sync with version.txt
+const BUILD = '25';   // keep in sync with version.txt
 
 const PALETTE = [
   { core: '#ffe14d', glow: '#ffd21f', dark: '#d99a00' }, // golden
@@ -488,34 +488,34 @@ const SHAPES = ['heart', 'v', 'columns', 'wave', 'split', 'arch'];
 
 // Ten worlds of 50 levels. Each has its own colors, a twist it loves, and a bit of story.
 const WORLDS = [
-  { name: 'Sunny Meadow',    icon: '🌼', bg: ['#1a2a5a', '#2a4f7a', '#3c7a5a'], blobs: ['#ffd84a', '#ff6fae', '#7dff9a'], feat: [],
+  { name: 'Sunny Meadow',    icon: '🌼', bg: ['#4fb0f5', '#8fd4ff', '#86d87e'], blobs: ['#ffd84a', '#ff6fae', '#7dff9a'], feat: [],
     intro: 'April, Sky and Serie found a trail of glowing orbs in the meadow. Where does it lead? Let\'s pop our way along and find out!',
     outro: 'The orb trail keeps going… all the way into a sparkly cave!' },
-  { name: 'Crystal Caves',   icon: '💎', bg: ['#0b1634', '#12345c', '#1a5a7a'], blobs: ['#6fe8ff', '#ffffff', '#4f7bff'], feat: ['ice'],
+  { name: 'Crystal Caves',   icon: '💎', bg: ['#36a6d6', '#6fd0ea', '#b4ecf4'], blobs: ['#6fe8ff', '#ffffff', '#4f7bff'], feat: ['ice'],
     intro: 'Brrr! The Crystal Caves are full of frozen orbs. April\'s sunny warmth will come in handy here.',
     outro: 'Serie spotted something shiny way up on the mountains…' },
-  { name: 'Rocky Mountains', icon: '⛰️', bg: ['#1c1a2e', '#3a3550', '#5a4a5e'], blobs: ['#c9b6ff', '#ffb070', '#ffffff'], feat: ['stone'],
+  { name: 'Rocky Mountains', icon: '⛰️', bg: ['#6f9ee6', '#a6c4f2', '#e2c8ae'], blobs: ['#c9b6ff', '#ffb070', '#ffffff'], feat: ['stone'],
     intro: 'The Rocky Mountains are piled high with stones. Serie is ready to smash some rocks!',
     outro: 'Uh oh… dark clouds are rolling in over the peaks.' },
-  { name: 'Stormy Skies',    icon: '⛈️', bg: ['#0f1426', '#1f2a48', '#34406a'], blobs: ['#ffe14d', '#6fc3ff', '#b57bff'], feat: ['bolt', 'wind'],
+  { name: 'Stormy Skies',    icon: '⛈️', bg: ['#5592ec', '#8ab8f8', '#c8dcff'], blobs: ['#ffe14d', '#6fc3ff', '#b57bff'], feat: ['bolt', 'wind'],
     intro: 'Thunder and wind! Hold on to your whiskers in the Stormy Skies.',
     outro: 'The storm blew the cats all the way to a colorful jungle!' },
-  { name: 'Rainbow Jungle',  icon: '🌴', bg: ['#0c261b', '#155a3a', '#2a7a3a'], blobs: ['#ff6fae', '#ffd84a', '#b57bff'], feat: ['cham'],
+  { name: 'Rainbow Jungle',  icon: '🌴', bg: ['#2fb88e', '#6ed89a', '#c4ee86'], blobs: ['#ff6fae', '#ffd84a', '#b57bff'], feat: ['cham'],
     intro: 'In the Rainbow Jungle the orbs keep changing color. Sneaky chameleons!',
     outro: 'Sky sniffs the air. Something sweet is nearby…' },
-  { name: 'Candy Castle',    icon: '🍭', bg: ['#3a1240', '#6a2a6a', '#9a4a8a'], blobs: ['#ff9fd0', '#7dffd2', '#ffe680'], feat: ['gift'],
+  { name: 'Candy Castle',    icon: '🍭', bg: ['#f77bbd', '#ffacd6', '#ffd9b4'], blobs: ['#ff9fd0', '#7dffd2', '#ffe680'], feat: ['gift'],
     intro: 'The Candy Castle is stuffed with gifts. Sky feels very lucky today!',
     outro: 'As the sun sets, a glowing lake appears in the distance.' },
-  { name: 'Moonlight Lake',  icon: '🌙', bg: ['#080d2a', '#141f50', '#1f3a6a'], blobs: ['#dfe8ff', '#6fa8ff', '#b57bff'], feat: ['mystery'],
+  { name: 'Moonlight Lake',  icon: '🌙', bg: ['#7f72ea', '#a898f6', '#f2b6dc'], blobs: ['#dfe8ff', '#6fa8ff', '#b57bff'], feat: ['mystery'],
     intro: 'Moonlight Lake hides mystery orbs under the water. What colors could they be?',
     outro: 'It\'s getting warm… is that a volcano?' },
-  { name: 'Volcano Valley',  icon: '🌋', bg: ['#260910', '#5a1a1a', '#8a3a1a'], blobs: ['#ff9c3f', '#ff5a5f', '#ffe14d'], feat: ['rush'],
+  { name: 'Volcano Valley',  icon: '🌋', bg: ['#ee6a8e', '#ff9a86', '#ffcf8e'], blobs: ['#ff9c3f', '#ff5a5f', '#ffe14d'], feat: ['rush'],
     intro: 'Hurry! Orbs keep tumbling down in Volcano Valley. Pop them fast!',
     outro: 'KABOOM! The volcano blasts the cats up, up, up… into space!' },
-  { name: 'Starry Space',    icon: '🚀', bg: ['#04041a', '#120a35', '#251450'], blobs: ['#b57bff', '#4fb4ff', '#ff7cc8'], feat: ['wind', 'mystery'],
+  { name: 'Starry Space',    icon: '🚀', bg: ['#5e5ee0', '#8680f2', '#c4a8ff'], blobs: ['#b57bff', '#4fb4ff', '#ff7cc8'], feat: ['wind', 'mystery'],
     intro: 'Floating among the stars! Watch out for cosmic breezes in Starry Space.',
     outro: 'A soft cloud catches them. The Cloud Kingdom is just ahead!' },
-  { name: 'Cloud Kingdom',   icon: '☁️', bg: ['#2a2a6a', '#4f4f96', '#8a7ab8'], blobs: ['#ffffff', '#ff9fd0', '#ffe14d'], feat: ['ice', 'stone', 'cham'],
+  { name: 'Cloud Kingdom',   icon: '☁️', bg: ['#7cbcff', '#b8dcff', '#ffdcf2'], blobs: ['#ffffff', '#ff9fd0', '#ffe14d'], feat: ['ice', 'stone', 'cham'],
     intro: 'The Cloud Kingdom is where the orb trail ends. Every twist is here. Let\'s finish this together!',
     outro: 'They did it! The whole orb trail is cleared.' },
 ];
@@ -2425,14 +2425,14 @@ function hideMap() { mapEl.classList.add('hidden'); }
 // map scenery for each world: ground colors, patches, water, the road, decorations and landmarks
 const MAPART = [
   { ground: ['#3d7a45', '#5a9a4c'], patch: '#8fd06e', water: '#5ab8e8', road: '#ecd9a0', deco: ['🌳', '🌷', '🌻', '🌲', '🍄', '🌼', '🦋', '🐝'], marks: ['🏡', '🌾', '🐄', '⛲', '🐑'] },
-  { ground: ['#1d2f52', '#2b4d70'], patch: '#41709c', water: '#7ff0ff', road: '#a8c0de', deco: ['💎', '🪨', '🔮', '❄️', '🦇', '🕯️'], marks: ['⛏️', '🗿', '🧊', '💠', '🕸️'] },
-  { ground: ['#4c4660', '#6c6274'], patch: '#9a8fa4', water: '#86bce8', road: '#e2d2b8', deco: ['⛰️', '🌲', '🪨', '🏔️', '🦅', '🐐'], marks: ['🏕️', '🛖', '🗻', '🦙', '🌉'] },
-  { ground: ['#2a3352', '#3f4c74'], patch: '#5d6b94', water: '#78b0ff', road: '#c2cae2', deco: ['☁️', '🌧️', '⚡', '🌪️', '💨', '🌩️'], marks: ['🗼', '🌀', '🏚️', '🪁', '⛈️'] },
+  { ground: ['#3a8fb8', '#55acd0'], patch: '#86cce4', water: '#7ff0ff', road: '#a8c0de', deco: ['💎', '🪨', '🔮', '❄️', '🦇', '🕯️'], marks: ['⛏️', '🗿', '🧊', '💠', '🕸️'] },
+  { ground: ['#8a8fa8', '#a8aabb'], patch: '#c8c6d4', water: '#86bce8', road: '#e2d2b8', deco: ['⛰️', '🌲', '🪨', '🏔️', '🦅', '🐐'], marks: ['🏕️', '🛖', '🗻', '🦙', '🌉'] },
+  { ground: ['#5a86c4', '#78a2dc'], patch: '#9cbcec', water: '#78b0ff', road: '#c2cae2', deco: ['☁️', '🌧️', '⚡', '🌪️', '💨', '🌩️'], marks: ['🗼', '🌀', '🏚️', '🪁', '⛈️'] },
   { ground: ['#1d5c36', '#2f7d40'], patch: '#4fae58', water: '#3fc8b8', road: '#dfca8e', deco: ['🌴', '🌺', '🦜', '🐒', '🌿', '🍌', '🦎'], marks: ['🛕', '🐘', '🦒', '🛖', '🦩'] },
   { ground: ['#93407f', '#b85e96'], patch: '#ee9ac6', water: '#ffc2e6', road: '#fff2c8', deco: ['🍭', '🍬', '🧁', '🍩', '🍪', '🍫', '🍓'], marks: ['🏰', '🎡', '🎂', '🎠', '🍦'] },
-  { ground: ['#15204c', '#203264'], patch: '#2f4f88', water: '#5a8ce0', road: '#c6cee8', deco: ['🌙', '⭐', '🦢', '🪷', '🌾', '🦉', '🐸'], marks: ['🛶', '⛩️', '🏮', '🌕', '🦌'] },
-  { ground: ['#4e1c16', '#6e2e1a'], patch: '#94421e', water: '#ff8a2a', road: '#dcb694', deco: ['🌋', '🔥', '🪨', '🦖', '🌵', '💥'], marks: ['🏯', '🐉', '⛏️', '🦕', '🌋'] },
-  { ground: ['#0e0b2a', '#1c1444'], patch: '#2e2260', water: '#8a6cff', road: '#bdb4ec', deco: ['⭐', '🪐', '☄️', '✨', '🛸', '🌟', '🌑'], marks: ['🚀', '🛰️', '👽', '🌍', '🔭'] },
+  { ground: ['#6a62c8', '#8478d8'], patch: '#a89aec', water: '#5a8ce0', road: '#c6cee8', deco: ['🌙', '⭐', '🦢', '🪷', '🌾', '🦉', '🐸'], marks: ['🛶', '⛩️', '🏮', '🌕', '🦌'] },
+  { ground: ['#c0583a', '#d8784a'], patch: '#eca064', water: '#ff8a2a', road: '#dcb694', deco: ['🌋', '🔥', '🪨', '🦖', '🌵', '💥'], marks: ['🏯', '🐉', '⛏️', '🦕', '🌋'] },
+  { ground: ['#5048b8', '#6a5ccc'], patch: '#8c7ce0', water: '#8a6cff', road: '#bdb4ec', deco: ['⭐', '🪐', '☄️', '✨', '🛸', '🌟', '🌑'], marks: ['🚀', '🛰️', '👽', '🌍', '🔭'] },
   { ground: ['#6c6cb4', '#928ccc'], patch: '#d0c8f4', water: '#ffffff', road: '#fff6d4', deco: ['☁️', '🌈', '🕊️', '✨', '🎈', '⭐'], marks: ['🏰', '🎈', '🌈', '👑', '🦄'] },
 ];
 function showMap(w = worldOf(maxLevel), focus = null) {
@@ -3231,6 +3231,7 @@ const WHATS_NEW = {
   16: [['📖', 'Guide book', 'Everything in the game explained, from the menu.'], ['⚙️', 'Settings', 'Music, sounds, night colors and backup are all in one place now.'],
        ['🐱', 'A living cottage', 'Kittens wander, nap, play with the yarn and groom each other.'], ['🤗', 'Personalities', 'Every kitten is sleepy, playful, shy, hungry, cuddly, curious, chatty or silly.'],
        ['🖼️', 'Story scenes', 'A picture-book scene when you arrive in (and leave) each world.'], ['🐣', 'More holidays', 'Easter, Thanksgiving and a cozy winter theme.']],
+  25: [['🌈', 'Bright and sunny', 'Every world now has bright, happy daytime colors instead of dark night skies. The map and menus are lighter too.']],
   24: [['🏡', 'A bigger cottage', 'Once you rescue 30 kittens, the Kitten Cottage doubles in size, with a big floor and room for up to 14 kittens to play at once.']],
   23: [['🎯', 'Easier-to-see aim line', 'The aim line is bigger and brighter with a glowing trail, and a dashed circle shows exactly where your orb will land.']],
   22: [['🐾', 'Walking kittens', 'Kittens in the cottage and garden really walk now: little steps, a waddle and a swishing tail!']],
@@ -4254,7 +4255,7 @@ function draw() {
     if (pts.length > 1) {
       ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       ctx.beginPath(); ctx.moveTo(shooterX, shooterY); pts.forEach(([x, y]) => ctx.lineTo(x, y)); if (pts.end) ctx.lineTo(pts.end[0], pts.end[1]);
-      ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 11; ctx.stroke();
+      ctx.strokeStyle = 'rgba(50,25,110,.28)'; ctx.lineWidth = 8; ctx.stroke();
       ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 3; ctx.stroke();
       ctx.restore();
     }
@@ -4601,7 +4602,7 @@ function frame(now) {
 }
 
 // ---------- night colors: softer and darker late in the evening ----------
-let nightMode = store.get('night', 'auto');
+let nightMode = store.get('night', 'off');
 const nightLabel = () => '🌗 Night colors: ' + { auto: 'auto', on: 'on', off: 'off' }[nightMode];
 function applyNight() {
   const h = new Date().getHours();
